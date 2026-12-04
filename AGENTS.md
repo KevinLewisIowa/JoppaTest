@@ -4,7 +4,7 @@
 
 **Joppa** is an Angular 16 community/client management application for managing routes, heating units, locations, and client check-ins. It uses a monolithic single-module architecture with custom state management via `@ngrx/store`.
 
-**Key Tech Stack**: Angular 16, Material + ng-bootstrap, @ngrx/store 16.3.0, TypeScript 4.9, Node 18.10.0
+**Key Tech Stack**: Angular 16, Material + ng-bootstrap, @ngrx/store 16.3.0, TypeScript 5.1, Node 18.10.0
 
 See [README.md](README.md) for basic CLI commands.
 
