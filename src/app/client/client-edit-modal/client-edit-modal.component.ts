@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, Output, EventEmitter, Inject, LOCALE_ID, AfterViewChecked, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ViewChild, TemplateRef, Output, EventEmitter, Inject, LOCALE_ID, AfterViewChecked, ChangeDetectorRef } from '@angular/core';
 import heic2any from 'heic2any';
 import { UntypedFormGroup, UntypedFormBuilder } from "@angular/forms";
 import { Client } from "app/models/client";
@@ -15,7 +15,7 @@ import { formatPhoneNumberValue } from 'app/utils/phone-utils';
   styleUrls: ['./client-edit-modal.component.css']
 })
 export class ClientEditModalComponent implements OnInit, AfterViewChecked {
-  @ViewChild('clientEditMdl', { static: false }) clientEditMdl: ElementRef;
+  @ViewChild('editModal', { static: false }) editModal: TemplateRef<any>;
   @Output() editedClient = new EventEmitter<Client>();
   badDate = false;
   clientForm: UntypedFormGroup;
@@ -238,7 +238,7 @@ export class ClientEditModalComponent implements OnInit, AfterViewChecked {
     // } else {
     //   this.clientForm.patchValue({ birth_date: formatDate(this.clientForm.get('birth_date').value, 'yyyy-MM-dd', 'en') });
     // }
-    this.modalService.open(this.clientEditMdl, { size: 'lg', backdrop: 'static' });
+    this.modalService.open(this.editModal, { size: 'lg', backdrop: 'static' });
   }
 
   toggleEditMode() {
