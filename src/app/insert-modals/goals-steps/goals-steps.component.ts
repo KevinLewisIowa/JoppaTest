@@ -1,12 +1,14 @@
-import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { GoalsNextStep } from "app/models/goals-next-steps";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { ClientService } from "app/services/client.service";
 
 @Component({
-  selector: 'app-goals-steps',
-  templateUrl: './goals-steps.component.html',
-  styleUrls: ['./goals-steps.component.css']
+    selector: 'app-goals-steps',
+    templateUrl: './goals-steps.component.html',
+    styleUrls: ['./goals-steps.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class GoalsStepsComponent implements OnInit {
   @ViewChild('goalMdl', {static: false}) goalMdl: ElementRef

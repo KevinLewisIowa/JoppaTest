@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 import { CustomConfirmationDialogComponent } from './custom-confirmation-dialog.component';
 
@@ -8,7 +9,13 @@ describe('CustomConfirmationDialogComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ CustomConfirmationDialogComponent ]
+      declarations: [ CustomConfirmationDialogComponent ],
+      providers: [
+        {
+          provide: MAT_DIALOG_DATA,
+          useValue: { title: '', message: '', confirmText: 'OK', dismissText: 'Cancel' }
+        }
+      ]
     })
     .compileComponents();
   }));

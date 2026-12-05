@@ -1,12 +1,14 @@
-import { Component, OnInit, Output, EventEmitter, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ClientDislike } from "app/models/client-dislike";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { ClientService } from "app/services/client.service";
 
 @Component({
-  selector: 'app-client-dislike',
-  templateUrl: './client-dislike.component.html',
-  styleUrls: ['./client-dislike.component.css']
+    selector: 'app-client-dislike',
+    templateUrl: './client-dislike.component.html',
+    styleUrls: ['./client-dislike.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientDislikeComponent implements OnInit {
   //@Output() clientSelected = new EventEmitter<ClientDislike>();

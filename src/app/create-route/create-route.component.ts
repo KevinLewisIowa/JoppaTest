@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, FormControl, UntypedFormGroup, FormArray, Validators } from '@angular/forms';
 import { Router } from "@angular/router";
 import { MainService } from "app/services/main.service";
@@ -9,9 +9,11 @@ import { takeUntil } from 'rxjs/operators';
 
 
 @Component({
-  selector: 'app-create-route',
-  templateUrl: './create-route.component.html',
-  styleUrls: ['./create-route.component.css']
+    selector: 'app-create-route',
+    templateUrl: './create-route.component.html',
+    styleUrls: ['./create-route.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreateRouteComponent implements OnInit, OnDestroy {
   routeForm: UntypedFormGroup;

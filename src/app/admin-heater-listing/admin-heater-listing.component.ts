@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MainService } from '../services/main.service';
 import { Observable, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -6,9 +6,11 @@ import { ClientService } from 'app/services/client.service';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'app-admin-heater-listing',
-  templateUrl: './admin-heater-listing.component.html',
-  styleUrls: ['./admin-heater-listing.component.css']
+    selector: 'app-admin-heater-listing',
+    templateUrl: './admin-heater-listing.component.html',
+    styleUrls: ['./admin-heater-listing.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminHeaterListingComponent implements OnInit, OnDestroy {
 

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MainService } from 'app/services/main.service';
 import { Router } from '@angular/router';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
@@ -7,9 +7,11 @@ import { takeUntil } from 'rxjs/operators';
 
 
 @Component({
-  selector: 'app-admin-check-in',
-  templateUrl: './admin-check-in.component.html',
-  styleUrls: ['./admin-check-in.component.css']
+    selector: 'app-admin-check-in',
+    templateUrl: './admin-check-in.component.html',
+    styleUrls: ['./admin-check-in.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminCheckInComponent implements OnInit, OnDestroy {
   backIcon = faChevronLeft;

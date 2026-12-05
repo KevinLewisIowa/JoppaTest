@@ -1,12 +1,17 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
+import { Component } from '@angular/core';
 
 import { AppComponent } from './app.component';
+
+@Component({ selector: 'app-footer', template: '', standalone: false })
+class FooterStubComponent {}
 
 describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
-        AppComponent
+        AppComponent,
+        FooterStubComponent
       ],
     }).compileComponents();
   }));
@@ -23,10 +28,11 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('app works!');
   }));
 
-  it('should render title in a h1 tag', waitForAsync(() => {
+  it('should render the application shell and footer', waitForAsync(() => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.debugElement.nativeElement;
-    expect(compiled.querySelector('h1').textContent).toContain('app works!');
+    expect(compiled.querySelector('.app-shell')).toBeTruthy();
+    expect(compiled.querySelector('app-footer')).toBeTruthy();
   }));
 });

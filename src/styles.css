@@ -45,7 +45,7 @@ body {
 }
 
 .mobile-scroll-table table,
-.mobile-scroll-table .mat-table,
+.mobile-scroll-table .mat-mdc-table,
 .table-responsive table,
 .table-responsive .table {
   min-width: 720px;
@@ -129,13 +129,13 @@ footer {
   }
 
   .mobile-scroll-table table,
-  .mobile-scroll-table .mat-table,
+  .mobile-scroll-table .mat-mdc-table,
   .table-responsive table,
   .table-responsive .table {
     min-width: 640px;
   }
 
-  .mat-form-field {
+  .mat-mdc-form-field {
     width: 100%;
   }
 

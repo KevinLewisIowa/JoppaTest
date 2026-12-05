@@ -2,44 +2,57 @@
   <div class="card-header" id="topOfScreen">
     <h2>
       {{ client.first_name }} {{ client.middle_name }}
-      <span *ngIf="client.preferred_name != '' && client.preferred_name != null">({{ client.preferred_name }})</span>
+      @if (client.preferred_name != '' && client.preferred_name != null) {
+        <span>({{ client.preferred_name }})</span>
+      }
       {{ client.last_name }}
     </h2>
-    <div *ngIf="isAdmin && routeName !== ''">
-      <h5>Route: {{ routeName }}</h5>
-    </div>
+    @if (isAdmin && routeName !== '') {
+      <div>
+        <h5>Route: {{ routeName }}</h5>
+      </div>
+    }
     &nbsp;
-    <div *ngIf="client.admin_notes !== ''">
-      <h4>Admin Notes:</h4>
-      <p>
-        <span style="background-color: yellow">
-          {{ client.admin_notes }}
-        </span>
-      </p>
-    </div>
+    @if (client.admin_notes !== '') {
+      <div>
+        <h4>Admin Notes:</h4>
+        <p>
+          <span style="background-color: yellow">
+            {{ client.admin_notes }}
+          </span>
+        </p>
+      </div>
+    }
     &nbsp;
-    <div *ngIf="pinnedNoteString !== ''">
-      <h4>Pinned Notes:</h4>
-      <p [innerText]="pinnedNoteString" style="background-color: orange;"></p>
-    </div>
+    @if (pinnedNoteString !== '') {
+      <div>
+        <h4>Pinned Notes:</h4>
+        <p [innerText]="pinnedNoteString" style="background-color: orange;"></p>
+      </div>
+    }
     &nbsp;
     <div>
       <div>
-        <img [src]="url" *ngIf="url !== 'data:image/png;base64,null' && url != '' && url != null"
-          style="max-width:20%; height:auto; display:block; margin-bottom:8px;" alt="Client image" />
+        @if (url !== 'data:image/png;base64,null' && url != '' && url != null) {
+          <img [src]="url"
+            style="max-width:20%; height:auto; display:block; margin-bottom:8px;" alt="Client image" />
+        }
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <button type="button" class="btn btn-primary" (click)="backToClientListing()" *ngIf="isAdmin">
-            <fa-icon [icon]="backIcon"></fa-icon> Back to Client List
-          </button>
+          @if (isAdmin) {
+            <button type="button" class="btn btn-primary" (click)="backToClientListing()">
+              <fa-icon [icon]="backIcon"></fa-icon> Back to Client List
+            </button>
+          }
         </div>
         <button #clientInfo class="btn btn-primary" (click)="clientEditMdl.openModal(client)" type="button">
           Client Info <fa-icon [icon]="informationIcon"></fa-icon>
         </button>
       </div>
       <div style="display:flex; justify-content:flex-start; margin-top:8px;">
-        <button type="button" *ngIf="isAdmin" [className]="
+        @if (isAdmin) {
+<button type="button" [className]="
               appearance &&
               appearance.was_seen == false &&
               appearance.serviced == false &&
@@ -47,466 +60,604 @@
                 ? 'btn btn-success'
                 : 'btn btn-primary'
             " (click)="sendInteraction(5)">
-          Homeless Resource Center
-        </button>
-        <button (click)="showMap()" type="button" class="btn btn-primary" style="margin-left:8px;"
-          *ngIf="client.latitude != null && client.longitude != null">
-          <fa-icon [icon]="mapIcon"></fa-icon> Show Directions
-        </button>
+            Homeless Resource Center
+          </button>
+        }
+        @if (client.latitude != null && client.longitude != null) {
+          <button (click)="showMap()" type="button" class="btn btn-primary" style="margin-left:8px;"
+            >
+            <fa-icon [icon]="mapIcon"></fa-icon> Show Directions
+          </button>
+        }
       </div>
     </div>
   </div>
 
   <div class="panel-body">
-    <details class="profile-accordion" [open]="heatRoute" (toggle)="onHeatingToggle($event)" *ngIf="heatRoute || isAdmin">
-      <summary><h4 class="d-inline">Heating Equipment</h4></summary>
-      <div *ngIf="profileSectionStates.heating.loading" class="text-muted">Loading heating equipment...</div>
-      <div *ngIf="profileSectionStates.heating.error" class="text-danger">
-        Heating equipment could not be loaded. Close and reopen this section to retry.
-      </div>
-    <div class="row">
-      <div class="col-lg-12 col-md-12" *ngIf="heatRoute || isAdmin">
-        <h4>
-          <button id="new-heater-btn" type="button" (click)="loanHeater()" class="btn btn-primary float-right">
-            New Heater
-          </button>
-          <button id="new-tank-btn" type="button" (click)="loanTank()" class="btn btn-primary float-right">
-            Add Tank
-          </button>
-          <button id="new-hose-btn" type="button" (click)="loanHose()" class="btn btn-primary float-right">
-            Add Hose
-          </button>
-        </h4>
-        <!-- Mobile card layout removed — using scrollable table for all viewports -->
+    @if (heatRoute || isAdmin) {
+      <details class="profile-accordion" [open]="heatRoute" (toggle)="onHeatingToggle($event)">
+        <summary><h4 class="d-inline">Heating Equipment</h4></summary>
+        @if (profileSectionStates.heating.loading) {
+          <div class="text-muted">Loading heating equipment...</div>
+        }
+        @if (profileSectionStates.heating.error) {
+          <div class="text-danger">
+            Heating equipment could not be loaded. Close and reopen this section to retry.
+          </div>
+        }
+        <div class="row">
+          @if (heatRoute || isAdmin) {
+            <div class="col-lg-12 col-md-12">
+              <h4>
+                <button id="new-heater-btn" type="button" (click)="loanHeater()" class="btn btn-primary float-right">
+                  New Heater
+                </button>
+                <button id="new-tank-btn" type="button" (click)="loanTank()" class="btn btn-primary float-right">
+                  Add Tank
+                </button>
+                <button id="new-hose-btn" type="button" (click)="loanHose()" class="btn btn-primary float-right">
+                  Add Hose
+                </button>
+              </h4>
+              <!-- Mobile card layout removed — using scrollable table for all viewports -->
+              <div class="table-responsive">
+                <table class="table heater-table" id="items">
+                  <thead>
+                    <tr>
+                      <th>Heater Type</th>
+                      <th>Serial #</th>
+                      <th>Date Given</th>
+                      <th class="status">Action</th>
+                      <th>Save</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (heater of heaters; track heater) {
+                      <tr>
+                        <td>{{ heater.type_description }}</td>
+                        <td>{{ heater.serial_number }}</td>
+                        <td>
+                          <input type="date" class="form-control control-max" (focusout)="updateHeaterInfo(heater)"
+                            [(ngModel)]="heater.updated_at" [ngModel]="heater.updated_at | date:'yyyy-MM-dd'" />
+                          </td>
+                          <td class="status">
+                            <select class="form-control" #heaterStatus (change)="heaterStatusChanged(heaterStatus.value)">
+                              @for (option of heaterStatuses; track option) {
+                                <option value="{{ option.id }}">{{ option.status_name }}
+                                </option>
+                              }
+                            </select>
+                          </td>
+                          <td>
+                            @if (currentStatus != 2) {
+                              <button type="button" (click)="submitHeaterStatus(heater.id, heaterStatus.value)"
+                              class="btn btn-primary">Save</button>
+                            }
+                          </td>
+                        </tr>
+                      }
+                      @for (tank of tankInteractions; track tank) {
+                        <tr>
+                          <td>Tank</td>
+                          <td>N/A</td>
+                          <td>
+                            <input type="date" class="form-control control-max" (blur)="updateTankInfo(tank)"
+                              [(ngModel)]="tank.updated_at" [ngModel]="tank.updated_at | date: 'yyyy-MM-dd'" />
+                            </td>
+                            <td class="status">
+                              <select class="form-control" #tankStatus>
+                                @for (option of heaterStatuses; track option) {
+                                  <option value="{{option.id}}">{{option.status_name}}</option>
+                                }
+                              </select>
+                            </td>
+                            <td>
+                              <button type="button" (click)="submitTankStatus(tank.id, tankStatus.value)"
+                              class="btn btn-primary">Save</button>
+                            </td>
+                          </tr>
+                        }
+                        @for (hose of hoseInteractions; track hose) {
+                          <tr>
+                            <td>Hose</td>
+                            <td>N/A</td>
+                            <td>
+                              <input type="date" class="form-control control-max" (blur)="updateHoseInfo(hose)"
+                                [(ngModel)]="hose.updated_at" [ngModel]="hose.updated_at | date: 'yyyy-MM-dd'" />
+                              </td>
+                              <td class="status">
+                                <select class="form-control" #hoseStatus>
+                                  @for (option of heaterStatuses; track option) {
+                                    <option value="{{option.id}}">{{option.status_name}}</option>
+                                  }
+                                </select>
+                              </td>
+                              <td>
+                                <button type="button" class="btn btn-primary"
+                                (click)="submitHoseStatus(hose.id, hoseStatus.value)">Save</button>
+                              </td>
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                }
+              </div>
+              @if ((heatRoute || isAdmin) && heatEquipmentNotReturned.length > 0) {
+                <div class="col-lg-12 col-md-12">
+                  <h4>Heat Equipment History</h4>
+                  <div class="table-responsive">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Item</th>
+                          <th>Status</th>
+                          <th>Date Loaned</th>
+                          <th>Date of Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (equipment of heatEquipmentNotReturned; track equipment) {
+                          <tr>
+                            <td>{{ equipment.Type }}</td>
+                            <td>
+                              @if (equipment.status_id == 3) {
+                                <span>Retrieved</span>
+                              }
+                              @if (equipment.status_id == 4) {
+                                <span>Stolen</span>
+                              }
+                              @if (equipment.status_id == 5 || equipment.status_id == 8) {
+                                <span>Unaccounted For</span>
+                              }
+                              @if (equipment.status_id == 6) {
+                                <span>Destroyed</span>
+                              }
+                              @if (equipment.status_id == 7) {
+                                <span>Broken</span>
+                              }
+                            </td>
+                            <td>{{ equipment.created_at | date: "shortDate" }}</td>
+                            <td>{{ equipment.updated_at | date: "shortDate" }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                  @if (heatRoute || isAdmin) {
+                    <div style="padding-bottom: 12px" hidden>
+                      <div class="col-md-12">
+                        <h5>
+                          Tanks/Hoses
+                          <button type="button" class="btn btn-primary" (click)="updateNumberTanksHoses(client)" hidden>
+                            Update Tanks/Hoses
+                          </button>
+                        </h5>
+                      </div>
+                      <div class="form-group">
+                        <label>Number Tanks: </label>
+                        <input class="form-control" style="max-width: 25%" type="text" placeholder="0"
+                          (change)="updateNumberTanksHoses(client)" [(ngModel)]="client.number_tanks" />
+                          @if (updateHoseTankMessageVisible) {
+                            <span class="alert alert-success">Tank/Hose Updated</span>
+                          }
+                        </div>
+                        <div class="form-group">
+                          <label>Number Hoses: </label>
+                          <input type="text" class="form-control" style="max-width: 25%" placeholder="0"
+                            (change)="updateNumberTanksHoses(client)" [(ngModel)]="client.number_hoses" />
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  }
+                </details>
+              }
+              <details class="profile-accordion" (toggle)="onContactsToggle($event)">
+                <summary>
+                  <div>
+                    <h4>Contacts and Mailbox</h4>
+                    <small>Caseworkers, next of kin, friends, and authorized mailbox users</small>
+                  </div>
+                </summary>
+                @if (profileSectionStates.contacts.loading) {
+                  <div class="text-muted">Loading contacts and mailbox...</div>
+                }
+                @if (profileSectionStates.contacts.error) {
+                  <div class="text-danger">
+                    Some contact details could not be loaded. Other records may still be available; close and reopen to retry.
+                  </div>
+                }
+                <div class="col-lg-12 col-md-12">
+                  <h4>
+                    Client Mailbox
+                    @if (isAdmin && !clientMailbox.id) {
+                      <button id="new-mailbox-btn" type="button" (click)="goToTop(); clientMailboxMdl.showModal()"
+                        class="btn btn-primary float-right">
+                        New Mailbox
+                      </button>
+                    }
+                  </h4>
+                  <div class="table-responsive">
+                    <table class="table" id="client-mailbox">
+                      <colgroup>
+                      <col span="1" style="width: 33%" />
+                      <col span="1" style="width: 33%" />
+                      <col span="1" style="width: 33%" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>Mailbox Number</th>
+                        <th>Verification Type</th>
+                        <th>Date Added</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @if (clientMailbox && clientMailbox.mailbox_number) {
+                        <tr>
+                          <td>
+                            @if (isAdmin) {
+                              <input class="form-control" [(ngModel)]="clientMailbox.mailbox_number"
+                                (change)="updateClientMailbox(clientMailbox)" />
+                            }
+                            @if (!isAdmin) {
+                              <span>{{ clientMailbox.mailbox_number }}</span>
+                            }
+                          </td>
+                          <td>
+                            @if (isAdmin) {
+                              <select class="form-control" [(ngModel)]="clientMailbox.verification_type"
+                                (change)="updateClientMailbox(clientMailbox)">
+                                <option value="Not Selected Yet">Not Selected Yet</option>
+                                <option value="Show ID">Show ID</option>
+                                <option value="Photo">Photo</option>
+                              </select>
+                            }
+                            @if (!isAdmin) {
+                              <span>{{ clientMailbox.verification_type }}</span>
+                            }
+                          </td>
+                          <td>{{ clientMailbox.created_at | date:'shortDate' }}</td>
+                          <td>
+                            @if (isAdmin) {
+                              <button type="button" class="btn btn-primary"
+                              (click)="removeClientMailbox(clientMailbox.id)">Remove</button>
+                            }
+                          </td>
+                        </tr>
+                      } @else {
+                        <tr>
+                          <td colspan="3" class="text-center text-muted">No mailbox assigned</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              @if (isAdmin && clientMailbox.id) {
+                <div class="col-lg-12 col-md-12">
+                  <h4>
+                    Authorized Mail Access Users
+                    <button id="new-authorized-mail-access-btn" type="button"
+                      (click)="goToTop(); authorizedMailAccessMdl.showModal()" class="btn btn-primary float-right">
+                      New Authorized User
+                    </button>
+                  </h4>
+                  <div class="table-responsive">
+                    <table class="table heater-table" id="authorized-mail-access-users">
+                      <colgroup>
+                      <col span="1" style="width: 33%" />
+                      <col span="1" style="width: 33%" />
+                      <col span="1" style="width: 33%" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Relation to Client</th>
+                        <th>Date Authorized</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (user of authorizedMailAccesses; track user) {
+                        <tr>
+                          <td>{{ user.authorized_name }}</td>
+                          <td>{{ user.relation_to_client }}</td>
+                          <td>{{ user.date_authorized | date:'shortDate' }}</td>
+                          <td>
+                            @if (isAdmin) {
+                              <button type="button" class="btn btn-primary"
+                              (click)="removeAuthorizedMailAccess(user.id)">Remove</button>
+                            }
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+                <div class="col-lg-12 col-md-12">
+                  <h4>
+                    Circle of Friends
+                    @if (isAdmin) {
+                      <button id="new-friend-btn" type="button" (click)="goToTop(); clientCircleOfFriendsMdl.showModal()"
+                        class="btn btn-primary float-right">
+                        New Friend
+                      </button>
+                    }
+                  </h4>
+                  <div class="table-responsive">
+                    <table class="table heater-table" id="circle-of-friends">
+                      <colgroup>
+                      <col span="1" style="width: 20%" />
+                      <col span="1" style="width: 20%" />
+                      <col span="1" style="width: 20%" />
+                      <col span="1" style="width: 20%" />
+                      <col span="1" style="width: 20%" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Phone Number</th>
+                        <th>Email</th>
+                        <th>Notes</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (friend of circleOfFriends; track friend) {
+                        <tr>
+                          <td>{{ friend.volunteer_name }}</td>
+                          <td>
+                            @if (isAdmin) {
+                              <input class="form-control" [(ngModel)]="friend.phone_number"
+                                (input)="formatFriendPhone(friend)" (change)="updateClientFriend(friend)" />
+                            }
+                            @if (!isAdmin) {
+                              <span>{{ friend.phone_number | phoneFormat }}</span>
+                            }
+                          </td>
+                          <td>
+                            @if (isAdmin) {
+                              <input class="form-control" [(ngModel)]="friend.email"
+                                (change)="updateClientFriend(friend)" />
+                            }
+                            @if (!isAdmin) {
+                              <span>{{ friend.email }}</span>
+                            }
+                          </td>
+                          <td>{{ friend.notes }}</td>
+                          <td>
+                            @if (isAdmin) {
+                              <button type="button" class="btn btn-primary" (click)="removeClientFriend(friend.id)">
+                                Delete
+                              </button>
+                            }
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          }
 
-        <div class="table-responsive">
-          <table class="table heater-table" id="items">
-            <thead>
-              <tr>
-                <th>Heater Type</th>
-                <th>Serial #</th>
-                <th>Date Given</th>
-                <th class="status">Action</th>
-                <th>Save</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let heater of heaters">
-                <td>{{ heater.type_description }}</td>
-                <td>{{ heater.serial_number }}</td>
-                <td>
-                  <input type="date" class="form-control control-max" (focusout)="updateHeaterInfo(heater)"
-                    [(ngModel)]="heater.updated_at" [ngModel]="heater.updated_at | date:'yyyy-MM-dd'" />
-                </td>
-                <td class="status">
-                  <select class="form-control" #heaterStatus (change)="heaterStatusChanged(heaterStatus.value)">
-                    <option *ngFor="let option of heaterStatuses" value="{{ option.id }}">{{ option.status_name }}
-                    </option>
-                  </select>
-                </td>
-                <td>
-                  <button type="button" (click)="submitHeaterStatus(heater.id, heaterStatus.value)"
-                    class="btn btn-primary" *ngIf="currentStatus != 2">Save</button>
-                </td>
-              </tr>
-              <tr *ngFor="let tank of tankInteractions">
-                <td>Tank</td>
-                <td>N/A</td>
-                <td>
-                  <input type="date" class="form-control control-max" (blur)="updateTankInfo(tank)"
-                    [(ngModel)]="tank.updated_at" [ngModel]="tank.updated_at | date: 'yyyy-MM-dd'" />
-                </td>
-                <td class="status">
-                  <select class="form-control" #tankStatus>
-                    <option *ngFor="let option of heaterStatuses" value="{{option.id}}">{{option.status_name}}</option>
-                  </select>
-                </td>
-                <td>
-                  <button type="button" (click)="submitTankStatus(tank.id, tankStatus.value)"
-                    class="btn btn-primary">Save</button>
-                </td>
-              </tr>
-              <tr *ngFor="let hose of hoseInteractions">
-                <td>Hose</td>
-                <td>N/A</td>
-                <td>
-                  <input type="date" class="form-control control-max" (blur)="updateHoseInfo(hose)"
-                    [(ngModel)]="hose.updated_at" [ngModel]="hose.updated_at | date: 'yyyy-MM-dd'" />
-                </td>
-                <td class="status">
-                  <select class="form-control" #hoseStatus>
-                    <option *ngFor="let option of heaterStatuses" value="{{option.id}}">{{option.status_name}}</option>
-                  </select>
-                </td>
-                <td>
-                  <button type="button" class="btn btn-primary"
-                    (click)="submitHoseStatus(hose.id, hoseStatus.value)">Save</button>
-                </td>
-              </tr>
+          <div class="col-lg-12 col-md-12">
+            <h4>
+              Next of Kin
+              @if (isAdmin) {
+                <button id="new-next-of-kin-btn" type="button" (click)="goToTop(); nextOfKinMdl.showModal()"
+                  class="btn btn-primary float-right">
+                  New Next of Kin
+                </button>
+              }
+            </h4>
+            <div class="table-responsive">
+              <table class="table heater-table" id="next_of_kin">
+                <colgroup>
+                <col span="1" style="width: 14%" />
+                <col span="1" style="width: 14%" />
+                <col span="1" style="width: 14%" />
+                <col span="1" style="width: 14%" />
+                <col span="1" style="width: 14%" />
+                <col span="1" style="width: 14%" />
+                <col span="1" style="width: 14%" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Relation to Client</th>
+                  <th>Phone</th>
+                  <th>Street Address</th>
+                  <th>Email</th>
+                  <th>Note</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (nok of clientNextOfKins; track nok) {
+                  <tr>
+                    <td>
+                      @if (isAdmin) {
+                        <input type="text" class="form-control" (change)="updateNextOfKin(nok)"
+                          [(ngModel)]="nok.name" />
+                      }
+                      @if (!isAdmin) {
+                        <span>{{ nok.name }}</span>
+                      }
+                    </td>
+                    <td>
+                      @if (isAdmin) {
+                        <input type="text" class="form-control" (change)="updateNextOfKin(nok)"
+                          [(ngModel)]="nok.relation_to_client" />
+                      }
+                      @if (!isAdmin) {
+                        <span>{{ nok.relation_to_client }}</span>
+                      }
+                    </td>
+                    <td>
+                      @if (isAdmin) {
+                        <input type="text" class="form-control" (input)="formatNextOfKinPhone(nok)"
+                          (change)="updateNextOfKin(nok)" [(ngModel)]="nok.phone_number"
+                          (input)="formatNextOfKinPhoneNumber(nok)" />
+                      }
+                      @if (!isAdmin) {
+                        <span>{{ nok.phone_number | phoneFormat }}</span>
+                      }
+                    </td>
+                    <td>
+                      @if (isAdmin) {
+                        <input type="text" class="form-control" (change)="updateNextOfKin(nok)"
+                          [(ngModel)]="nok.street_address" />
+                      }
+                      @if (!isAdmin) {
+                        <span>{{ nok.street_address }}</span>
+                      }
+                    </td>
+                    <td>
+                      @if (isAdmin) {
+                        <input type="text" class="form-control" (change)="updateNextOfKin(nok)"
+                          [(ngModel)]="nok.email" />
+                      }
+                      @if (!isAdmin) {
+                        <span>{{ nok.email }}</span>
+                      }
+                    </td>
+                    <td>
+                      @if (isAdmin) {
+                        <input type="text" class="form-control" (change)="updateNextOfKin(nok)"
+                          [(ngModel)]="nok.note" />
+                      }
+                      @if (!isAdmin) {
+                        <span>{{ nok.note }}</span>
+                      }
+                    </td>
+                    <td>
+                      @if (isAdmin) {
+                        <button type="button" class="btn btn-primary" (click)="removeClientNextOfKin(nok.id)">
+                          Delete
+                        </button>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+        @if (isAdmin) {
+          <div class="col-lg-12 col-md-12">
+            <h4>
+              Client Caseworker
+              @if (isAdmin) {
+                <button id="new-caseworker-btn" type="button" (click)="goToTop(); clientCaseworkerMdl.showModal()"
+                  class="btn btn-primary float-right">
+                  New Caseworker
+                </button>
+              }
+            </h4>
+            <div class="table-responsive">
+              <table class="table heater-table" id="caseworkers">
+                <colgroup>
+                <col span="1" style="width: 20%" />
+                <col span="1" style="width: 20%" />
+                <col span="1" style="width: 20%" />
+                <col span="1" style="width: 20%" />
+                <col span="1" style="width: 20%" />
+                <col span="1" style="width: 10%" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Organization</th>
+                  <th>Name</th>
+                  <th>Phone Number</th>
+                  <th>Email Address</th>
+                  <th>Notes</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (caseworker of clientCaseworkers; track caseworker) {
+                  <tr>
+                    <td>
+                      <!-- <select *ngIf="isAdmin" class="form-control" [(ngModel)]="caseworker.organization"
+                      (change)="updateCaseworker(caseworker)">
+                      <option *ngFor="let org of organizations" [value]="org">{{ org }}</option>
+                    </select>
+                    <span *ngIf="!isAdmin">{{ caseworker.organization }}</span> -->
+                    <span>{{ caseworker.organization }}</span>
+                  </td>
+                  <td>
+                    @if (isAdmin) {
+                      <input class="form-control" [(ngModel)]="caseworker.name"
+                        (change)="updateCaseworker(caseworker)" />
+                    }
+                    @if (!isAdmin) {
+                      <span>{{ caseworker.name }}</span>
+                    }
+                  </td>
+                  <td>
+                    @if (isAdmin) {
+                      <input class="form-control" [(ngModel)]="caseworker.phone"
+                        (input)="formatCaseworkerPhone(caseworker)" (change)="updateCaseworker(caseworker)" />
+                    }
+                    @if (!isAdmin) {
+                      <span>{{ caseworker.phone | phoneFormat }}</span>
+                    }
+                  </td>
+                  <td>
+                    @if (isAdmin) {
+                      <input class="form-control" [(ngModel)]="caseworker.email"
+                        (change)="updateCaseworker(caseworker)" />
+                    }
+                    @if (!isAdmin) {
+                      <span>{{ caseworker.email }}</span>
+                    }
+                  </td>
+                  <td>
+                    @if (isAdmin) {
+                      <textarea class="form-control" rows="3" [(ngModel)]="caseworker.notes"
+                      (change)="updateCaseworker(caseworker)"></textarea>
+                    }
+                    @if (!isAdmin) {
+                      <span>{{ caseworker.notes }}</span>
+                    }
+                  </td>
+                  <td>
+                    @if (isAdmin) {
+                      <button type="button" class="btn btn-primary"
+                        (click)="removeClientCaseworker(caseworker.id)">
+                        Delete
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
             </tbody>
           </table>
         </div>
       </div>
-    </div>
-    <div class="col-lg-12 col-md-12" *ngIf="(heatRoute || isAdmin) && heatEquipmentNotReturned.length > 0">
-      <h4>Heat Equipment History</h4>
-      <div class="table-responsive">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Item</th>
-              <th>Status</th>
-              <th>Date Loaned</th>
-              <th>Date of Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let equipment of heatEquipmentNotReturned">
-              <td>{{ equipment.Type }}</td>
-              <td>
-                <span *ngIf="equipment.status_id == 3">Retrieved</span>
-                <span *ngIf="equipment.status_id == 4">Stolen</span>
-                <span *ngIf="equipment.status_id == 5 || equipment.status_id == 8">Unaccounted For</span>
-                <span *ngIf="equipment.status_id == 6">Destroyed</span>
-                <span *ngIf="equipment.status_id == 7">Broken</span>
-              </td>
-              <td>{{ equipment.created_at | date: "shortDate" }}</td>
-              <td>{{ equipment.updated_at | date: "shortDate" }}</td>
-            </tr>
-          </tbody>
-        </table>
+    }
+  </details>
+  <details class="profile-accordion" [open]="heatRoute" (toggle)="onHousingToggle($event)">
+    <summary>
+      <div>
+        <h4>{{ heatRoute ? 'Dwelling History' : 'Housing and Homeless History' }}</h4>
+        @if (!heatRoute) {
+          <small>Dwelling history and homelessness details</small>
+        }
       </div>
-      <div style="padding-bottom: 12px" *ngIf="heatRoute || isAdmin" hidden>
-        <div class="col-md-12">
-          <h5>
-            Tanks/Hoses
-            <button type="button" class="btn btn-primary" (click)="updateNumberTanksHoses(client)" hidden>
-              Update Tanks/Hoses
-            </button>
-          </h5>
-        </div>
-        <div class="form-group">
-          <label>Number Tanks: </label>
-          <input class="form-control" style="max-width: 25%" type="text" placeholder="0"
-            (change)="updateNumberTanksHoses(client)" [(ngModel)]="client.number_tanks" />
-          <span *ngIf="updateHoseTankMessageVisible" class="alert alert-success">Tank/Hose Updated</span>
-        </div>
-        <div class="form-group">
-          <label>Number Hoses: </label>
-          <input type="text" class="form-control" style="max-width: 25%" placeholder="0"
-            (change)="updateNumberTanksHoses(client)" [(ngModel)]="client.number_hoses" />
-        </div>
-      </div>
-    </div>
-    </details>
-    <details class="profile-accordion" (toggle)="onContactsToggle($event)">
-      <summary>
-        <div>
-          <h4>Contacts and Mailbox</h4>
-          <small>Caseworkers, next of kin, friends, and authorized mailbox users</small>
-        </div>
-      </summary>
-      <div *ngIf="profileSectionStates.contacts.loading" class="text-muted">Loading contacts and mailbox...</div>
-      <div *ngIf="profileSectionStates.contacts.error" class="text-danger">
-        Some contact details could not be loaded. Other records may still be available; close and reopen to retry.
-      </div>
-    <div class="col-lg-12 col-md-12">
-      <h4>
-        Client Mailbox
-        <button id="new-mailbox-btn" type="button" (click)="goToTop(); clientMailboxMdl.showModal()"
-          class="btn btn-primary float-right" *ngIf="isAdmin && !clientMailbox.id">
-          New Mailbox
-        </button>
-      </h4>
-      <div class="table-responsive">
-        <table class="table" id="client-mailbox">
-          <colgroup>
-            <col span="1" style="width: 33%" />
-            <col span="1" style="width: 33%" />
-            <col span="1" style="width: 33%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Mailbox Number</th>
-              <th>Verification Type</th>
-              <th>Date Added</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngIf="clientMailbox && clientMailbox.mailbox_number; else noMailbox">
-              <td>
-                <input *ngIf="isAdmin" class="form-control" [(ngModel)]="clientMailbox.mailbox_number"
-                  (change)="updateClientMailbox(clientMailbox)" />
-                <span *ngIf="!isAdmin">{{ clientMailbox.mailbox_number }}</span>
-              </td>
-              <td>
-                <select *ngIf="isAdmin" class="form-control" [(ngModel)]="clientMailbox.verification_type"
-                  (change)="updateClientMailbox(clientMailbox)">
-                  <option value="Not Selected Yet">Not Selected Yet</option>
-                  <option value="Show ID">Show ID</option>
-                  <option value="Photo">Photo</option>
-                </select>
-                <span *ngIf="!isAdmin">{{ clientMailbox.verification_type }}</span>
-              </td>
-              <td>{{ clientMailbox.created_at | date:'shortDate' }}</td>
-              <td>
-                <button *ngIf="isAdmin" type="button" class="btn btn-primary"
-                  (click)="removeClientMailbox(clientMailbox.id)">Remove</button>
-              </td>
-
-            </tr>
-          </tbody>
-          <ng-template #noMailbox>
-            <tr>
-              <td colspan="3" class="text-center text-muted">No mailbox assigned</td>
-            </tr>
-          </ng-template>
-        </table>
-      </div>
-    </div>
-    <div class="col-lg-12 col-md-12" *ngIf="isAdmin && clientMailbox.id">
-      <h4>
-        Authorized Mail Access Users
-        <button id="new-authorized-mail-access-btn" type="button"
-          (click)="goToTop(); authorizedMailAccessMdl.showModal()" class="btn btn-primary float-right">
-          New Authorized User
-        </button>
-      </h4>
-      <div class="table-responsive">
-        <table class="table heater-table" id="authorized-mail-access-users">
-          <colgroup>
-            <col span="1" style="width: 33%" />
-            <col span="1" style="width: 33%" />
-            <col span="1" style="width: 33%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Relation to Client</th>
-              <th>Date Authorized</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let user of authorizedMailAccesses">
-              <td>{{ user.authorized_name }}</td>
-              <td>{{ user.relation_to_client }}</td>
-              <td>{{ user.date_authorized | date:'shortDate' }}</td>
-              <td>
-                <button *ngIf="isAdmin" type="button" class="btn btn-primary"
-                  (click)="removeAuthorizedMailAccess(user.id)">Remove</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="col-lg-12 col-md-12">
-        <h4>
-          Circle of Friends
-          <button id="new-friend-btn" type="button" (click)="goToTop(); clientCircleOfFriendsMdl.showModal()"
-            class="btn btn-primary float-right" *ngIf="isAdmin">
-            New Friend
-          </button>
-        </h4>
-        <div class="table-responsive">
-          <table class="table heater-table" id="circle-of-friends">
-            <colgroup>
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Phone Number</th>
-                <th>Email</th>
-                <th>Notes</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let friend of circleOfFriends">
-                <td>{{ friend.volunteer_name }}</td>
-                <td>
-                  <input *ngIf="isAdmin" class="form-control" [(ngModel)]="friend.phone_number"
-                    (input)="formatFriendPhone(friend)" (change)="updateClientFriend(friend)" />
-                  <span *ngIf="!isAdmin">{{ friend.phone_number | phoneFormat }}</span>
-                </td>
-                <td>
-                  <input *ngIf="isAdmin" class="form-control" [(ngModel)]="friend.email"
-                    (change)="updateClientFriend(friend)" />
-                  <span *ngIf="!isAdmin">{{ friend.email }}</span>
-                </td>
-                <td>{{ friend.notes }}</td>
-                <td>
-                  <button type="button" class="btn btn-primary" *ngIf="isAdmin" (click)="removeClientFriend(friend.id)">
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-lg-12 col-md-12">
-      <h4>
-        Next of Kin
-        <button id="new-next-of-kin-btn" type="button" (click)="goToTop(); nextOfKinMdl.showModal()"
-          class="btn btn-primary float-right" *ngIf="isAdmin">
-          New Next of Kin
-        </button>
-      </h4>
-      <div class="table-responsive">
-        <table class="table heater-table" id="next_of_kin">
-          <colgroup>
-            <col span="1" style="width: 14%" />
-            <col span="1" style="width: 14%" />
-            <col span="1" style="width: 14%" />
-            <col span="1" style="width: 14%" />
-            <col span="1" style="width: 14%" />
-            <col span="1" style="width: 14%" />
-            <col span="1" style="width: 14%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Relation to Client</th>
-              <th>Phone</th>
-              <th>Street Address</th>
-              <th>Email</th>
-              <th>Note</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let nok of clientNextOfKins">
-              <td>
-                <input *ngIf="isAdmin" type="text" class="form-control" (change)="updateNextOfKin(nok)"
-                  [(ngModel)]="nok.name" />
-                <span *ngIf="!isAdmin">{{ nok.name }}</span>
-              </td>
-              <td>
-                <input *ngIf="isAdmin" type="text" class="form-control" (change)="updateNextOfKin(nok)"
-                  [(ngModel)]="nok.relation_to_client" />
-                <span *ngIf="!isAdmin">{{ nok.relation_to_client }}</span>
-              </td>
-              <td>
-                <input *ngIf="isAdmin" type="text" class="form-control" (input)="formatNextOfKinPhone(nok)"
-                  (change)="updateNextOfKin(nok)" [(ngModel)]="nok.phone_number"
-                  (input)="formatNextOfKinPhoneNumber(nok)" />
-                <span *ngIf="!isAdmin">{{ nok.phone_number | phoneFormat }}</span>
-              </td>
-              <td>
-                <input *ngIf="isAdmin" type="text" class="form-control" (change)="updateNextOfKin(nok)"
-                  [(ngModel)]="nok.street_address" />
-                <span *ngIf="!isAdmin">{{ nok.street_address }}</span>
-              </td>
-              <td>
-                <input *ngIf="isAdmin" type="text" class="form-control" (change)="updateNextOfKin(nok)"
-                  [(ngModel)]="nok.email" />
-                <span *ngIf="!isAdmin">{{ nok.email }}</span>
-              </td>
-              <td>
-                <input *ngIf="isAdmin" type="text" class="form-control" (change)="updateNextOfKin(nok)"
-                  [(ngModel)]="nok.note" />
-                <span *ngIf="!isAdmin">{{ nok.note }}</span>
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" *ngIf="isAdmin" (click)="removeClientNextOfKin(nok.id)">
-                  Delete
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
-      <h4>
-        Client Caseworker
-        <button id="new-caseworker-btn" type="button" (click)="goToTop(); clientCaseworkerMdl.showModal()"
-          class="btn btn-primary float-right" *ngIf="isAdmin">
-          New Caseworker
-        </button>
-      </h4>
-      <div class="table-responsive">
-        <table class="table heater-table" id="caseworkers">
-          <colgroup>
-            <col span="1" style="width: 20%" />
-            <col span="1" style="width: 20%" />
-            <col span="1" style="width: 20%" />
-            <col span="1" style="width: 20%" />
-            <col span="1" style="width: 20%" />
-            <col span="1" style="width: 10%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Organization</th>
-              <th>Name</th>
-              <th>Phone Number</th>
-              <th>Email Address</th>
-              <th>Notes</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let caseworker of clientCaseworkers">
-              <td>
-                <!-- <select *ngIf="isAdmin" class="form-control" [(ngModel)]="caseworker.organization"
-                  (change)="updateCaseworker(caseworker)">
-                  <option *ngFor="let org of organizations" [value]="org">{{ org }}</option>
-                </select>
-                <span *ngIf="!isAdmin">{{ caseworker.organization }}</span> -->
-                <span>{{ caseworker.organization }}</span>
-              </td>
-              <td>
-                <input *ngIf="isAdmin" class="form-control" [(ngModel)]="caseworker.name"
-                  (change)="updateCaseworker(caseworker)" />
-                <span *ngIf="!isAdmin">{{ caseworker.name }}</span>
-              </td>
-              <td>
-                <input *ngIf="isAdmin" class="form-control" [(ngModel)]="caseworker.phone"
-                  (input)="formatCaseworkerPhone(caseworker)" (change)="updateCaseworker(caseworker)" />
-                <span *ngIf="!isAdmin">{{ caseworker.phone | phoneFormat }}</span>
-              </td>
-              <td>
-                <input *ngIf="isAdmin" class="form-control" [(ngModel)]="caseworker.email"
-                  (change)="updateCaseworker(caseworker)" />
-                <span *ngIf="!isAdmin">{{ caseworker.email }}</span>
-              </td>
-              <td>
-                <textarea *ngIf="isAdmin" class="form-control" rows="3" [(ngModel)]="caseworker.notes"
-                  (change)="updateCaseworker(caseworker)"></textarea>
-                <span *ngIf="!isAdmin">{{ caseworker.notes }}</span>
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" *ngIf="isAdmin"
-                  (click)="removeClientCaseworker(caseworker.id)">
-                  Delete
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    </details>
-    <details class="profile-accordion" [open]="heatRoute" (toggle)="onHousingToggle($event)">
-      <summary>
-        <div>
-          <h4>{{ heatRoute ? 'Dwelling History' : 'Housing and Homeless History' }}</h4>
-          <small *ngIf="!heatRoute">Dwelling history and homelessness details</small>
-        </div>
-      </summary>
-      <div *ngIf="profileSectionStates.housing.loading" class="text-muted">Loading housing history...</div>
-      <div *ngIf="profileSectionStates.housing.error" class="text-danger">
+    </summary>
+    @if (profileSectionStates.housing.loading) {
+      <div class="text-muted">Loading housing history...</div>
+    }
+    @if (profileSectionStates.housing.error) {
+      <div class="text-danger">
         Housing history could not be loaded. Close and reopen this section to retry.
       </div>
+    }
     <div class="col-lg-12 col-md-12">
       <div class="background-color">
         <h4>
@@ -519,306 +670,355 @@
         <div class="table-responsive">
           <table class="table heater-table" id="dwellings">
             <colgroup>
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-            </colgroup>
-            <thead>
+            <col span="1" style="width: 20%" />
+            <col span="1" style="width: 20%" />
+            <col span="1" style="width: 20%" />
+            <col span="1" style="width: 20%" />
+            <col span="1" style="width: 20%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Date Moved</th>
+              <th>Dwelling Location</th>
+              <th>Where'd You Sleep Last Night?</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of dwellings; track item) {
               <tr>
-                <th>Date Moved</th>
-                <th>Dwelling Location</th>
-                <th>Where'd You Sleep Last Night?</th>
-                <th>Notes</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let item of dwellings">
                 <td>
-                  <input *ngIf="isAdmin" type="date" class="form-control" [(ngModel)]="item.date_moved"
-                    (ngModelChange)="saveDwelling(item)" />
-                  <span *ngIf="!isAdmin">{{ item.date_moved | date: "shortDate" }}</span>
+                  @if (isAdmin) {
+                    <input type="date" class="form-control" [(ngModel)]="item.date_moved"
+                      (ngModelChange)="saveDwelling(item)" />
+                  }
+                  @if (!isAdmin) {
+                    <span>{{ item.date_moved | date: "shortDate" }}</span>
+                  }
                 </td>
                 <td>
                   <!-- <select *ngIf="isAdmin" class="form-control" [(ngModel)]="item.dwelling"
-                    (ngModelChange)="saveDwelling(item)">
-                    <option value="Abandoned Structure">Abandoned Structure</option>
-                    <option value="Apartment">Apartment</option>
-                    <option value="Broken Down Van">Broken Down Van</option>
-                    <option value="Camper">Camper</option>
-                    <option value="Couch Surfing">Couch Surfing</option>
-                    <option value="Family">Family</option>
-                    <option value="Garage">Garage</option>
-                    <option value="Halfway House">Halfway House</option>
-                    <option value="Hospital">Hospital</option>
-                    <option value="House">House</option>
-                    <option value="Mobile Home">Mobile Home</option>
-                    <option value="Motel">Motel</option>
-                    <option value="Nursing Home">Nursing Home</option>
-                    <option value="Shack">Shack</option>
-                    <option value="Shelter">Shelter</option>
-                    <option value="Streets">Streets</option>
-                    <option value="Tent">Tent</option>
-                    <option value="Under Bridge">Under Bridge</option>
-                    <option value="Unknown">Unknown</option>
-                    <option value="Vehicle">Vehicle</option>
-                    <option value="Other">Other</option>
-                  </select> -->
-                  <!-- <span *ngIf="!isAdmin">{{ item.dwelling }}</span> -->
-                  <span>{{ item.dwelling }}</span>
-                </td>
-                <td>
-                  <!-- <select *ngIf="isAdmin" class="form-control" [(ngModel)]="item.where_sleep_last_night"
-                    (ngModelChange)="saveDwelling(item)">
-                    <option value="Abandoned Structure">Abandoned Structure</option>
-                    <option value="Apartment">Apartment</option>
-                    <option value="Assisted Living">Assisted Living</option>
-                    <option value="Broken Down Van">Broken Down Van</option>
-                    <option value="Camper">Camper</option>
-                    <option value="Couch Surfing">Couch Surfing</option>
-                    <option value="Family">Family</option>
-                    <option value="Garage">Garage</option>
-                    <option value="Halfway House">Halfway House</option>
-                    <option value="Hospital">Hospital</option>
-                    <option value="House">House</option>
-                    <option value="Mobile Home">Mobile Home</option>
-                    <option value="Motel">Motel</option>
-                    <option value="Nursing Home">Nursing Home</option>
-                    <option value="Shack">Shack</option>
-                    <option value="Shelter">Shelter</option>
-                    <option value="Streets">Streets</option>
-                    <option value="Tent">Tent</option>
-                    <option value="Under Bridge">Under Bridge</option>
-                    <option value="Unknown">Unknown</option>
-                    <option value="Vehicle">Vehicle</option>
-                    <option value="Other">Other</option>
-                  </select> -->
-                  <!-- <span *ngIf="!isAdmin">{{ item.where_sleep_last_night }}</span> -->
-                  <span>{{ item.where_sleep_last_night }}</span>
-                </td>
-                <td>
-                  <textarea *ngIf="isAdmin" class="form-control" rows="3" [(ngModel)]="item.notes"
-                    (ngModelChange)="saveDwelling(item)"></textarea>
-                  <span *ngIf="!isAdmin">{{ item.notes }}</span>
-                </td>
-                <td>
-                  <button type="button" class="btn btn-primary" (click)="removeClientDwelling(item.id)" *ngIf="isAdmin">
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <div class="col-lg-12 col-md-12" *ngIf="!heatRoute">
-      <div class="background-color">
-        <h4>
-          Homeless History
-          <button type="button" id="newHistoryButton" (click)="goToTop(); clientHomelessHistoryMdl.showModal()"
-            class="btn btn-primary" style="float: right">
-            New History
-          </button>
-        </h4>
-        <div class="table-responsive">
-          <table class="table" id="histories">
-            <colgroup>
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-              <col span="1" style="width: 20%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>First Time Homeless?</th>
-                <th>Date Became Homeless</th>
-                <th>Reason for Homelessness</th>
-                <th>Notes</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let item of homelessHistories">
-                <td>
-                  <select *ngIf="isAdmin" class="form-control" [(ngModel)]="item.first_time_homeless"
+                  (ngModelChange)="saveDwelling(item)">
+                  <option value="Abandoned Structure">Abandoned Structure</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="Broken Down Van">Broken Down Van</option>
+                  <option value="Camper">Camper</option>
+                  <option value="Couch Surfing">Couch Surfing</option>
+                  <option value="Family">Family</option>
+                  <option value="Garage">Garage</option>
+                  <option value="Halfway House">Halfway House</option>
+                  <option value="Hospital">Hospital</option>
+                  <option value="House">House</option>
+                  <option value="Mobile Home">Mobile Home</option>
+                  <option value="Motel">Motel</option>
+                  <option value="Nursing Home">Nursing Home</option>
+                  <option value="Shack">Shack</option>
+                  <option value="Shelter">Shelter</option>
+                  <option value="Streets">Streets</option>
+                  <option value="Tent">Tent</option>
+                  <option value="Under Bridge">Under Bridge</option>
+                  <option value="Unknown">Unknown</option>
+                  <option value="Vehicle">Vehicle</option>
+                  <option value="Other">Other</option>
+                </select> -->
+                <!-- <span *ngIf="!isAdmin">{{ item.dwelling }}</span> -->
+                <span>{{ item.dwelling }}</span>
+              </td>
+              <td>
+                <!-- <select *ngIf="isAdmin" class="form-control" [(ngModel)]="item.where_sleep_last_night"
+                (ngModelChange)="saveDwelling(item)">
+                <option value="Abandoned Structure">Abandoned Structure</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Assisted Living">Assisted Living</option>
+                <option value="Broken Down Van">Broken Down Van</option>
+                <option value="Camper">Camper</option>
+                <option value="Couch Surfing">Couch Surfing</option>
+                <option value="Family">Family</option>
+                <option value="Garage">Garage</option>
+                <option value="Halfway House">Halfway House</option>
+                <option value="Hospital">Hospital</option>
+                <option value="House">House</option>
+                <option value="Mobile Home">Mobile Home</option>
+                <option value="Motel">Motel</option>
+                <option value="Nursing Home">Nursing Home</option>
+                <option value="Shack">Shack</option>
+                <option value="Shelter">Shelter</option>
+                <option value="Streets">Streets</option>
+                <option value="Tent">Tent</option>
+                <option value="Under Bridge">Under Bridge</option>
+                <option value="Unknown">Unknown</option>
+                <option value="Vehicle">Vehicle</option>
+                <option value="Other">Other</option>
+              </select> -->
+              <!-- <span *ngIf="!isAdmin">{{ item.where_sleep_last_night }}</span> -->
+              <span>{{ item.where_sleep_last_night }}</span>
+            </td>
+            <td>
+              @if (isAdmin) {
+                <textarea class="form-control" rows="3" [(ngModel)]="item.notes"
+                (ngModelChange)="saveDwelling(item)"></textarea>
+              }
+              @if (!isAdmin) {
+                <span>{{ item.notes }}</span>
+              }
+            </td>
+            <td>
+              @if (isAdmin) {
+                <button type="button" class="btn btn-primary" (click)="removeClientDwelling(item.id)">
+                  Delete
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+@if (!heatRoute) {
+  <div class="col-lg-12 col-md-12">
+    <div class="background-color">
+      <h4>
+        Homeless History
+        <button type="button" id="newHistoryButton" (click)="goToTop(); clientHomelessHistoryMdl.showModal()"
+          class="btn btn-primary" style="float: right">
+          New History
+        </button>
+      </h4>
+      <div class="table-responsive">
+        <table class="table" id="histories">
+          <colgroup>
+          <col span="1" style="width: 20%" />
+          <col span="1" style="width: 20%" />
+          <col span="1" style="width: 20%" />
+          <col span="1" style="width: 20%" />
+          <col span="1" style="width: 20%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>First Time Homeless?</th>
+            <th>Date Became Homeless</th>
+            <th>Reason for Homelessness</th>
+            <th>Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of homelessHistories; track item) {
+            <tr>
+              <td>
+                @if (isAdmin) {
+                  <select class="form-control" [(ngModel)]="item.first_time_homeless"
                     (ngModelChange)="saveHomelessHistory(item)">
                     <option [ngValue]="true">Yes</option>
                     <option [ngValue]="false">No</option>
                   </select>
-                  <span *ngIf="!isAdmin">{{ item.first_time_homeless ? 'Yes' : 'No' }}</span>
-                </td>
-                <td>
-                  <input *ngIf="isAdmin" type="date" class="form-control" [(ngModel)]="item.date_became_homeless"
+                }
+                @if (!isAdmin) {
+                  <span>{{ item.first_time_homeless ? 'Yes' : 'No' }}</span>
+                }
+              </td>
+              <td>
+                @if (isAdmin) {
+                  <input type="date" class="form-control" [(ngModel)]="item.date_became_homeless"
                     (ngModelChange)="saveHomelessHistory(item)" />
-                  <span *ngIf="!isAdmin">{{ item.date_became_homeless | date: "shortDate" }}</span>
-                </td>
-                <td>
-                  <!-- <select *ngIf="isAdmin" class="form-control" [(ngModel)]="item.reason_for_homelessness"
-                      (ngModelChange)="saveHomelessHistory(item)">
-                      <option *ngFor="let reason of reasonForHomelessnessOptions" [value]="reason">{{ reason }}</option>
-                    </select>
-                    <span *ngIf="!isAdmin">{{ item.reason_for_homelessness }}</span> -->
-                  <span>{{ item.reason_for_homelessness }}</span>
-                </td>
-                <td>
-                  <textarea *ngIf="isAdmin" class="form-control" rows="3" [(ngModel)]="item.note"
-                    (ngModelChange)="saveHomelessHistory(item)"></textarea>
-                  <span *ngIf="!isAdmin">{{ item.note }}</span>
-                </td>
-                <td>
-                  <button type="button" class="btn btn-primary" (click)="removeClientHomelessHistory(item.id)"
-                    *ngIf="isAdmin">
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    </details>
-
-    <details class="profile-accordion" (toggle)="onRequestsToggle($event)">
-      <summary><h4 class="d-inline">Requests and Preferences</h4></summary>
-      <div *ngIf="requestsLoading" class="text-muted">Loading requests...</div>
-      <div *ngIf="requestsError" class="text-danger">
-        Some requests could not be loaded. Close and reopen this section to retry.
-      </div>
-    <div class="col-lg-12 col-md-12">
-      <h4>
-        Requested Items
-        <button id="new-item-btn" type="button" (click)="goToTop(); requestItemMdl.showModal()"
-          class="btn btn-primary float-right" style="float: right">
-          New Item
-        </button>
-      </h4>
-      <div class="table-responsive">
-        <table class="table" id="items">
-          <colgroup>
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Description</th>
-              <th>Created At</th>
-              <th>On Cart</th>
-              <th></th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let item of requestedItems">
-              <td>{{ item.item_description }}</td>
-              <td>{{ item.created_at | date: "shortDate" }}</td>
-              <td>
-                <button *ngIf="isAdmin" type="button" class="btn btn-outline-primary" (click)="toggleOnCart(item)">
-                  {{ item.fulfilled ? 'Yes' : 'No' }}
-                </button>
-                <span *ngIf="!isAdmin">{{ item.fulfilled ? 'Yes' : 'No' }}</span>
+                }
+                @if (!isAdmin) {
+                  <span>{{ item.date_became_homeless | date: "shortDate" }}</span>
+                }
               </td>
               <td>
-                <button type="button" class="btn btn-primary" (click)="receivedRequest(item.id)">
-                  Received
-                </button>
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" (click)="deleteRequest(item.id)">
+                <!-- <select *ngIf="isAdmin" class="form-control" [(ngModel)]="item.reason_for_homelessness"
+                (ngModelChange)="saveHomelessHistory(item)">
+                <option *ngFor="let reason of reasonForHomelessnessOptions" [value]="reason">{{ reason }}</option>
+              </select>
+              <span *ngIf="!isAdmin">{{ item.reason_for_homelessness }}</span> -->
+              <span>{{ item.reason_for_homelessness }}</span>
+            </td>
+            <td>
+              @if (isAdmin) {
+                <textarea class="form-control" rows="3" [(ngModel)]="item.note"
+                (ngModelChange)="saveHomelessHistory(item)"></textarea>
+              }
+              @if (!isAdmin) {
+                <span>{{ item.note }}</span>
+              }
+            </td>
+            <td>
+              @if (isAdmin) {
+                <button type="button" class="btn btn-primary" (click)="removeClientHomelessHistory(item.id)"
+                  >
                   Delete
                 </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+}
+</details>
+
+<details class="profile-accordion" (toggle)="onRequestsToggle($event)">
+  <summary><h4 class="d-inline">Requests and Preferences</h4></summary>
+  @if (requestsLoading) {
+    <div class="text-muted">Loading requests...</div>
+  }
+  @if (requestsError) {
+    <div class="text-danger">
+      Some requests could not be loaded. Close and reopen this section to retry.
     </div>
-    <div *ngIf="receivedItems.length > 0" class="col-lg-12 col-md-12">
-      <h4>Recently Received Items</h4>
-      <input class="form-control small-filter" type="text" placeholder="Filter items"
-        (keyup)="filterReceivedItems(receivedFilter.value)" #receivedFilter />
+  }
+  <div class="col-lg-12 col-md-12">
+    <h4>
+      Requested Items
+      <button id="new-item-btn" type="button" (click)="goToTop(); requestItemMdl.showModal()"
+        class="btn btn-primary float-right" style="float: right">
+        New Item
+      </button>
+    </h4>
+    <div class="table-responsive">
+      <table class="table" id="items">
+        <colgroup>
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Created At</th>
+          <th>On Cart</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of requestedItems; track item) {
+          <tr>
+            <td>{{ item.item_description }}</td>
+            <td>{{ item.created_at | date: "shortDate" }}</td>
+            <td>
+              @if (isAdmin) {
+                <button type="button" class="btn btn-outline-primary" (click)="toggleOnCart(item)">
+                  {{ item.fulfilled ? 'Yes' : 'No' }}
+                </button>
+              }
+              @if (!isAdmin) {
+                <span>{{ item.fulfilled ? 'Yes' : 'No' }}</span>
+              }
+            </td>
+            <td>
+              <button type="button" class="btn btn-primary" (click)="receivedRequest(item.id)">
+                Received
+              </button>
+            </td>
+            <td>
+              <button type="button" class="btn btn-primary" (click)="deleteRequest(item.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+@if (receivedItems.length > 0) {
+  <div class="col-lg-12 col-md-12">
+    <h4>Recently Received Items</h4>
+    <input class="form-control small-filter" type="text" placeholder="Filter items"
+      (keyup)="filterReceivedItems(receivedFilter.value)" #receivedFilter />
       <div class="table-responsive">
         <table class="table" id="items">
           <colgroup>
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-          </colgroup>
-          <thead>
+          <col span="1" style="width: 25%" />
+          <col span="1" style="width: 25%" />
+          <col span="1" style="width: 25%" />
+          <col span="1" style="width: 25%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Created At</th>
+            <th>Received At</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of filteredReceivedItems; track item) {
             <tr>
-              <th>Description</th>
-              <th>Created At</th>
-              <th>Received At</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let item of filteredReceivedItems">
               <td>{{ item.item_description }}</td>
               <td>{{ item.created_at | date: "shortDate" }}</td>
               <td>{{ item.updated_at | date: "shortDate" }}</td>
               <td></td>
               <td>
-                <button type="button" class="btn btn-primary" (click)="removeReceivedItem(item.id)" *ngIf="isAdmin">
-                  Remove
-                </button>
+                @if (isAdmin) {
+                  <button type="button" class="btn btn-primary" (click)="removeReceivedItem(item.id)">
+                    Remove
+                  </button>
+                }
               </td>
             </tr>
-          </tbody>
-        </table>
-      </div>
+          }
+        </tbody>
+      </table>
     </div>
-    <div class="col-lg-12 col-md-12">
-      <h4>
-        Prayer Requests
-        <button type="button" (click)="goToTop(); prayerRequestsNeedsMdl.showModal()"
-          class="btn btn-primary float-right">
-          New Prayer Request
-        </button>
-      </h4>
-      <div class="table-responsive">
-        <table class="table" id="prayerRequestsNeeds">
-          <colgroup>
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Description</th>
-              <th>Created At</th>
-              <th></th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let request of prayerRequestsAndNeeds">
-              <td>
-                {{ request.detail }}
-              </td>
-              <td>
-                {{ request.created_at | date: "shortDate" }}
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" (click)="removePrayerRequestNeed(request.id)">
-                  Remove
-                </button>
-              </td>
-              <td></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+  </div>
+}
+<div class="col-lg-12 col-md-12">
+  <h4>
+    Prayer Requests
+    <button type="button" (click)="goToTop(); prayerRequestsNeedsMdl.showModal()"
+      class="btn btn-primary float-right">
+      New Prayer Request
+    </button>
+  </h4>
+  <div class="table-responsive">
+    <table class="table" id="prayerRequestsNeeds">
+      <colgroup>
+      <col span="1" style="width: 25%" />
+      <col span="1" style="width: 25%" />
+      <col span="1" style="width: 25%" />
+      <col span="1" style="width: 25%" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th>Created At</th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (request of prayerRequestsAndNeeds; track request) {
+        <tr>
+          <td>
+            {{ request.detail }}
+          </td>
+          <td>
+            {{ request.created_at | date: "shortDate" }}
+          </td>
+          <td>
+            <button type="button" class="btn btn-primary" (click)="removePrayerRequestNeed(request.id)">
+              Remove
+            </button>
+          </td>
+          <td></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+</div>
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <div class="background-color">
       <h4>
         Likes
@@ -830,49 +1030,6 @@
       <div class="table-responsive">
         <table class="table heater-table" id="likes">
           <colgroup>
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Description</th>
-              <th>Created At</th>
-              <th></th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let like of clientLikes">
-              <td>
-                {{ like.description }}
-              </td>
-              <td>
-                {{ like.created_at | date: "shortDate" }}
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" (click)="removeLike(like.id)">
-                  Remove
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
-    <h4>
-      Dislikes
-      <button id="new-dislike-btn" type="button" (click)="goToTop(); dislikeMdl.showModal()"
-        class="btn btn-primary float-right">
-        New Dislike
-      </button>
-    </h4>
-    <div class="table-responsive">
-      <table class="table" id="dislikes">
-        <colgroup>
           <col span="1" style="width: 25%" />
           <col span="1" style="width: 25%" />
           <col span="1" style="width: 25%" />
@@ -887,7 +1044,55 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let dislike of clientDislikes">
+          @for (like of clientLikes; track like) {
+            <tr>
+              <td>
+                {{ like.description }}
+              </td>
+              <td>
+                {{ like.created_at | date: "shortDate" }}
+              </td>
+              <td>
+                <button type="button" class="btn btn-primary" (click)="removeLike(like.id)">
+                  Remove
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+}
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
+    <h4>
+      Dislikes
+      <button id="new-dislike-btn" type="button" (click)="goToTop(); dislikeMdl.showModal()"
+        class="btn btn-primary float-right">
+        New Dislike
+      </button>
+    </h4>
+    <div class="table-responsive">
+      <table class="table" id="dislikes">
+        <colgroup>
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Created At</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (dislike of clientDislikes; track dislike) {
+          <tr>
             <td>
               {{ dislike.description }}
             </td>
@@ -900,14 +1105,16 @@
               </button>
             </td>
           </tr>
-        </tbody>
-      </table>
-    </div>
+        }
+      </tbody>
+    </table>
   </div>
-    </details>
-  </div>
-  <details class="profile-accordion">
-    <summary><h4 class="d-inline">Notes</h4></summary>
+</div>
+}
+</details>
+</div>
+<details class="profile-accordion">
+  <summary><h4 class="d-inline">Notes</h4></summary>
   <div class="col-lg-12 col-md-12">
     <div class="background-color">
       <h4>
@@ -919,66 +1126,92 @@
       <div class="table-responsive">
         <table class="table" id="notes">
           <colgroup>
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Date Added</th>
-              <th>Source</th>
-              <th>Note</th>
-              <th></th>
-            </tr>
-          </thead>
+          <col span="1" style="width: 25%" />
+          <col span="1" style="width: 25%" />
+          <col span="1" style="width: 25%" />
+          <col span="1" style="width: 25%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Date Added</th>
+            <th>Source</th>
+            <th>Note</th>
+            <th></th>
+          </tr>
+        </thead>
 
-          <tbody>
-            <tr *ngFor="let note of notes">
+        <tbody>
+          @for (note of notes; track note) {
+            <tr>
               <td>{{ note.created_at | date: "short" }}</td>
               <td><select id="note_type" class="form-control" style="float: left" #hrt [(ngModel)]="note.source"
-                  name="note_type" (change)="onNoteTypeChange(note)">
-                  <option value="Aftercare">Aftercare</option>
-                  <option value="Circle of Friends" *ngIf="isAdmin">Circle of Friends</option>
-                  <option value="Client Advocate" *ngIf="isAdmin">Client Advocate</option>
-                  <option value="Email" *ngIf="isAdmin">Email</option>
-                  <option value="Heat">Heat</option>
-                  <option value="Meeting" *ngIf="isAdmin">Meeting</option>
-                  <option value="Outreach">Outreach</option>
-                  <option value="Phone" *ngIf="isAdmin">Phone</option>
-                  <option value="PINNED NOTE" *ngIf="isAdmin">PINNED NOTE</option>
-                  <option value="Resource Center" *ngIf="isAdmin">Resource Center</option>
-                  <option value="RESOURCE CENTER ALERT" *ngIf="isAdmin">RESOURCE CENTER ALERT</option>
-                  <option value="Staff: Carrie">Staff: Carrie</option>
-                  <option value="Staff: Megan">Staff: Megan</option>
-                  <option value="Staff: Pat">Staff: Pat</option>
-                  <option value="Staff: Sean">Staff: Sean</option>
-                  <option value="WARNING" *ngIf="isAdmin">WARNING</option>
-                </select></td>
+                name="note_type" (change)="onNoteTypeChange(note)">
+                <option value="Aftercare">Aftercare</option>
+                @if (isAdmin) {
+                  <option value="Circle of Friends">Circle of Friends</option>
+                }
+                @if (isAdmin) {
+                  <option value="Client Advocate">Client Advocate</option>
+                }
+                @if (isAdmin) {
+                  <option value="Email">Email</option>
+                }
+                <option value="Heat">Heat</option>
+                @if (isAdmin) {
+                  <option value="Meeting">Meeting</option>
+                }
+                <option value="Outreach">Outreach</option>
+                @if (isAdmin) {
+                  <option value="Phone">Phone</option>
+                }
+                @if (isAdmin) {
+                  <option value="PINNED NOTE">PINNED NOTE</option>
+                }
+                @if (isAdmin) {
+                  <option value="Resource Center">Resource Center</option>
+                }
+                @if (isAdmin) {
+                  <option value="RESOURCE CENTER ALERT">RESOURCE CENTER ALERT</option>
+                }
+                <option value="Staff: Carrie">Staff: Carrie</option>
+                <option value="Staff: Megan">Staff: Megan</option>
+                <option value="Staff: Pat">Staff: Pat</option>
+                <option value="Staff: Sean">Staff: Sean</option>
+                @if (isAdmin) {
+                  <option value="WARNING">WARNING</option>
+                }
+              </select></td>
               <td>{{ note.note }}</td>
-              <td *ngIf="isAdmin">
-                <button type="button" class="btn btn-primary" (click)="removeNote(note.id)">
-                  Remove
-                </button>
-              </td>
+              @if (isAdmin) {
+                <td>
+                  <button type="button" class="btn btn-primary" (click)="removeNote(note.id)">
+                    Remove
+                  </button>
+                </td>
+              }
             </tr>
-          </tbody>
-        </table>
-      </div>
+          }
+        </tbody>
+      </table>
     </div>
   </div>
-  </details>
-  <details class="profile-accordion" (toggle)="onAssetsToggle($event)">
-    <summary>
-      <div>
-        <h4>Tents, Pets, and Referrals</h4>
-        <small>Equipment, pet information, and services provided</small>
-      </div>
-    </summary>
-    <div *ngIf="profileSectionStates.assets.loading" class="text-muted">Loading tents, pets, and referrals...</div>
-    <div *ngIf="profileSectionStates.assets.error" class="text-danger">
+</div>
+</details>
+<details class="profile-accordion" (toggle)="onAssetsToggle($event)">
+  <summary>
+    <div>
+      <h4>Tents, Pets, and Referrals</h4>
+      <small>Equipment, pet information, and services provided</small>
+    </div>
+  </summary>
+  @if (profileSectionStates.assets.loading) {
+    <div class="text-muted">Loading tents, pets, and referrals...</div>
+  }
+  @if (profileSectionStates.assets.error) {
+    <div class="text-danger">
       Tents, pets, and referrals could not be loaded. Close and reopen this section to retry.
     </div>
+  }
   <div class="col-lg-12 col-md-12">
     <h4>
       Tent
@@ -990,29 +1223,30 @@
     <div class="table-responsive">
       <table class="table" id="tents">
         <colgroup>
-          <col span="1" style="width: 12%" />
-          <col span="1" style="width: 12%" />
-          <col span="1" style="width: 12%" />
-          <col span="1" style="width: 12%" />
-          <col span="1" style="width: 12%" />
-          <col span="1" style="width: 12%" />
-          <col span="1" style="width: 12%" />
-          <col span="1" style="width: 12%" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Date Added</th>
-            <th>Tent Type</th>
-            <th>Condition</th>
-            <th>Given by</th>
-            <th>Set up by</th>
-            <th>Rejected?</th>
-            <th>Notes</th>
-          </tr>
-        </thead>
+        <col span="1" style="width: 12%" />
+        <col span="1" style="width: 12%" />
+        <col span="1" style="width: 12%" />
+        <col span="1" style="width: 12%" />
+        <col span="1" style="width: 12%" />
+        <col span="1" style="width: 12%" />
+        <col span="1" style="width: 12%" />
+        <col span="1" style="width: 12%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Date Added</th>
+          <th>Tent Type</th>
+          <th>Condition</th>
+          <th>Given by</th>
+          <th>Set up by</th>
+          <th>Rejected?</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
 
-        <tbody>
-          <tr *ngFor="let tent of tents; let rowIndex = index">
+      <tbody>
+        @for (tent of tents; track tent; let rowIndex = $index) {
+          <tr>
             <td>{{ tent.date_given | date: "short" }}</td>
             <td>{{ tent.tent_type }}</td>
             <td>{{ tent.condition }}</td>
@@ -1021,86 +1255,93 @@
             <td>{{ tent.rejected ? 'Yes' : 'No' }}</td>
             <td>{{ tent.notes }}</td>
             <td>
-              <button type="button" class="btn btn-primary" (click)="removeTent(tent.id)" *ngIf="isAdmin">
-                Remove
-              </button>
+              @if (isAdmin) {
+                <button type="button" class="btn btn-primary" (click)="removeTent(tent.id)">
+                  Remove
+                </button>
+              }
             </td>
           </tr>
-        </tbody>
-      </table>
-    </div>
+        }
+      </tbody>
+    </table>
   </div>
-  <div class="col-lg-12 col-md-12">
-    <div class="background-color">
-      <h4>
-        Pets
-        <button id="new-pet-btn" type="button" (click)="goToTop(); petsMdl.showModal()"
-          class="btn btn-primary float-right">
-          New Pet
-        </button>
-      </h4>
-      <div class="table-responsive">
-        <table class="table heater-table" id="petList">
-          <colgroup>
-            <col span="1" style="width: 16%" />
-            <col span="1" style="width: 16%" />
-            <col span="1" style="width: 16%" />
-            <col span="1" style="width: 16%" />
-            <col span="1" style="width: 16%" />
-            <col span="1" style="width: 16%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Pet Type</th>
-              <th>Name</th>
-              <th>Breed</th>
-              <th>Age</th>
-              <th>Food Requested</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let pet of pets">
-              <td>
-                {{ pet.pet_type }}
-              </td>
-              <td>
-                <input type="text" class="form-control control-max" (change)="updatePetInfo(pet)"
-                  [(ngModel)]="pet.pet_name" />
+</div>
+<div class="col-lg-12 col-md-12">
+  <div class="background-color">
+    <h4>
+      Pets
+      <button id="new-pet-btn" type="button" (click)="goToTop(); petsMdl.showModal()"
+        class="btn btn-primary float-right">
+        New Pet
+      </button>
+    </h4>
+    <div class="table-responsive">
+      <table class="table heater-table" id="petList">
+        <colgroup>
+        <col span="1" style="width: 16%" />
+        <col span="1" style="width: 16%" />
+        <col span="1" style="width: 16%" />
+        <col span="1" style="width: 16%" />
+        <col span="1" style="width: 16%" />
+        <col span="1" style="width: 16%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Pet Type</th>
+          <th>Name</th>
+          <th>Breed</th>
+          <th>Age</th>
+          <th>Food Requested</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (pet of pets; track pet) {
+          <tr>
+            <td>
+              {{ pet.pet_type }}
+            </td>
+            <td>
+              <input type="text" class="form-control control-max" (change)="updatePetInfo(pet)"
+                [(ngModel)]="pet.pet_name" />
               </td>
               <td>
                 <input type="text" class="form-control control-max" (change)="updatePetInfo(pet)"
                   [(ngModel)]="pet.breed" />
-              </td>
-              <td>
-                <input type="text" class="form-control control-max" (change)="updatePetInfo(pet)"
-                  [(ngModel)]="pet.age" />
-              </td>
-              <td>
-                <button type="button" class="btn btn-outline-primary" (click)="updateNeedPetFood(pet)">{{
-                  pet.food_requested ? 'Yes' : 'No' }}</button>
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" (click)="removePet(pet.id)" *ngIf="isAdmin">
-                  Remove
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+                </td>
+                <td>
+                  <input type="text" class="form-control control-max" (change)="updatePetInfo(pet)"
+                    [(ngModel)]="pet.age" />
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-outline-primary" (click)="updateNeedPetFood(pet)">{{
+                    pet.food_requested ? 'Yes' : 'No' }}</button>
+                  </td>
+                  <td>
+                    @if (isAdmin) {
+                      <button type="button" class="btn btn-primary" (click)="removePet(pet.id)">
+                        Remove
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="col-lg-12 col-md-12">
-    <h4>
-      Referrals/Resources
-      <button type="button" (click)="goToTop(); referralsResourcesMdl.showModal()" class="btn btn-primary float-right">
-        New Referral/Resource
-      </button>
-    </h4>
-    <div class="table-responsive">
-      <table class="table" id="referralsResources">
-        <colgroup>
+    <div class="col-lg-12 col-md-12">
+      <h4>
+        Referrals/Resources
+        <button type="button" (click)="goToTop(); referralsResourcesMdl.showModal()" class="btn btn-primary float-right">
+          New Referral/Resource
+        </button>
+      </h4>
+      <div class="table-responsive">
+        <table class="table" id="referralsResources">
+          <colgroup>
           <col span="1" style="width: 25%" />
           <col span="1" style="width: 25%" />
           <col span="1" style="width: 25%" />
@@ -1117,117 +1358,138 @@
         </thead>
 
         <tbody>
-          <tr *ngFor="let referral of referralsResources; let rowIndex = index">
-            <td>{{ referral.created_at | date: "short" }}</td>
-            <td>{{ referral.referral_type }}</td>
-            <td>{{ referral.quantity }}</td>
-            <td>{{ referral.notes }}</td>
-            <td>
-              <button type="button" class="btn btn-primary" (click)="removeReferralResource(referral.id)">
-                Remove
-              </button>
-            </td>
-          </tr>
+          @for (referral of referralsResources; track referral; let rowIndex = $index) {
+            <tr>
+              <td>{{ referral.created_at | date: "short" }}</td>
+              <td>{{ referral.referral_type }}</td>
+              <td>{{ referral.quantity }}</td>
+              <td>{{ referral.notes }}</td>
+              <td>
+                <button type="button" class="btn btn-primary" (click)="removeReferralResource(referral.id)">
+                  Remove
+                </button>
+              </td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
   </div>
-  </details>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+</details>
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <details class="profile-accordion" (toggle)="onVitalRecordsToggle($event)">
       <summary><h4 class="d-inline">Vital Records</h4></summary>
-      <div *ngIf="documentsLoading" class="text-muted">Loading vital records...</div>
-      <div *ngIf="documentsError" class="text-danger">
-        Some vital records could not be loaded. Close and reopen this section to retry.
-      </div>
+      @if (documentsLoading) {
+        <div class="text-muted">Loading vital records...</div>
+      }
+      @if (documentsError) {
+        <div class="text-danger">
+          Some vital records could not be loaded. Close and reopen this section to retry.
+        </div>
+      }
       <button type="button" class="btn btn-primary float-right" (click)="goToTop(); vitalRecordMdl.showModal()">
         Add Vital Record
       </button>
       <h5>Documents Stored</h5>
-    <div class="table-responsive">
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Type</th>
-            <th>Notes</th>
-            <th>Date Entered</th>
-            <th>Agreement Signed</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let record of activeVitalRecords">
-            <td>{{ record.document_type }}</td>
-            <td>{{ record.notes }}</td>
-            <td>{{ record.entered_on | date: 'shortDate' }}</td>
-            <td>{{ record.signed_agreement ? 'Yes' : 'No' }}</td>
-            <td>
-              <button type="button" class="btn btn-outline-primary mr-2" (click)="vitalRecordMdl.showModal(record)">
-                Edit
-              </button>
-              <button type="button" class="btn btn-primary" (click)="retrieveVitalRecord(record)">
-                Mark Retrieved
-              </button>
-            </td>
-          </tr>
-          <tr *ngIf="activeVitalRecords.length === 0">
-            <td colspan="5">No documents currently stored.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <h5>Recently Retrieved</h5>
-    <div class="table-responsive">
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Type</th>
-            <th>Notes</th>
-            <th>Date Entered</th>
-            <th>Date Retrieved</th>
-            <th>Agreement Signed</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let record of recentlyRetrievedVitalRecords">
-            <td>{{ record.document_type }}</td>
-            <td>{{ record.notes }}</td>
-            <td>{{ record.entered_on | date: 'shortDate' }}</td>
-            <td>{{ record.retrieved_on | date: 'shortDate' }}</td>
-            <td>{{ record.signed_agreement ? 'Yes' : 'No' }}</td>
-            <td>
-              <button type="button" class="btn btn-outline-primary" (click)="vitalRecordMdl.showModal(record)">
-                Edit
-              </button>
-            </td>
-          </tr>
-          <tr *ngIf="recentlyRetrievedVitalRecords.length === 0">
-            <td colspan="6">No recently retrieved documents.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Notes</th>
+              <th>Date Entered</th>
+              <th>Agreement Signed</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (record of activeVitalRecords; track record) {
+              <tr>
+                <td>{{ record.document_type }}</td>
+                <td>{{ record.notes }}</td>
+                <td>{{ record.entered_on | date: 'shortDate' }}</td>
+                <td>{{ record.signed_agreement ? 'Yes' : 'No' }}</td>
+                <td>
+                  <button type="button" class="btn btn-outline-primary mr-2" (click)="vitalRecordMdl.showModal(record)">
+                    Edit
+                  </button>
+                  <button type="button" class="btn btn-primary" (click)="retrieveVitalRecord(record)">
+                    Mark Retrieved
+                  </button>
+                </td>
+              </tr>
+            }
+            @if (activeVitalRecords.length === 0) {
+              <tr>
+                <td colspan="5">No documents currently stored.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <h5>Recently Retrieved</h5>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Notes</th>
+              <th>Date Entered</th>
+              <th>Date Retrieved</th>
+              <th>Agreement Signed</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (record of recentlyRetrievedVitalRecords; track record) {
+              <tr>
+                <td>{{ record.document_type }}</td>
+                <td>{{ record.notes }}</td>
+                <td>{{ record.entered_on | date: 'shortDate' }}</td>
+                <td>{{ record.retrieved_on | date: 'shortDate' }}</td>
+                <td>{{ record.signed_agreement ? 'Yes' : 'No' }}</td>
+                <td>
+                  <button type="button" class="btn btn-outline-primary" (click)="vitalRecordMdl.showModal(record)">
+                    Edit
+                  </button>
+                </td>
+              </tr>
+            }
+            @if (recentlyRetrievedVitalRecords.length === 0) {
+              <tr>
+                <td colspan="6">No recently retrieved documents.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </details>
   </div>
-  <details class="profile-accordion" (toggle)="onGoalsToggle($event)">
-    <summary><h4 class="d-inline">Goals and Steps</h4></summary>
-    <div *ngIf="profileSectionStates.goals.loading" class="text-muted">Loading goals and steps...</div>
-    <div *ngIf="profileSectionStates.goals.error" class="text-danger">
+}
+<details class="profile-accordion" (toggle)="onGoalsToggle($event)">
+  <summary><h4 class="d-inline">Goals and Steps</h4></summary>
+  @if (profileSectionStates.goals.loading) {
+    <div class="text-muted">Loading goals and steps...</div>
+  }
+  @if (profileSectionStates.goals.error) {
+    <div class="text-danger">
       Goals and steps could not be loaded. Close and reopen this section to retry.
     </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
-    <div class="background-color">
-      <h4>
-        Goals
-        <button id="new-goal-btn" type="button" (click)="goToTop(); goalMdl.showModal()"
-          class="btn btn-primary float-right">
-          New Goal
-        </button>
-      </h4>
-      <div class="table-responsive">
-        <table class="table" id="goals">
-          <colgroup>
+  }
+  @if (isAdmin) {
+    <div class="col-lg-12 col-md-12">
+      <div class="background-color">
+        <h4>
+          Goals
+          <button id="new-goal-btn" type="button" (click)="goToTop(); goalMdl.showModal()"
+            class="btn btn-primary float-right">
+            New Goal
+          </button>
+        </h4>
+        <div class="table-responsive">
+          <table class="table" id="goals">
+            <colgroup>
             <col span="1" style="width: 25%" />
             <col span="1" style="width: 25%" />
             <col span="1" style="width: 25%" />
@@ -1242,197 +1504,240 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let goal of goalsAndSteps">
-              <td>
-                {{ goal.description }}
-              </td>
-              <td>
-                {{ goal.created_at | date: "shortDate" }}
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" (click)="completedGoal(goal)">
-                  Completed
-                </button>
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" (click)="removeGoal(goal.id)">
-                  Remove
-                </button>
-              </td>
-            </tr>
+            @for (goal of goalsAndSteps; track goal) {
+              <tr>
+                <td>
+                  {{ goal.description }}
+                </td>
+                <td>
+                  {{ goal.created_at | date: "shortDate" }}
+                </td>
+                <td>
+                  <button type="button" class="btn btn-primary" (click)="completedGoal(goal)">
+                    Completed
+                  </button>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-primary" (click)="removeGoal(goal.id)">
+                    Remove
+                  </button>
+                </td>
+              </tr>
+            }
           </tbody>
         </table>
       </div>
     </div>
   </div>
-  <div class="col-lg-12 col-md-12">
-    <div class="background-color">
-      <h4>
-        Steps Taken
+}
+<div class="col-lg-12 col-md-12">
+  <div class="background-color">
+    <h4>
+      Steps Taken
+      @if (isAdmin) {
         <button id="new-step-btn" type="button" (click)="goToTop(); clientStepMdl.showModal()"
-          class="btn btn-primary float-right" *ngIf="isAdmin">
+          class="btn btn-primary float-right">
           New Step
         </button>
-      </h4>
-      <div class="table-responsive">
-        <table class="table" id="steps">
-          <colgroup>
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Step Type</th>
-              <th>Date Completed</th>
-              <th>Notes</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let step of steps">
-              <td>
-                {{ step.step_type }}
-              </td>
-              <td>
-                <input *ngIf="isAdmin" type="date" class="form-control" [ngModel]="formatDate(step.date_completed)"
+      }
+    </h4>
+    <div class="table-responsive">
+      <table class="table" id="steps">
+        <colgroup>
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Step Type</th>
+          <th>Date Completed</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (step of steps; track step) {
+          <tr>
+            <td>
+              {{ step.step_type }}
+            </td>
+            <td>
+              @if (isAdmin) {
+                <input type="date" class="form-control" [ngModel]="formatDate(step.date_completed)"
                   (ngModelChange)="updateStepDate(step, $event)" />
-                <span *ngIf="!isAdmin">{{ step.date_completed | date: "shortDate" }}</span>
-              </td>
-              <td>
-                <textarea *ngIf="isAdmin" class="form-control" rows="3" [(ngModel)]="step.notes"
-                  (ngModelChange)="saveStep(step)"></textarea>
-                <span *ngIf="!isAdmin">{{ step.notes }}</span>
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" (click)="removeStep(step.id)" *ngIf="isAdmin">
+              }
+              @if (!isAdmin) {
+                <span>{{ step.date_completed | date: "shortDate" }}</span>
+              }
+            </td>
+            <td>
+              @if (isAdmin) {
+                <textarea class="form-control" rows="3" [(ngModel)]="step.notes"
+                (ngModelChange)="saveStep(step)"></textarea>
+              }
+              @if (!isAdmin) {
+                <span>{{ step.notes }}</span>
+              }
+            </td>
+            <td>
+              @if (isAdmin) {
+                <button type="button" class="btn btn-primary" (click)="removeStep(step.id)">
                   Remove
                 </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
   </div>
-  </details>
-  <details class="profile-accordion" (toggle)="onStabilityToggle($event)">
-    <summary>
-      <div>
-        <h4>Income, Barriers, Skills, and Legal History</h4>
-        <small>Income, debts, barriers, skills, felonies, and evictions</small>
-      </div>
-    </summary>
-    <div *ngIf="profileSectionStates.stability.loading" class="text-muted">Loading income, rent, and support records...</div>
-    <div *ngIf="profileSectionStates.stability.error" class="text-danger">
+</div>
+</div>
+</details>
+<details class="profile-accordion" (toggle)="onStabilityToggle($event)">
+  <summary>
+    <div>
+      <h4>Income, Barriers, Skills, and Legal History</h4>
+      <small>Income, debts, barriers, skills, felonies, and evictions</small>
+    </div>
+  </summary>
+  @if (profileSectionStates.stability.loading) {
+    <div class="text-muted">Loading income, rent, and support records...</div>
+  }
+  @if (profileSectionStates.stability.error) {
+    <div class="text-danger">
       These records could not be loaded. Close and reopen this section to retry.
     </div>
+  }
   <div class="col-lg-12 col-md-12">
     <h4>
       Client Income
-      <button id="new-income-btn" type="button" (click)="goToTop(); incomeMdl.showModal()"
-        class="btn btn-primary float-right" *ngIf="isAdmin">
-        New Income Record
-      </button>
+      @if (isAdmin) {
+        <button id="new-income-btn" type="button" (click)="goToTop(); incomeMdl.showModal()"
+          class="btn btn-primary float-right">
+          New Income Record
+        </button>
+      }
     </h4>
     <div class="table-responsive">
       <table class="table" id="income">
         <colgroup>
-          <col span="1" style="width: 20%" />
-          <col span="1" style="width: 20%" />
-          <col span="1" style="width: 20%" />
-          <col span="1" style="width: 20%" />
-          <col span="1" style="width: 20%" />
-        </colgroup>
-        <thead>
+        <col span="1" style="width: 20%" />
+        <col span="1" style="width: 20%" />
+        <col span="1" style="width: 20%" />
+        <col span="1" style="width: 20%" />
+        <col span="1" style="width: 20%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Have Income</th>
+          <th>Monthly Money?</th>
+          <th>What is your income from?</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (income of clientIncomes; track income) {
           <tr>
-            <th>Date</th>
-            <th>Have Income</th>
-            <th>Monthly Money?</th>
-            <th>What is your income from?</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let income of clientIncomes">
             <td>{{ income.created_at | date: "shortDate" }}</td>
             <td>
-              <button *ngIf="isAdmin" type="button" class="btn btn-outline-primary"
+              @if (isAdmin) {
+                <button type="button" class="btn btn-outline-primary"
                 (click)="updateHasClientIncome(income)">{{ income.has_income ? 'Yes' : 'No' }}</button>
-              <span *ngIf="!isAdmin">{{ income.has_income ? 'Yes' : 'No' }}</span>
+              }
+              @if (!isAdmin) {
+                <span>{{ income.has_income ? 'Yes' : 'No' }}</span>
+              }
             </td>
             <td>
-              <div *ngIf="isAdmin" class="input-group">
-                <span class="input-group-text">$</span>
-                <input type="text" class="form-control" (change)="updateClientIncome(income)"
-                  [(ngModel)]="income.monthly_money" />
-              </div>
-              <div *ngIf="!isAdmin">{{ income.monthly_money | currency }}</div>
-            </td>
-            <td>
-              <input *ngIf="isAdmin" type="text" class="form-control" (change)="updateClientIncome(income)"
-                [(ngModel)]="income.what_income_from" readonly />
-              <span *ngIf="!isAdmin">{{ income.what_income_from }}</span>
-            </td>
-            <td>
-              <button type="button" class="btn btn-primary" *ngIf="isAdmin" (click)="removeClientIncome(income.id)">
-                Delete
-              </button>
-            </td>
-          </tr>
+              @if (isAdmin) {
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="text" class="form-control" (change)="updateClientIncome(income)"
+                    [(ngModel)]="income.monthly_money" />
+                  </div>
+                }
+                @if (!isAdmin) {
+                  <div>{{ income.monthly_money | currency }}</div>
+                }
+              </td>
+              <td>
+                @if (isAdmin) {
+                  <input type="text" class="form-control" (change)="updateClientIncome(income)"
+                    [(ngModel)]="income.what_income_from" readonly />
+                }
+                @if (!isAdmin) {
+                  <span>{{ income.what_income_from }}</span>
+                }
+              </td>
+              <td>
+                @if (isAdmin) {
+                  <button type="button" class="btn btn-primary" (click)="removeClientIncome(income.id)">
+                    Delete
+                  </button>
+                }
+              </td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
   </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
-    <h4>
-      Rent Details
-      <button id="rent-details-btn" type="button"
-        (click)="goToTop(); clientRentDetailsMdl.showModal(clientId, clientRentDetail)"
-        class="btn btn-primary float-right">
-        {{ clientRentDetail ? 'Edit Rent Details' : 'Add Rent Details' }}
-      </button>
-    </h4>
-    <div class="table-responsive">
-      <table class="table" id="rent-details">
-        <thead>
-          <tr>
-            <th>Rent Cost</th>
-            <th>Utilities Cost</th>
-            <th>Who is Paying?</th>
-            <th>Note</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngIf="clientRentDetail; else noRentDetails">
-            <td>{{ clientRentDetail.rent_cost | currency }}</td>
-            <td>
-              {{ clientRentDetail.utilities_included ? 'Included' : (clientRentDetail.utilities_cost | currency) }}
-            </td>
-            <td>{{ clientRentDetail.who_is_paying }}</td>
-            <td>{{ clientRentDetail.note }}</td>
-          </tr>
-        </tbody>
-        <ng-template #noRentDetails>
-          <tr>
-            <td colspan="4" class="text-center text-muted">No rent details recorded</td>
-          </tr>
-        </ng-template>
-      </table>
+  @if (isAdmin) {
+    <div class="col-lg-12 col-md-12">
+      <h4>
+        Rent Details
+        <button id="rent-details-btn" type="button"
+          (click)="goToTop(); clientRentDetailsMdl.showModal(clientId, clientRentDetail)"
+          class="btn btn-primary float-right">
+          {{ clientRentDetail ? 'Edit Rent Details' : 'Add Rent Details' }}
+        </button>
+      </h4>
+      <div class="table-responsive">
+        <table class="table" id="rent-details">
+          <thead>
+            <tr>
+              <th>Rent Cost</th>
+              <th>Utilities Cost</th>
+              <th>Who is Paying?</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (clientRentDetail) {
+              <tr>
+                <td>{{ clientRentDetail.rent_cost | currency }}</td>
+                <td>
+                  {{ clientRentDetail.utilities_included ? 'Included' : (clientRentDetail.utilities_cost | currency) }}
+                </td>
+                <td>{{ clientRentDetail.who_is_paying }}</td>
+                <td>{{ clientRentDetail.note }}</td>
+              </tr>
+            } @else {
+              <tr>
+                <td colspan="4" class="text-center text-muted">No rent details recorded</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
-  </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
-    <h4>
-      Barriers
-      <button id="new-barrier-btn" type="button" (click)="goToTop(); clientBarrierMdl.showModal()"
-        class="btn btn-primary float-right">
-        New Barrier
-      </button>
-    </h4>
-    <div class="table-responsive">
-      <table class="table" id="barriers">
-        <colgroup>
+  }
+  @if (isAdmin) {
+    <div class="col-lg-12 col-md-12">
+      <h4>
+        Barriers
+        <button id="new-barrier-btn" type="button" (click)="goToTop(); clientBarrierMdl.showModal()"
+          class="btn btn-primary float-right">
+          New Barrier
+        </button>
+      </h4>
+      <div class="table-responsive">
+        <table class="table" id="barriers">
+          <colgroup>
           <col span="1" style="width: 30%" />
           <col span="1" style="width: 50%" />
           <col span="1" style="width: 10%" />
@@ -1447,21 +1752,25 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let barrier of clientBarriers">
-            <td>{{ barrier.barrier_type }}</td>
-            <td>{{ barrier.note }}</td>
-            <td>{{ barrier.created_at | date: "shortDate" }}</td>
-            <td>
-              <button type="button" class="btn btn-primary" (click)="removeClientBarrier(barrier.id)">
-                Remove
-              </button>
-            </td>
-          </tr>
+          @for (barrier of clientBarriers; track barrier) {
+            <tr>
+              <td>{{ barrier.barrier_type }}</td>
+              <td>{{ barrier.note }}</td>
+              <td>{{ barrier.created_at | date: "shortDate" }}</td>
+              <td>
+                <button type="button" class="btn btn-primary" (click)="removeClientBarrier(barrier.id)">
+                  Remove
+                </button>
+              </td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
   </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+}
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <h4>
       Client Debts
       <button id="new-debt-btn" type="button" (click)="goToTop(); clientDebtMdl.showModal()"
@@ -1472,21 +1781,22 @@
     <div class="table-responsive">
       <table class="table" id="clientDebts">
         <colgroup>
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-        </colgroup>
-        <thead>
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Debt Type</th>
+          <th>Amount</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (debt of clientDebts; track debt) {
           <tr>
-            <th>Debt Type</th>
-            <th>Amount</th>
-            <th>Notes</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let debt of clientDebts">
             <td>{{ debt.debt_type }}</td>
             <td>{{ debt.amount }}</td>
             <td>{{ debt.notes }}</td>
@@ -1496,11 +1806,14 @@
               </button>
             </td>
           </tr>
-        </tbody>
-      </table>
-    </div>
+        }
+      </tbody>
+    </table>
   </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+</div>
+}
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <h4>
       Client Felonies
       <button id="new-felony-btn" type="button" (click)="goToTop(); clientFelonyMdl.showModal()"
@@ -1511,21 +1824,22 @@
     <div class="table-responsive">
       <table class="table" id="clientFelonies">
         <colgroup>
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-        </colgroup>
-        <thead>
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Felony Type</th>
+          <th>Year Occurred</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (felony of clientFelonies; track felony) {
           <tr>
-            <th>Felony Type</th>
-            <th>Year Occurred</th>
-            <th>Notes</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let felony of clientFelonies">
             <td>{{ felony.felony_type }}</td>
             <td>{{ felony.year_occurred }}</td>
             <td>{{ felony.notes }}</td>
@@ -1535,11 +1849,14 @@
               </button>
             </td>
           </tr>
-        </tbody>
-      </table>
-    </div>
+        }
+      </tbody>
+    </table>
   </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+</div>
+}
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <h4>
       Past Evictions
       <button id="new-eviction-btn" type="button" (click)="goToTop(); clientEvictionMdl.showModal()"
@@ -1550,21 +1867,22 @@
     <div class="table-responsive">
       <table class="table" id="clientPastEvictions">
         <colgroup>
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-        </colgroup>
-        <thead>
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Eviction Type</th>
+          <th>Year Occurred</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (eviction of clientPastEvictions; track eviction) {
           <tr>
-            <th>Eviction Type</th>
-            <th>Year Occurred</th>
-            <th>Notes</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let eviction of clientPastEvictions">
             <td>{{ eviction.eviction_type }}</td>
             <td>{{ eviction.year_occurred }}</td>
             <td>{{ eviction.notes }}</td>
@@ -1574,11 +1892,14 @@
               </button>
             </td>
           </tr>
-        </tbody>
-      </table>
-    </div>
+        }
+      </tbody>
+    </table>
   </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+</div>
+}
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <h4>
       Client Skills
       <button id="new-skill-btn" type="button" (click)="goToTop(); clientSkillMdl.showModal()"
@@ -1589,19 +1910,20 @@
     <div class="table-responsive">
       <table class="table" id="clientSkills">
         <colgroup>
-          <col span="1" style="width: 40%" />
-          <col span="1" style="width: 40%" />
-          <col span="1" style="width: 20%" />
-        </colgroup>
-        <thead>
+        <col span="1" style="width: 40%" />
+        <col span="1" style="width: 40%" />
+        <col span="1" style="width: 20%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Skill</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (skill of clientSkills; track skill) {
           <tr>
-            <th>Skill</th>
-            <th>Notes</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let skill of clientSkills">
             <td>{{ skill.skill }}</td>
             <td>{{ skill.notes }}</td>
             <td>
@@ -1610,43 +1932,52 @@
               </button>
             </td>
           </tr>
-        </tbody>
-      </table>
-    </div>
+        }
+      </tbody>
+    </table>
   </div>
-  </details>
-  <details class="profile-accordion" (toggle)="onHealthToggle($event)">
-    <summary><h4 class="d-inline">Health and Insurance</h4></summary>
-    <div *ngIf="profileSectionStates.health.loading" class="text-muted">Loading health information...</div>
-    <div *ngIf="profileSectionStates.health.error" class="text-danger">
+</div>
+}
+</details>
+<details class="profile-accordion" (toggle)="onHealthToggle($event)">
+  <summary><h4 class="d-inline">Health and Insurance</h4></summary>
+  @if (profileSectionStates.health.loading) {
+    <div class="text-muted">Loading health information...</div>
+  }
+  @if (profileSectionStates.health.error) {
+    <div class="text-danger">
       Health information could not be loaded. Close and reopen this section to retry.
     </div>
+  }
   <div class="col-lg-12 col-md-12">
     <h4>
       Health Concerns
-      <button id="new-health-concern-btn" type="button" (click)="goToTop(); healthMdl.showModal()"
-        class="btn btn-primary float-right" *ngIf="isAdmin">
-        New Health Concern
-      </button>
+      @if (isAdmin) {
+        <button id="new-health-concern-btn" type="button" (click)="goToTop(); healthMdl.showModal()"
+          class="btn btn-primary float-right">
+          New Health Concern
+        </button>
+      }
     </h4>
     <div class="table-responsive">
       <table class="table" id="concerns">
         <colgroup>
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-        </colgroup>
-        <thead>
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Created At</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (concern of healthConcerns; track concern) {
           <tr>
-            <th>Description</th>
-            <th>Created At</th>
-            <th></th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let concern of healthConcerns">
             <td>
               {{ concern.description }}
             </td>
@@ -1654,16 +1985,20 @@
               {{ concern.created_at | date: "shortDate" }}
             </td>
             <td>
-              <button type="button" class="btn btn-primary" (click)="removeHealthConcern(concern.id)" *ngIf="isAdmin">
-                Remove
-              </button>
+              @if (isAdmin) {
+                <button type="button" class="btn btn-primary" (click)="removeHealthConcern(concern.id)">
+                  Remove
+                </button>
+              }
             </td>
           </tr>
-        </tbody>
-      </table>
-    </div>
+        }
+      </tbody>
+    </table>
   </div>
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+</div>
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <h4>
       Physical Disability
       <button type="button" class="btn btn-primary float-right" (click)="openDisabilityModal('physical_disability')">
@@ -1682,25 +2017,31 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let entry of getDisabilityEntries('physical_disability'); let i = index">
-            <td>{{ entry.diagnosis_status || '—' }}</td>
-            <td>{{ entry.type_name || '—' }}</td>
-            <td>{{ entry.year_diagnosed || '—' }}</td>
-            <td>{{ entry.note || '—' }}</td>
-            <td>
-              <button type="button" class="btn btn-sm btn-primary mr-2" (click)="openDisabilityModal('physical_disability', entry, i)">Edit</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="removeDisabilityEntry('physical_disability', i)">Remove</button>
-            </td>
-          </tr>
-          <tr *ngIf="getDisabilityEntries('physical_disability').length === 0">
-            <td colspan="5" class="text-muted">No physical disabilities recorded.</td>
-          </tr>
+          @for (entry of getDisabilityEntries('physical_disability'); track entry; let i = $index) {
+            <tr>
+              <td>{{ entry.diagnosis_status || '—' }}</td>
+              <td>{{ entry.type_name || '—' }}</td>
+              <td>{{ entry.year_diagnosed || '—' }}</td>
+              <td>{{ entry.note || '—' }}</td>
+              <td>
+                <button type="button" class="btn btn-sm btn-primary mr-2" (click)="openDisabilityModal('physical_disability', entry, i)">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="removeDisabilityEntry('physical_disability', i)">Remove</button>
+              </td>
+            </tr>
+          }
+          @if (getDisabilityEntries('physical_disability').length === 0) {
+            <tr>
+              <td colspan="5" class="text-muted">No physical disabilities recorded.</td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
   </div>
+}
 
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <h4>
       Mental Disability
       <button type="button" class="btn btn-primary float-right" (click)="openDisabilityModal('mental_disability')">
@@ -1719,25 +2060,31 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let entry of getDisabilityEntries('mental_disability'); let i = index">
-            <td>{{ entry.diagnosis_status || '—' }}</td>
-            <td>{{ entry.type_name || '—' }}</td>
-            <td>{{ entry.year_diagnosed || '—' }}</td>
-            <td>{{ entry.note || '—' }}</td>
-            <td>
-              <button type="button" class="btn btn-sm btn-primary mr-2" (click)="openDisabilityModal('mental_disability', entry, i)">Edit</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="removeDisabilityEntry('mental_disability', i)">Remove</button>
-            </td>
-          </tr>
-          <tr *ngIf="getDisabilityEntries('mental_disability').length === 0">
-            <td colspan="5" class="text-muted">No mental disabilities recorded.</td>
-          </tr>
+          @for (entry of getDisabilityEntries('mental_disability'); track entry; let i = $index) {
+            <tr>
+              <td>{{ entry.diagnosis_status || '—' }}</td>
+              <td>{{ entry.type_name || '—' }}</td>
+              <td>{{ entry.year_diagnosed || '—' }}</td>
+              <td>{{ entry.note || '—' }}</td>
+              <td>
+                <button type="button" class="btn btn-sm btn-primary mr-2" (click)="openDisabilityModal('mental_disability', entry, i)">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="removeDisabilityEntry('mental_disability', i)">Remove</button>
+              </td>
+            </tr>
+          }
+          @if (getDisabilityEntries('mental_disability').length === 0) {
+            <tr>
+              <td colspan="5" class="text-muted">No mental disabilities recorded.</td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
   </div>
+}
 
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <h4>
       Substance Use Disorder
       <button type="button" class="btn btn-primary float-right" (click)="openDisabilityModal('substance_use_disorder')">
@@ -1756,51 +2103,60 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let entry of getDisabilityEntries('substance_use_disorder'); let i = index">
-            <td>{{ entry.diagnosis_status || '—' }}</td>
-            <td>{{ entry.type_name || '—' }}</td>
-            <td>{{ entry.year_diagnosed || '—' }}</td>
-            <td>{{ entry.note || '—' }}</td>
-            <td>
-              <button type="button" class="btn btn-sm btn-primary mr-2" (click)="openDisabilityModal('substance_use_disorder', entry, i)">Edit</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="removeDisabilityEntry('substance_use_disorder', i)">Remove</button>
-            </td>
-          </tr>
-          <tr *ngIf="getDisabilityEntries('substance_use_disorder').length === 0">
-            <td colspan="5" class="text-muted">No substance use disorders recorded.</td>
-          </tr>
+          @for (entry of getDisabilityEntries('substance_use_disorder'); track entry; let i = $index) {
+            <tr>
+              <td>{{ entry.diagnosis_status || '—' }}</td>
+              <td>{{ entry.type_name || '—' }}</td>
+              <td>{{ entry.year_diagnosed || '—' }}</td>
+              <td>{{ entry.note || '—' }}</td>
+              <td>
+                <button type="button" class="btn btn-sm btn-primary mr-2" (click)="openDisabilityModal('substance_use_disorder', entry, i)">Edit</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="removeDisabilityEntry('substance_use_disorder', i)">Remove</button>
+              </td>
+            </tr>
+          }
+          @if (getDisabilityEntries('substance_use_disorder').length === 0) {
+            <tr>
+              <td colspan="5" class="text-muted">No substance use disorders recorded.</td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
   </div>
+}
 
-  <div class="col-lg-12 col-md-12" *ngIf="isAdmin">
+@if (isAdmin) {
+  <div class="col-lg-12 col-md-12">
     <h4>
       Health Insurance
-      <button type="button" (click)="goToTop(); clientHealthInsuranceMdl.showModal()" class="btn btn-primary"
-        style="float: right" *ngIf="isAdmin">
-        New Health Insurance
-      </button>
+      @if (isAdmin) {
+        <button type="button" (click)="goToTop(); clientHealthInsuranceMdl.showModal()" class="btn btn-primary"
+          style="float: right">
+          New Health Insurance
+        </button>
+      }
     </h4>
     <div class="table-responsive">
       <table class="table" id="healthInsurance">
         <colgroup>
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-        </colgroup>
-        <thead>
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+        <col span="1" style="width: 25%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Date Added</th>
+          <th>Has Insurance</th>
+          <th>Company</th>
+          <th>Note</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (insurance of healthInsurances; track insurance) {
           <tr>
-            <th>Date Added</th>
-            <th>Has Insurance</th>
-            <th>Company</th>
-            <th>Note</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let insurance of healthInsurances">
             <td>
               {{ insurance.created_at | date: "shortDate" }}
             </td>
@@ -1811,157 +2167,190 @@
               {{ insurance.company }}
             </td>
             <td>
-              <textarea *ngIf="isAdmin" class="form-control" rows="2" [(ngModel)]="insurance.note"
+              @if (isAdmin) {
+                <textarea class="form-control" rows="2" [(ngModel)]="insurance.note"
                 (ngModelChange)="updateHealthInsurance(insurance)"></textarea>
-              <span *ngIf="!isAdmin">{{ insurance.note }}</span>
+              }
+              @if (!isAdmin) {
+                <span>{{ insurance.note }}</span>
+              }
             </td>
             <td>
-              <button type="button" class="btn btn-primary" (click)="removeHealthInsurance(insurance.id)"
-                *ngIf="isAdmin">
-                Remove
-              </button>
+              @if (isAdmin) {
+                <button type="button" class="btn btn-primary" (click)="removeHealthInsurance(insurance.id)"
+                  >
+                  Remove
+                </button>
+              }
             </td>
           </tr>
-        </tbody>
-      </table>
-    </div>
+        }
+      </tbody>
+    </table>
   </div>
-  </details>
-  <div class="col-lg-12 col-md-12">
-    <div class="background-color">
-      <details class="profile-accordion" (toggle)="onHouseholdToggle($event)">
-        <summary><h4 class="d-inline">Household</h4></summary>
-        <div *ngIf="householdLoading" class="text-muted">Loading household members...</div>
-        <div *ngIf="householdError" class="text-danger">
+</div>
+}
+</details>
+<div class="col-lg-12 col-md-12">
+  <div class="background-color">
+    <details class="profile-accordion" (toggle)="onHouseholdToggle($event)">
+      <summary><h4 class="d-inline">Household</h4></summary>
+      @if (householdLoading) {
+        <div class="text-muted">Loading household members...</div>
+      }
+      @if (householdError) {
+        <div class="text-danger">
           Household members could not be loaded. Close and reopen this section to retry.
         </div>
-        <button type="button" (click)="goToTop(); clientMdl.showModal()" class="btn btn-primary float-right">New
-          Household Member</button>
+      }
+      <button type="button" (click)="goToTop(); clientMdl.showModal()" class="btn btn-primary float-right">New
+      Household Member</button>
       <div class="table-responsive">
         <table class="table" id="household">
           <colgroup>
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-            <col span="1" style="width: 25%" />
-          </colgroup>
-          <thead>
+          <col span="1" style="width: 25%" />
+          <col span="1" style="width: 25%" />
+          <col span="1" style="width: 25%" />
+          <col span="1" style="width: 25%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Relationship</th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (houseclient of householdClients; track houseclient) {
             <tr>
-              <th>Name</th>
-              <th>Relationship</th>
-              <th></th>
-              <th></th>
+              <td>
+                {{ houseclient.first_name }} @if (houseclient.preferred_name != '' && houseclient.preferred_name != null) {
+                <span
+                  >({{
+                houseclient.preferred_name }})</span>
+                } {{ houseclient.last_name }}
+              </td>
+              <td>
+                @if (isAdmin && houseclient.id != houseclient.household_id) {
+                  <select id="household_relationship_type" class="form-control" style="float: left" #hrt
+                    [(ngModel)]="houseclient.household_relationship_type"
+                    name="household_relationship_type"
+                    (change)="onHouseholdRelationshipTypeChange(houseclient)">
+                    <option value="" disabled>Select your option</option>
+                    <option>Aunt</option>
+                    <option>Boyfriend</option>
+                    <option>Caretaker</option>
+                    <option>Child</option>
+                    <option>Cousin</option>
+                    <option>Girlfriend</option>
+                    <option>Grandparent</option>
+                    <option>Parent</option>
+                    <option>Partner</option>
+                    <option>Sibling</option>
+                    <option>Spouse</option>
+                    <option>Uncle</option>
+                    <option>Other</option>
+                  </select>
+                }
+                @if (isAdmin && isOtherRelationship(houseclient.household_relationship_type)) {
+                  <input type="text"
+                    class="form-control" style="margin-top: 5px; max-width: 200px" placeholder="Enter relationship"
+                    [(ngModel)]="houseclient.household_relationship_type"
+                    (ngModelChange)="onHouseholdRelationshipTypeChange(houseclient)" />
+                }
+                @if (!isAdmin) {
+                  <span>{{ houseclient.household_relationship_type }}</span>
+                }
+              </td>
+              <td>
+                @if (isAdmin && houseclient.id != client.id) {
+                  <button type="button" class="btn btn-primary" (click)="viewClient(houseclient)"
+                    >
+                    Go To Client
+                  </button>
+                }
+              </td>
+              <td>
+                @if (isAdmin && houseclient.id != houseclient.household_id) {
+                  <button type="button" class="btn btn-primary"
+                    (click)="removeHouseholdClient(houseclient)">
+                    Remove
+                  </button>
+                }
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let houseclient of householdClients">
-              <td>
-                {{ houseclient.first_name }} <span
-                  *ngIf="houseclient.preferred_name != '' && houseclient.preferred_name != null">({{
-                  houseclient.preferred_name }})</span> {{ houseclient.last_name }}
-              </td>
-              <td>
-                <select id="household_relationship_type" class="form-control" style="float: left" #hrt
-                  [(ngModel)]="houseclient.household_relationship_type"
-                  *ngIf="isAdmin && houseclient.id != houseclient.household_id" name="household_relationship_type"
-                  (change)="onHouseholdRelationshipTypeChange(houseclient)">
-                  <option value="" disabled>Select your option</option>
-                  <option>Aunt</option>
-                  <option>Boyfriend</option>
-                  <option>Caretaker</option>
-                  <option>Child</option>
-                  <option>Cousin</option>
-                  <option>Girlfriend</option>
-                  <option>Grandparent</option>
-                  <option>Parent</option>
-                  <option>Partner</option>
-                  <option>Sibling</option>
-                  <option>Spouse</option>
-                  <option>Uncle</option>
-                  <option>Other</option>
-                </select>
-                <input *ngIf="isAdmin && isOtherRelationship(houseclient.household_relationship_type)" type="text"
-                  class="form-control" style="margin-top: 5px; max-width: 200px" placeholder="Enter relationship"
-                  [(ngModel)]="houseclient.household_relationship_type"
-                  (ngModelChange)="onHouseholdRelationshipTypeChange(houseclient)" />
-                <span *ngIf="!isAdmin">{{ houseclient.household_relationship_type }}</span>
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary" (click)="viewClient(houseclient)"
-                  *ngIf="isAdmin && houseclient.id != client.id">
-                  Go To Client
-                </button>
-              </td>
-              <td>
-                <button type="button" class="btn btn-primary"
-                  *ngIf="isAdmin && houseclient.id != houseclient.household_id"
-                  (click)="removeHouseholdClient(houseclient)">
-                  Remove
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      </details>
+          }
+        </tbody>
+      </table>
     </div>
-  </div>
-  <div class="col-lg-12 col-md-12">
-    <details class="profile-accordion" [open]="heatRoute" (toggle)="onWeeklyAttendanceToggle($event)">
-      <summary><h4 class="d-inline">Weekly Attendance History</h4></summary>
-      <div *ngIf="weeklyAttendanceLoading" class="text-muted">Loading attendance history...</div>
-      <div *ngIf="weeklyAttendanceError" class="text-danger">
+  </details>
+</div>
+</div>
+<div class="col-lg-12 col-md-12">
+  <details class="profile-accordion" [open]="heatRoute" (toggle)="onWeeklyAttendanceToggle($event)">
+    <summary><h4 class="d-inline">Weekly Attendance History</h4></summary>
+    @if (weeklyAttendanceLoading) {
+      <div class="text-muted">Loading attendance history...</div>
+    }
+    @if (weeklyAttendanceError) {
+      <div class="text-danger">
         Attendance history could not be loaded. Close and reopen this section to retry.
       </div>
-      <div>
-        From Date:
-        <input type="date" name="attendanceFromDate" [(ngModel)]="attendanceFromDate" />
-        To Date:
-        <input type="date" name="attendanceToDate" [(ngModel)]="attendanceToDate" />
-        <button type="button" class="btn btn-primary" style="margin-left: 5px" (click)="searchWeeklyAttendance()">
-          Search
-        </button>
-      </div>
-      <div class="table-responsive">
-        <table class="table" id="weeklyAttendance">
-          <colgroup>
-            <col span="1" style="width: 20%" />
-            <col span="1" style="width: 20%" />
-            <col span="1" style="width: 20%" />
-            <col span="1" style="width: 20%" />
-            <col span="1" style="width: 20%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Seen</th>
-              <th>Serviced</th>
-              <th>Resource Center</th>
-              <th>Route</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let interaction of clientInteractions">
-              <td>{{ interaction.serviced_date | date: "short" }}</td>
-              <td>{{ interaction.was_seen ? 'Yes' : 'No' }}</td>
-              <td>{{ interaction.serviced ? 'Yes' : 'No' }}</td>
-              <td>{{ interaction.at_homeless_resource_center ? 'Yes' : 'No' }}</td>
-              <td>{{ interaction.name }} - {{ interaction.camp_name }}</td>
-              <td>
-                <button type="button" class="btn btn-primary" (click)="removeAppearance(interaction.id)" *ngIf="isAdmin">
+    }
+    <div>
+      From Date:
+      <input type="date" name="attendanceFromDate" [(ngModel)]="attendanceFromDate" />
+      To Date:
+      <input type="date" name="attendanceToDate" [(ngModel)]="attendanceToDate" />
+      <button type="button" class="btn btn-primary" style="margin-left: 5px" (click)="searchWeeklyAttendance()">
+        Search
+      </button>
+    </div>
+    <div class="table-responsive">
+      <table class="table" id="weeklyAttendance">
+        <colgroup>
+        <col span="1" style="width: 20%" />
+        <col span="1" style="width: 20%" />
+        <col span="1" style="width: 20%" />
+        <col span="1" style="width: 20%" />
+        <col span="1" style="width: 20%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Seen</th>
+          <th>Serviced</th>
+          <th>Resource Center</th>
+          <th>Route</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (interaction of clientInteractions; track interaction) {
+          <tr>
+            <td>{{ interaction.serviced_date | date: "short" }}</td>
+            <td>{{ interaction.was_seen ? 'Yes' : 'No' }}</td>
+            <td>{{ interaction.serviced ? 'Yes' : 'No' }}</td>
+            <td>{{ interaction.at_homeless_resource_center ? 'Yes' : 'No' }}</td>
+            <td>{{ interaction.name }} - {{ interaction.camp_name }}</td>
+            <td>
+              @if (isAdmin) {
+                <button type="button" class="btn btn-primary" (click)="removeAppearance(interaction.id)">
                   Remove
                 </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
   </div>
-  <div class="col-lg-12 col-md-12">
-    <div class="col-md-12 text-left">
-      <h4>Attendance</h4>
+</details>
+</div>
+<div class="col-lg-12 col-md-12">
+  <div class="col-md-12 text-left">
+    <h4>Attendance</h4>
       <button type="button" [className]="
             appearance &&
             appearance.was_seen == true &&
@@ -1969,7 +2358,7 @@
               ? 'btn btn-success'
               : 'btn btn-primary'
           " (click)="sendInteraction(1)" style="margin-right: 3px">
-        <fa-icon [icon]="seenAndServicedIcon"></fa-icon> Seen & Serviced</button>&nbsp;
+      <fa-icon [icon]="seenAndServicedIcon"></fa-icon> Seen & Serviced</button>&nbsp;
       <button type="button" [className]="
             appearance &&
             appearance.was_seen == false &&
@@ -1978,7 +2367,7 @@
               : 'btn btn-primary'
           " (click)="sendInteraction(2)" style="margin-right: 3px">
         <fa-icon [icon]="notSeenAndServicedIcon"></fa-icon> Serviced & Not
-        Seen</button>&nbsp;
+      Seen</button>&nbsp;
       <button type="button" [className]="
             appearance &&
             appearance.was_seen == false &&
@@ -1987,10 +2376,11 @@
               : 'btn btn-primary'
           " (click)="sendInteraction(4)" style="margin-right: 3px">
         <fa-icon [icon]="notSeenIcon"></fa-icon> Not Seen</button>&nbsp;
-      <button type="button"
-        [className]="appearance && appearance.was_seen == false && appearance.serviced == false && appearance.still_lives_here == false ? 'btn btn-success' : 'btn btn-primary'"
+        <button type="button"
+          [className]="appearance && appearance.was_seen == false && appearance.serviced == false && appearance.still_lives_here == false ? 'btn btn-success' : 'btn btn-primary'"
         (click)="sendInteraction(3)" style="margin-right: 3px">No longer lives here</button>&nbsp;
-      <button type="button" *ngIf="isAdmin" [className]="
+        @if (isAdmin) {
+<button type="button" [className]="
             appearance &&
             appearance.was_seen == false &&
             appearance.serviced == false &&
@@ -1998,59 +2388,62 @@
               ? 'btn btn-success'
               : 'btn btn-primary'
           " (click)="sendInteraction(5)">
-        Homeless Resource Center
-      </button>
+            Homeless Resource Center
+          </button>
+        }
+      </div>
     </div>
   </div>
-</div>
-<div class="card-footer">
-  <div>
-    <button type="button" class="btn btn-primary" style="float: left" (click)="backToCamp()">
-      <fa-icon [icon]="backIcon"></fa-icon> Back to Camp
-    </button>
-    <button type="button" class="btn btn-primary" style="margin-left: 1%; float: left" (click)="backToClientListing()"
-      *ngIf="isAdmin">
-      <fa-icon [icon]="backIcon"></fa-icon> Back to Client List
-    </button>
+  <div class="card-footer">
+    <div>
+      <button type="button" class="btn btn-primary" style="float: left" (click)="backToCamp()">
+        <fa-icon [icon]="backIcon"></fa-icon> Back to Camp
+      </button>
+      @if (isAdmin) {
+        <button type="button" class="btn btn-primary" style="margin-left: 1%; float: left" (click)="backToClientListing()"
+          >
+          <fa-icon [icon]="backIcon"></fa-icon> Back to Client List
+        </button>
+      }
+    </div>
   </div>
-</div>
 
-<!--these are the modals for inserting new stuff-->
-<app-income #incomeMdl (incomeAdded)="incomeAdded($event)"></app-income>
-<app-next-of-kin #nextOfKinMdl (nextOfKinAdded)="nextOfKinAdded($event)"></app-next-of-kin>
-<app-client-like #likeMdl (likeAdded)="likeAdded($event)"></app-client-like>
-<app-client-dislike #dislikeMdl (dislikeAdded)="dislikeAdded($event)"></app-client-dislike>
-<app-requested-item #requestItemMdl [isAdmin]="isAdmin" (requestedItemAdded)="requestedItemAdded($event)"></app-requested-item>
-<app-goals-steps #goalMdl (goalAdded)="goalAdded($event)"></app-goals-steps>
-<app-health-concern #healthMdl (healthConcernAdded)="healthConcernAdded($event)"></app-health-concern>
-<app-notes #notesMdl (noteAdded)="noteAdded($event)"></app-notes>
-<app-pets #petsMdl (petAdded)="petAdded($event)"></app-pets>
-<app-prayer-requests-and-needs #prayerRequestsNeedsMdl
+  <!--these are the modals for inserting new stuff-->
+  <app-income #incomeMdl (incomeAdded)="incomeAdded($event)"></app-income>
+  <app-next-of-kin #nextOfKinMdl (nextOfKinAdded)="nextOfKinAdded($event)"></app-next-of-kin>
+  <app-client-like #likeMdl (likeAdded)="likeAdded($event)"></app-client-like>
+  <app-client-dislike #dislikeMdl (dislikeAdded)="dislikeAdded($event)"></app-client-dislike>
+  <app-requested-item #requestItemMdl [isAdmin]="isAdmin" (requestedItemAdded)="requestedItemAdded($event)"></app-requested-item>
+  <app-goals-steps #goalMdl (goalAdded)="goalAdded($event)"></app-goals-steps>
+  <app-health-concern #healthMdl (healthConcernAdded)="healthConcernAdded($event)"></app-health-concern>
+  <app-notes #notesMdl (noteAdded)="noteAdded($event)"></app-notes>
+  <app-pets #petsMdl (petAdded)="petAdded($event)"></app-pets>
+  <app-prayer-requests-and-needs #prayerRequestsNeedsMdl
   (prayerRequestNeedAdded)="prayerRequestAdded($event)"></app-prayer-requests-and-needs>
-<app-tents #tentMdl (tentAdded)="tentAdded($event)"></app-tents>
-<app-client-dwellings #clientDwellingMdl (clientDwellingAdded)="clientDwellingAdded($event)"></app-client-dwellings>
-<app-client-edit-modal #clientEditMdl (editedClient)="editedClient($event)"></app-client-edit-modal>
-<app-client-homeless-history #clientHomelessHistoryMdl
+  <app-tents #tentMdl (tentAdded)="tentAdded($event)"></app-tents>
+  <app-client-dwellings #clientDwellingMdl (clientDwellingAdded)="clientDwellingAdded($event)"></app-client-dwellings>
+  <app-client-edit-modal #clientEditMdl (editedClient)="editedClient($event)"></app-client-edit-modal>
+  <app-client-homeless-history #clientHomelessHistoryMdl
   (clientHistoryAdded)="clientHistoryAdded($event)"></app-client-homeless-history>
-<app-referrals-resources #referralsResourcesMdl
+  <app-referrals-resources #referralsResourcesMdl
   (referralResourceAdded)="referralResourceAdded($event)"></app-referrals-resources>
-<app-client-search #clientMdl (clientSelected)="clientSelected($event)"></app-client-search>
-<app-client-circle-of-friends #clientCircleOfFriendsMdl
+  <app-client-search #clientMdl (clientSelected)="clientSelected($event)"></app-client-search>
+  <app-client-circle-of-friends #clientCircleOfFriendsMdl
   (friendAdded)="friendAdded($event)"></app-client-circle-of-friends>
-<app-client-health-insurance #clientHealthInsuranceMdl
+  <app-client-health-insurance #clientHealthInsuranceMdl
   (clientHealthInsuranceAdded)="clientHealthInsuranceAdded($event)"></app-client-health-insurance>
-<app-steps-taken #clientStepMdl (stepAdded)="stepAdded($event)"></app-steps-taken>
-<app-client-debt #clientDebtMdl (debtAdded)="debtAdded($event)"></app-client-debt>
-<app-client-past-evictions #clientEvictionMdl
+  <app-steps-taken #clientStepMdl (stepAdded)="stepAdded($event)"></app-steps-taken>
+  <app-client-debt #clientDebtMdl (debtAdded)="debtAdded($event)"></app-client-debt>
+  <app-client-past-evictions #clientEvictionMdl
   (clientEvictionAdded)="clientEvictionAdded($event)"></app-client-past-evictions>
-<app-client-past-felonies #clientFelonyMdl (clientFelonyAdded)="clientFelonyAdded($event)"></app-client-past-felonies>
-<app-client-skill #clientSkillMdl (skillAdded)="skillAdded($event)"></app-client-skill>
-<app-client-caseworker #clientCaseworkerMdl (caseworkerAdded)="caseworkerAdded($event)"></app-client-caseworker>
-<app-client-mailbox #clientMailboxMdl (mailboxAdded)="mailboxAdded($event)"></app-client-mailbox>
-<app-client-rent-details #clientRentDetailsMdl
+  <app-client-past-felonies #clientFelonyMdl (clientFelonyAdded)="clientFelonyAdded($event)"></app-client-past-felonies>
+  <app-client-skill #clientSkillMdl (skillAdded)="skillAdded($event)"></app-client-skill>
+  <app-client-caseworker #clientCaseworkerMdl (caseworkerAdded)="caseworkerAdded($event)"></app-client-caseworker>
+  <app-client-mailbox #clientMailboxMdl (mailboxAdded)="mailboxAdded($event)"></app-client-mailbox>
+  <app-client-rent-details #clientRentDetailsMdl
   (rentDetailsSaved)="rentDetailsSaved($event)"></app-client-rent-details>
-<app-client-barrier #clientBarrierMdl (barrierAdded)="barrierAdded($event)"></app-client-barrier>
-<app-authorized-mail-access #authorizedMailAccessMdl [mailboxId]="clientMailbox.id"
+  <app-client-barrier #clientBarrierMdl (barrierAdded)="barrierAdded($event)"></app-client-barrier>
+  <app-authorized-mail-access #authorizedMailAccessMdl [mailboxId]="clientMailbox.id"
   (authorizedMailAccessAdded)="authorizedMailAccessAdded($event)"></app-authorized-mail-access>
-<app-client-disability-and-disorder #disabilityMdl (disabilityAdded)="disabilityAdded($event)"></app-client-disability-and-disorder>
-<app-vital-record #vitalRecordMdl (recordSaved)="vitalRecordSaved($event)"></app-vital-record>
+  <app-client-disability-and-disorder #disabilityMdl (disabilityAdded)="disabilityAdded($event)"></app-client-disability-and-disorder>
+  <app-vital-record #vitalRecordMdl (recordSaved)="vitalRecordSaved($event)"></app-vital-record>

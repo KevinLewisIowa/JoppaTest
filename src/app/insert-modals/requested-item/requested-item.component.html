@@ -47,8 +47,10 @@
             </select>
           </div>
           <div class="col-sm-4">
-            <input id="extraInfo" class="form-control" style="float: left" type="text" [(ngModel)]="extraInfo"
-              name="extraInfo" *ngIf="extraInfoNeeded" [placeholder]="placeholderText" />
+            @if (extraInfoNeeded) {
+              <input id="extraInfo" class="form-control" style="float: left" type="text" [(ngModel)]="extraInfo"
+                name="extraInfo" [placeholder]="placeholderText" />
+            }
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { MainService } from 'app/services/main.service';
@@ -7,9 +7,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-main-login',
-  templateUrl: './main-login.component.html',
-  styleUrls: ['./main-login.component.css']
+    selector: 'app-main-login',
+    templateUrl: './main-login.component.html',
+    styleUrls: ['./main-login.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MainLoginComponent implements OnInit, OnDestroy {
   adminLoginForm: UntypedFormGroup;
@@ -36,10 +38,8 @@ export class MainLoginComponent implements OnInit, OnDestroy {
 
     // Legacy login form (password only)
     this.legacyLoginForm = this.fb.group({
-      the_password: ''
+      the_password: ['', Validators.required]
     });
-
-    this.legacyLoginForm.get('the_password').setValidators(Validators.required);
     this.service.showEndRoute.next(false);
     this.service.showAdminHome.next(false);
   }

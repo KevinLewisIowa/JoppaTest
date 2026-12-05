@@ -1,17 +1,19 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MainService } from 'app/services/main.service';
 import { ClientService } from 'app/services/client.service';
 import { Router } from '@angular/router';
-import { MatLegacyPaginator as MatPaginator } from '@angular/material/legacy-paginator';
+import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { MatLegacyTableDataSource as MatTableDataSource } from '@angular/material/legacy-table';
+import { MatTableDataSource } from '@angular/material/table';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import { RequestedItem } from 'app/models/requested-item';
 
 @Component({
-  selector: 'app-admin-route-undelivered-items',
-  templateUrl: './admin-route-undelivered-items.component.html',
-  styleUrls: ['./admin-route-undelivered-items.component.css']
+    selector: 'app-admin-route-undelivered-items',
+    templateUrl: './admin-route-undelivered-items.component.html',
+    styleUrls: ['./admin-route-undelivered-items.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminRouteUndeliveredItemsComponent implements OnInit {
   adminColumns = ['select', 'preferred_name', 'name', 'item_description', 'date_requested', 'fulfilled'];
@@ -29,6 +31,7 @@ export class AdminRouteUndeliveredItemsComponent implements OnInit {
 
   constructor(private mainService: MainService, private clientService: ClientService, private router: Router) { 
     this.isAdmin = JSON.parse(window.localStorage.getItem('isAdmin'));
+    this.displayedColumns = this.isAdmin ? this.adminColumns : this.volunteerColumns;
 
     this.mainService.getAdminRouteUndeliveredItems().subscribe(data => {
       if (!this.isAdmin) {

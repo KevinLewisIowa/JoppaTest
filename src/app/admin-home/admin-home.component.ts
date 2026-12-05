@@ -1,13 +1,15 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from "@angular/router";
 import { Appearance } from "app/models/appearance";
 import { faSignOutAlt } from "@fortawesome/free-solid-svg-icons";
 import { MainService } from "app/services/main.service";
 
 @Component({
-  selector: "app-admin-home",
-  templateUrl: "./admin-home.component.html",
-  styleUrls: ["./admin-home.component.css"],
+    selector: "app-admin-home",
+    templateUrl: "./admin-home.component.html",
+    styleUrls: ["./admin-home.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminHomeComponent implements OnInit {
   constructor(private mainService: MainService, private router: Router) {}

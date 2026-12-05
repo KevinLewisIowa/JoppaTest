@@ -1,5 +1,5 @@
 import { formatPhoneNumberValue } from 'app/utils/phone-utils';
-import { Component, ElementRef, OnInit, ViewChild, OnDestroy } from "@angular/core";
+import { Component, ElementRef, OnInit, ViewChild, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 import { Client } from "app/models/client";
 import { ClientService } from "app/services/client.service";
 import { Router } from "@angular/router";
@@ -36,7 +36,7 @@ import {
   ConfirmDialogModel,
   CustomConfirmationDialogComponent,
 } from "app/custom-confirmation-dialog/custom-confirmation-dialog.component";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatDialog } from "@angular/material/dialog";
 import { NgbModal, NgbModalRef } from "@ng-bootstrap/ng-bootstrap";
 import { DateSelectorComponent } from "app/insert-modals/date-selector/date-selector.component";
 import { ClientIncome } from "app/models/client-income";
@@ -61,9 +61,11 @@ import { ClientVitalRecord } from 'app/models/client-vital-record';
 import { VitalRecordComponent } from 'app/insert-modals/vital-record/vital-record.component';
 
 @Component({
-  selector: "app-servicing-client",
-  templateUrl: "./servicing-client.component.html",
-  styleUrls: ["./servicing-client.component.css"],
+    selector: "app-servicing-client",
+    templateUrl: "./servicing-client.component.html",
+    styleUrls: ["./servicing-client.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ServicingClientComponent implements OnInit, OnDestroy {
   appearance?: Appearance;

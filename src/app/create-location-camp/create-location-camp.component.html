@@ -15,11 +15,13 @@
         <div class="col-sm-6">
           <select id="routes" class="form-control" style="float:right;" formControlName="route_id">
             <option value="" disabled selected>Select a route</option>
-            <option *ngFor="let route of routes" [value]="route.id">{{route.name}}</option>
+            @for (route of routes; track route) {
+              <option [value]="route.id">{{route.name}}</option>
+            }
           </select>
         </div>
       </div>
-      <div class="form-group row">        
+      <div class="form-group row">
         <label for="arrival_time" class="col-sm-6 col-form-label">Expected Arrival Time: </label>
         <div class="col-sm-6">
           <input id="arrival_time" type="time" class="form-control" style="float:right;" placeholder="Expected Arrival Time" formControlName="expected_arrival_time" />

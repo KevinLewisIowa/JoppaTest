@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MainService } from 'app/services/main.service';
 import { Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
@@ -7,9 +7,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-admin-overall-attendance',
-  templateUrl: './admin-overall-attendance.component.html',
-  styleUrls: ['./admin-overall-attendance.component.css']
+    selector: 'app-admin-overall-attendance',
+    templateUrl: './admin-overall-attendance.component.html',
+    styleUrls: ['./admin-overall-attendance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminOverallAttendanceComponent implements OnInit, OnDestroy {
   startDate: Date = new Date();

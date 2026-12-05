@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, TemplateRef, Output, EventEmitter, Inject, LOCALE_ID, AfterViewChecked, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ViewChild, TemplateRef, Output, EventEmitter, Inject, LOCALE_ID, AfterViewChecked, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import heic2any from 'heic2any';
 import { UntypedFormGroup, UntypedFormBuilder } from "@angular/forms";
 import { Client } from "app/models/client";
@@ -10,9 +10,11 @@ import { CountryStateCityService } from 'app/services/countrystatecity.service';
 import { formatPhoneNumberValue } from 'app/utils/phone-utils';
 
 @Component({
-  selector: 'app-client-edit-modal',
-  templateUrl: './client-edit-modal.component.html',
-  styleUrls: ['./client-edit-modal.component.css']
+    selector: 'app-client-edit-modal',
+    templateUrl: './client-edit-modal.component.html',
+    styleUrls: ['./client-edit-modal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientEditModalComponent implements OnInit, AfterViewChecked {
   @ViewChild('editModal', { static: false }) editModal: TemplateRef<any>;

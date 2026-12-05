@@ -1,15 +1,17 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
 import { MainService } from 'app/services/main.service';
-import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
+import { faChevronLeft, faFileCsv } from '@fortawesome/free-solid-svg-icons';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-admin-route-unfulfilled-prayer-requests-needs',
-  templateUrl: './admin-route-unfulfilled-prayer-requests-needs.component.html',
-  styleUrls: ['./admin-route-unfulfilled-prayer-requests-needs.component.css']
+    selector: 'app-admin-route-unfulfilled-prayer-requests-needs',
+    templateUrl: './admin-route-unfulfilled-prayer-requests-needs.component.html',
+    styleUrls: ['./admin-route-unfulfilled-prayer-requests-needs.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminRouteUnfulfilledPrayerRequestsNeedsComponent implements OnInit, OnDestroy {
   displayedColumns: string[] = ['first_name', 'preferred_name', 'last_name', 'request_or_note', 'created_at'];
@@ -24,6 +26,7 @@ export class AdminRouteUnfulfilledPrayerRequestsNeedsComponent implements OnInit
   constructor(private service: MainService) { };
 
   backIcon = faChevronLeft;
+  exportIcon = faFileCsv;
 
   ngOnInit() {
     // Set default filter date to two weeks ago

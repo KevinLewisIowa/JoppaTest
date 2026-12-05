@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { Component } from '@angular/core';
 
 import { NewClientsReportComponent } from './new-clients-report.component';
+
+@Component({ selector: 'app-client-location-modal', template: '', standalone: false })
+class ClientLocationModalStubComponent {}
 
 describe('NewClientsReportComponent', () => {
   let component: NewClientsReportComponent;
@@ -8,7 +12,7 @@ describe('NewClientsReportComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ NewClientsReportComponent ]
+      declarations: [ NewClientsReportComponent, ClientLocationModalStubComponent ]
     })
     .compileComponents();
   }));

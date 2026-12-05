@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ClientService } from '../../services/client.service';
 import { Client } from 'app/models/client';
 import { Appearance } from 'app/models/appearance';
@@ -6,9 +6,11 @@ import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 @Component({
-  selector: 'app-new-clients-report',
-  templateUrl: './new-clients-report.component.html',
-  styleUrls: ['./new-clients-report.component.css']
+    selector: 'app-new-clients-report',
+    templateUrl: './new-clients-report.component.html',
+    styleUrls: ['./new-clients-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class NewClientsReportComponent implements OnInit, OnDestroy {
   clients: any[] = [];

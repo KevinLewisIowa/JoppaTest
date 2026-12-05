@@ -9,61 +9,93 @@
   </div>
   <div class="modal-body">
     <div class="row mb-3">
-      <div class="col-md-6" *ngIf="category !== 'substance_use_disorder'">
-        <label>Diagnosis status</label>
-        <select class="form-control" [(ngModel)]="record.diagnosis_status" name="diagnosis_status">
-          <option value="">Select an option</option>
-          <option *ngFor="let option of disabilityStatusOptions" [value]="option">{{ option }}</option>
-        </select>
-      </div>
-      <div class="col-md-6" *ngIf="category === 'substance_use_disorder'">
-        <label>Diagnosis status</label>
-        <select class="form-control" [(ngModel)]="record.diagnosis_status" name="diagnosis_status">
-          <option value="">Select an option</option>
-          <option *ngFor="let option of disabilityStatusOptions" [value]="option">{{ option }}</option>
-        </select>
-      </div>
+      @if (category !== 'substance_use_disorder') {
+        <div class="col-md-6">
+          <label>Diagnosis status</label>
+          <select class="form-control" [(ngModel)]="record.diagnosis_status" name="diagnosis_status">
+            <option value="">Select an option</option>
+            @for (option of disabilityStatusOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </div>
+      }
+      @if (category === 'substance_use_disorder') {
+        <div class="col-md-6">
+          <label>Diagnosis status</label>
+          <select class="form-control" [(ngModel)]="record.diagnosis_status" name="diagnosis_status">
+            <option value="">Select an option</option>
+            @for (option of disabilityStatusOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </div>
+      }
       <div class="col-md-6">
         <label>Type</label>
-        <ng-container [ngSwitch]="category">
-          <select *ngSwitchCase="'physical_disability'" class="form-control" [(ngModel)]="record.type_name" name="type_name">
-            <option value="">Select an option</option>
-            <option *ngFor="let option of physicalDisabilityTypes" [value]="option">{{ option }}</option>
-          </select>
-          <select *ngSwitchCase="'mental_disability'" class="form-control" [(ngModel)]="record.type_name" name="type_name">
-            <option value="">Select an option</option>
-            <option *ngFor="let option of mentalDisabilityTypes" [value]="option">{{ option }}</option>
-          </select>
-          <select *ngSwitchDefault class="form-control" [(ngModel)]="record.type_name" name="type_name">
-            <option value="">Select an option</option>
-            <option *ngFor="let option of substanceUseDisorderTypes" [value]="option">{{ option }}</option>
-          </select>
-        </ng-container>
+        @switch (category) {
+          @case ('physical_disability') {
+            <select class="form-control" [(ngModel)]="record.type_name" name="type_name">
+              <option value="">Select an option</option>
+              @for (option of physicalDisabilityTypes; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+          }
+          @case ('mental_disability') {
+            <select class="form-control" [(ngModel)]="record.type_name" name="type_name">
+              <option value="">Select an option</option>
+              @for (option of mentalDisabilityTypes; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+          }
+          @default {
+            <select class="form-control" [(ngModel)]="record.type_name" name="type_name">
+              <option value="">Select an option</option>
+              @for (option of substanceUseDisorderTypes; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+          }
+        }
       </div>
     </div>
 
     <div class="row mb-3">
-      <div class="col-md-6" *ngIf="category !== 'substance_use_disorder'">
-        <label>Year diagnosed</label>
-        <select class="form-control" [(ngModel)]="record.year_diagnosed" name="year_diagnosed">
-          <option [ngValue]="null">Select a year</option>
-          <option *ngFor="let year of yearDiagnosedOptions" [ngValue]="year">{{ year }}</option>
-        </select>
-      </div>
-      <div class="col-md-6" *ngIf="category === 'substance_use_disorder'">
-        <label>Has this been clinically diagnosed?</label>
-        <select class="form-control" [(ngModel)]="record.clinically_diagnosed" name="clinically_diagnosed">
-          <option value="">Select an option</option>
-          <option *ngFor="let option of clinicalDiagnosisOptions" [value]="option">{{ option }}</option>
-        </select>
-      </div>
-      <div class="col-md-6" *ngIf="category === 'substance_use_disorder'">
-        <label>Year diagnosed</label>
-        <select class="form-control" [(ngModel)]="record.year_diagnosed" name="year_diagnosed">
-          <option [ngValue]="null">Select a year</option>
-          <option *ngFor="let year of yearDiagnosedOptions" [ngValue]="year">{{ year }}</option>
-        </select>
-      </div>
+      @if (category !== 'substance_use_disorder') {
+        <div class="col-md-6">
+          <label>Year diagnosed</label>
+          <select class="form-control" [(ngModel)]="record.year_diagnosed" name="year_diagnosed">
+            <option [ngValue]="null">Select a year</option>
+            @for (year of yearDiagnosedOptions; track year) {
+              <option [ngValue]="year">{{ year }}</option>
+            }
+          </select>
+        </div>
+      }
+      @if (category === 'substance_use_disorder') {
+        <div class="col-md-6">
+          <label>Has this been clinically diagnosed?</label>
+          <select class="form-control" [(ngModel)]="record.clinically_diagnosed" name="clinically_diagnosed">
+            <option value="">Select an option</option>
+            @for (option of clinicalDiagnosisOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </div>
+      }
+      @if (category === 'substance_use_disorder') {
+        <div class="col-md-6">
+          <label>Year diagnosed</label>
+          <select class="form-control" [(ngModel)]="record.year_diagnosed" name="year_diagnosed">
+            <option [ngValue]="null">Select a year</option>
+            @for (year of yearDiagnosedOptions; track year) {
+              <option [ngValue]="year">{{ year }}</option>
+            }
+          </select>
+        </div>
+      }
     </div>
 
     <div class="row mb-3">

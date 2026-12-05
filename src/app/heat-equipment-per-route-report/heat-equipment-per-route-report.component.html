@@ -15,12 +15,14 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let entry of heatEquipmentData">
-              <td>{{entry.name}}</td>
-              <td>{{entry.heaterCount}}</td>
-              <td>{{entry.tankCount}}</td>
-              <td>{{entry.hoseCount}}</td>
-            </tr>
+            @for (entry of heatEquipmentData; track entry) {
+              <tr>
+                <td>{{entry.name}}</td>
+                <td>{{entry.heaterCount}}</td>
+                <td>{{entry.tankCount}}</td>
+                <td>{{entry.hoseCount}}</td>
+              </tr>
+            }
           </tbody>
         </table>
       </div>

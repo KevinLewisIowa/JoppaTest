@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MainService } from 'app/services/main.service';
 import { Router } from '@angular/router';
 import { Route } from 'app/models/route';
@@ -8,9 +8,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-route-summary-report',
-  templateUrl: './route-summary-report.component.html',
-  styleUrls: ['./route-summary-report.component.css']
+    selector: 'app-route-summary-report',
+    templateUrl: './route-summary-report.component.html',
+    styleUrls: ['./route-summary-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RouteSummaryReportComponent implements OnInit, OnDestroy {
   routes: Route[] = [];

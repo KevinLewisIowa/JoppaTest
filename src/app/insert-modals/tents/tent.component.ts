@@ -1,12 +1,14 @@
-import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter, AfterViewChecked } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter, AfterViewChecked, ChangeDetectionStrategy } from '@angular/core';
 import { Tent } from 'app/models/tent';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-tents',
-  templateUrl: './tent.component.html',
-  styleUrls: ['./tent.component.css']
+    selector: 'app-tents',
+    templateUrl: './tent.component.html',
+    styleUrls: ['./tent.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TentComponent implements OnInit, AfterViewChecked {
 

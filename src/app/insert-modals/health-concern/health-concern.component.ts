@@ -1,12 +1,14 @@
-import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { HealthConcern } from "app/models/health-concern";
 import { ClientService } from "app/services/client.service";
 
 @Component({
-  selector: 'app-health-concern',
-  templateUrl: './health-concern.component.html',
-  styleUrls: ['./health-concern.component.css']
+    selector: 'app-health-concern',
+    templateUrl: './health-concern.component.html',
+    styleUrls: ['./health-concern.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class HealthConcernComponent implements OnInit {
 @ViewChild('healthConcernMdl', {static: false}) healthConcernMdl: ElementRef;

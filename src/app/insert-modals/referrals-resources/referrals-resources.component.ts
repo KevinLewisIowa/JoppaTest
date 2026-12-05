@@ -6,15 +6,18 @@ import {
   Output,
   EventEmitter,
   AfterViewChecked,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { ReferralsResources } from "app/models/referrals-resources";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { ClientService } from "app/services/client.service";
 
 @Component({
-  selector: "app-referrals-resources",
-  templateUrl: "./referrals-resources.component.html",
-  styleUrls: ["./referrals-resources.component.css"],
+    selector: "app-referrals-resources",
+    templateUrl: "./referrals-resources.component.html",
+    styleUrls: ["./referrals-resources.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ReferralsResourcesComponent implements OnInit, AfterViewChecked {
   @ViewChild("referralsResourcesMdl", { static: false })

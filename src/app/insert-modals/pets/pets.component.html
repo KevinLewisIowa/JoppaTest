@@ -2,7 +2,7 @@
   <div class="modal-header">
     <h4 class="modal-title">Add Pet</h4>
     <button type="button" class="close" aria-label="Close" (click)="d('Cross click')"><span
-        aria-hidden="true">&times;</span></button>
+    aria-hidden="true">&times;</span></button>
   </div>
   <form>
     <div class="modal-body">
@@ -16,7 +16,9 @@
             </select>
           </div>
           <div class="col-sm-2">
-            <input id="extraInfo" name="extraInfo" class="form-control" type="text" [(ngModel)]="extraInfo" *ngIf="extraInfoNeeded" [placeholder]="placeholderText" required />
+            @if (extraInfoNeeded) {
+              <input id="extraInfo" name="extraInfo" class="form-control" type="text" [(ngModel)]="extraInfo" [placeholder]="placeholderText" required />
+            }
           </div>
           <div class="col-sm-3">
             <label for="pet_name">Pet Name</label>
@@ -34,13 +36,13 @@
             <label for="request_food">Food Requested</label>
             <input id="request_food" class="form-control-checkbox" type="checkbox" style="width:15%; height:46%;"
               [(ngModel)]="food_requested" name="food_requested" />
+            </div>
           </div>
         </div>
       </div>
+    </form>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-primary" (click)="c('Close click')">Don't Save</button>
+      <button type="button" class="btn btn-primary" (click)="submitPet();c('')">Save</button>
     </div>
-  </form>
-  <div class="modal-footer">
-    <button type="button" class="btn btn-outline-primary" (click)="c('Close click')">Don't Save</button>
-    <button type="button" class="btn btn-primary" (click)="submitPet();c('')">Save</button>
-  </div>
-</ng-template>
+  </ng-template>

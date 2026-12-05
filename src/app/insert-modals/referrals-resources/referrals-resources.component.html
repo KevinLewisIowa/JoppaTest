@@ -13,11 +13,15 @@
             <label for="type">Type</label>
             <select id="type" class="form-control" [(ngModel)]="type" name="type" (change)="onTypeChange()">
               <option value="" disabled selected>Select Type</option>
-              <option *ngFor="let type of types" [value]="type">{{ type }}</option>
+              @for (type of types; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
             </select>
           </div>
           <div class="col-sm-4">
-            <input id="extraInfo" name="extraInfoType" class="form-control" type="text" [(ngModel)]="other_type" *ngIf="extraInfoNeeded" placeholder="Other Type" />
+            @if (extraInfoNeeded) {
+              <input id="extraInfo" name="extraInfoType" class="form-control" type="text" [(ngModel)]="other_type" placeholder="Other Type" />
+            }
           </div>
           <div class="col-sm-4">
             <label for="quantity">Quantity</label>

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MainService } from 'app/services/main.service';
 import { Router } from '../../../node_modules/@angular/router';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
@@ -7,9 +7,11 @@ import { takeUntil } from 'rxjs/operators';
 
 
 @Component({
-  selector: 'app-heat-equipment-per-route-report',
-  templateUrl: './heat-equipment-per-route-report.component.html',
-  styleUrls: ['./heat-equipment-per-route-report.component.css']
+    selector: 'app-heat-equipment-per-route-report',
+    templateUrl: './heat-equipment-per-route-report.component.html',
+    styleUrls: ['./heat-equipment-per-route-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class HeatEquipmentPerRouteReportComponent implements OnInit, OnDestroy {
   heatEquipmentData: any[] = [];

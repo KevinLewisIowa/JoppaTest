@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -6,9 +6,11 @@ import { Route } from 'app/models/route';
 import { MainService } from 'app/services/main.service';
 
 @Component({
-  selector: 'app-route-edit-modal',
-  templateUrl: './route-edit-modal.component.html',
-  styleUrls: ['./route-edit-modal.component.css']
+    selector: 'app-route-edit-modal',
+    templateUrl: './route-edit-modal.component.html',
+    styleUrls: ['./route-edit-modal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RouteEditModalComponent implements OnInit {
   @ViewChild('editModal', {static: false}) editModal: ElementRef;

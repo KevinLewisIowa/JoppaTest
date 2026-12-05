@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Route } from '../models/route';
@@ -9,9 +9,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-leader-sign-in',
-  templateUrl: './leader-sign-in.component.html',
-  styleUrls: ['./leader-sign-in.component.css']
+    selector: 'app-leader-sign-in',
+    templateUrl: './leader-sign-in.component.html',
+    styleUrls: ['./leader-sign-in.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LeaderSignInComponent implements OnInit, OnDestroy {
   routeInstanceForm: UntypedFormGroup;

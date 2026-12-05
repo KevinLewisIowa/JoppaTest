@@ -13,9 +13,11 @@
 
         <ng-container matColumnDef="name">
           <mat-header-cell *matHeaderCellDef mat-sort-header>Name</mat-header-cell>
-          <mat-cell *matCellDef="let client">{{client.first_name}} <span *ngIf="client.preferred_name != '' && client.preferred_name != null">({{client.preferred_name}})</span> {{client.last_name}}</mat-cell>
+          <mat-cell *matCellDef="let client">{{client.first_name}} @if (client.preferred_name != '' && client.preferred_name != null) {
+            <span>({{client.preferred_name}})</span>
+          } {{client.last_name}}</mat-cell>
         </ng-container>
-        
+
         <ng-container matColumnDef="phone">
           <mat-header-cell *matHeaderCellDef mat-sort-header>Phone</mat-header-cell>
           <mat-cell *matCellDef="let client">{{client.phone}}</mat-cell>
@@ -25,17 +27,17 @@
           <mat-header-cell *matHeaderCellDef mat-sort-header>Birth Date</mat-header-cell>
           <mat-cell *matCellDef="let client">{{client.birth_date}}</mat-cell>
         </ng-container>
-        
+
         <ng-container matColumnDef="first_time_homeless">
           <mat-header-cell *matHeaderCellDef mat-sort-header>Is First Time Homeless</mat-header-cell>
           <mat-cell *matCellDef="let client">{{client.first_time_homeless}}</mat-cell>
         </ng-container>
-        
+
         <ng-container matColumnDef="date_became_homeless">
           <mat-header-cell *matHeaderCellDef mat-sort-header>Date Became Homeless</mat-header-cell>
           <mat-cell *matCellDef="let client">{{client.date_became_homeless}}</mat-cell>
         </ng-container>
-        
+
         <ng-container matColumnDef="homeless_reason">
           <mat-header-cell *matHeaderCellDef mat-sort-header>Homeless Reason</mat-header-cell>
           <mat-cell *matCellDef="let client">{{client.homeless_reason}}</mat-cell>

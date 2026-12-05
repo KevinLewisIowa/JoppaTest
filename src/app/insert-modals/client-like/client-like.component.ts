@@ -1,12 +1,14 @@
-import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { ClientLike } from "app/models/client-like";
 import { ClientService } from "app/services/client.service";
 
 @Component({
-  selector: 'app-client-like',
-  templateUrl: './client-like.component.html',
-  styleUrls: ['./client-like.component.css']
+    selector: 'app-client-like',
+    templateUrl: './client-like.component.html',
+    styleUrls: ['./client-like.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientLikeComponent implements OnInit {
   @ViewChild('clientLikeMdl', {static: false}) clientLikeMdl: ElementRef;

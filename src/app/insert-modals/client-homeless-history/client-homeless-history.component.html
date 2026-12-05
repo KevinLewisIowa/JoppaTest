@@ -2,7 +2,7 @@
   <div class="modal-header">
     <h4 class="modal-title">Create Client Homeless History</h4>
     <button type="button" class="close" aria-label="Close" (click)="d('Cross click')"><span
-        aria-hidden="true">&times;</span></button>
+    aria-hidden="true">&times;</span></button>
   </div>
   <form>
     <div class="modal-body">
@@ -12,11 +12,15 @@
             <label for="homeless-reason">Reason for Homelessness</label>
             <select id="homeless-reason" class="form-control" [(ngModel)]="homeless_reason" (change)="onChange()">
               <option value="" disabled selected>Select Reason</option>
-              <option *ngFor="let reason of reason_for_homelessness" [value]="reason">{{ reason }}</option>
+              @for (reason of reason_for_homelessness; track reason) {
+                <option [value]="reason">{{ reason }}</option>
+              }
             </select>
           </div>
           <div class="col-md-6">
-            <input id="extraInfo" name="extraInfoReason" class="form-control" type="text" [(ngModel)]="other_homeless_reason" *ngIf="extraInfoNeeded" placeholder="Other Reason" />
+            @if (extraInfoNeeded) {
+              <input id="extraInfo" name="extraInfoReason" class="form-control" type="text" [(ngModel)]="other_homeless_reason" placeholder="Other Reason" />
+            }
           </div>
         </div>
         <div class="row">
@@ -24,25 +28,25 @@
             <label for="date-became-homeless">Date Became Homeless (Date must be MM/DD/YYYY)</label>
             <input id="date-became-homeless" type="date" class="form-control" placeholder="mm/dd/yyyy"
               [(ngModel)]="date_became_homeless" [ngModel]="date_became_homeless | date:'yyyy-MM-dd'" style="float:left;" />
+            </div>
           </div>
-        </div>
-        <div class="row">
-          <div class="col-md-6">
-            <label for="first-time-homeless">First Time Homeless? &nbsp; </label>
-            <input id="first-time-homeless" type="checkbox" class="form-control-checkbox" [(ngModel)]="first_time_homeless" />
+          <div class="row">
+            <div class="col-md-6">
+              <label for="first-time-homeless">First Time Homeless? &nbsp; </label>
+              <input id="first-time-homeless" type="checkbox" class="form-control-checkbox" [(ngModel)]="first_time_homeless" />
+            </div>
           </div>
-        </div>
-        <div class="row">
-          <div class="col-md-6">
-            <textarea id="focusMe" class="form-control" rows="4" [(ngModel)]="notes" placeholder="Notes"
+          <div class="row">
+            <div class="col-md-6">
+              <textarea id="focusMe" class="form-control" rows="4" [(ngModel)]="notes" placeholder="Notes"
               name="notes"></textarea>
+            </div>
           </div>
         </div>
       </div>
+    </form>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-primary" (click)="c('Close click')">Don't Save</button>
+      <button type="button" class="btn btn-primary" (click)="submitClientHomelessHistory();c('')">Save</button>
     </div>
-  </form>
-  <div class="modal-footer">
-    <button type="button" class="btn btn-outline-primary" (click)="c('Close click')">Don't Save</button>
-    <button type="button" class="btn btn-primary" (click)="submitClientHomelessHistory();c('')">Save</button>
-  </div>
-</ng-template>
+  </ng-template>

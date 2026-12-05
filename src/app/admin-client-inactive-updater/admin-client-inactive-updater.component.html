@@ -7,13 +7,19 @@
       <button class="btn btn-primary mt-3 mb-3" (click)="updateInactive()" [disabled]="inactiveUpdaterRunning">
         Run Updater
       </button>
-      <p *ngIf="countInactivated > 0 || processComplete">
-        Number of Clients Inactivated: {{ countInactivated }}
-      </p>
-      <p *ngIf="inactiveUpdaterRunning">
-        Running...
-      </p>
-      <div *ngIf="processError" class="alert alert-danger">{{processError}}</div>
+      @if (countInactivated > 0 || processComplete) {
+        <p>
+          Number of Clients Inactivated: {{ countInactivated }}
+        </p>
+      }
+      @if (inactiveUpdaterRunning) {
+        <p>
+          Running...
+        </p>
+      }
+      @if (processError) {
+        <div class="alert alert-danger">{{processError}}</div>
+      }
     </div>
   </div>
   <div class="card-footer">

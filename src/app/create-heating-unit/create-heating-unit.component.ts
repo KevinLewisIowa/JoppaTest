@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Heater } from '../models/heater';
 import { HeaterType } from '../models/heater-type';
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
@@ -10,9 +10,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-create-heating-unit',
-  templateUrl: './create-heating-unit.component.html',
-  styleUrls: ['./create-heating-unit.component.css']
+    selector: 'app-create-heating-unit',
+    templateUrl: './create-heating-unit.component.html',
+    styleUrls: ['./create-heating-unit.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreateHeatingUnitComponent implements OnInit, OnDestroy {
   theHeater: Heater;

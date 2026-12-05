@@ -1,13 +1,15 @@
-import { Component, ViewChild, Output, ElementRef, EventEmitter } from '@angular/core';
+import { Component, ViewChild, Output, ElementRef, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientMailbox } from 'app/models/client-mailbox';
 import { ReferralsResources } from 'app/models/referrals-resources';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-client-mailbox',
-  templateUrl: './client-mailbox.component.html',
-  styleUrls: ['./client-mailbox.component.css']
+    selector: 'app-client-mailbox',
+    templateUrl: './client-mailbox.component.html',
+    styleUrls: ['./client-mailbox.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientMailboxComponent {
   @ViewChild('clientMailboxMdl', { static: false }) clientMailboxMdl: ElementRef;

@@ -3,7 +3,7 @@
     <h2>Inventory Report</h2>
   </div>
   <div class="panel-body">
-    <br />    
+    <br />
     <div class="row">
       <div class="col-lg-12 col-md-12">
         <dl>
@@ -27,10 +27,14 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let heater of inventory.heaterList">
-              <td >{{heater.first_name}} <span *ngIf="heater.preferred_name != '' && heater.preferred_name != null">({{heater.preferred_name}})</span> {{heater.last_name}}</td>
-              <td>{{heater.serial_number}}</td>
-            </tr>
+            @for (heater of inventory.heaterList; track heater) {
+              <tr>
+                <td >{{heater.first_name}} @if (heater.preferred_name != '' && heater.preferred_name != null) {
+                  <span>({{heater.preferred_name}})</span>
+                } {{heater.last_name}}</td>
+                <td>{{heater.serial_number}}</td>
+              </tr>
+            }
           </tbody>
         </table>
       </div>

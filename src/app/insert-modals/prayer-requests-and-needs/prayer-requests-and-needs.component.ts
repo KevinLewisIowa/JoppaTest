@@ -1,12 +1,14 @@
-import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { PrayerRequestAndNeed } from 'app/models/prayer-request';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-prayer-requests-and-needs',
-  templateUrl: './prayer-requests-and-needs.component.html',
-  styleUrls: ['./prayer-requests-and-needs.component.css']
+    selector: 'app-prayer-requests-and-needs',
+    templateUrl: './prayer-requests-and-needs.component.html',
+    styleUrls: ['./prayer-requests-and-needs.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PrayerRequestsAndNeedsComponent implements OnInit {
 

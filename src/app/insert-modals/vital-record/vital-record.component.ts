@@ -1,11 +1,13 @@
-import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientVitalRecord } from 'app/models/client-vital-record';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-vital-record',
-  templateUrl: './vital-record.component.html'
+    selector: 'app-vital-record',
+    templateUrl: './vital-record.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class VitalRecordComponent {
   @ViewChild('vitalRecordModal', { static: false }) vitalRecordModal!: ElementRef;

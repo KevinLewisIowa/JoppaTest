@@ -1,13 +1,15 @@
-import { AfterViewChecked, Component, OnInit } from '@angular/core';
+import { AfterViewChecked, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ClientFelony } from '../../models/client-felony';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientService } from '../../services/client.service';
 import { ChangeDetectorRef, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
 
 @Component({
-  selector: 'app-client-past-felonies',
-  templateUrl: './client-past-felonies.component.html',
-  styleUrls: ['./client-past-felonies.component.css']
+    selector: 'app-client-past-felonies',
+    templateUrl: './client-past-felonies.component.html',
+    styleUrls: ['./client-past-felonies.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientPastFeloniesComponent implements OnInit, AfterViewChecked {
   @ViewChild('clientFelonyMdl', { static: false }) clientFelonyMdl: ElementRef;

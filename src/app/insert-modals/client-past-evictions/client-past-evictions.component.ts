@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ElementRef, EventEmitter, Output, ViewChild, ChangeDetectorRef, OnInit, AfterViewChecked } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientPastEviction } from '../../models/client-past-eviction';
 import { ClientService } from '../../services/client.service';
 
 @Component({
-  selector: 'app-client-past-evictions',
-  templateUrl: './client-past-evictions.component.html',
-  styleUrls: ['./client-past-evictions.component.css']
+    selector: 'app-client-past-evictions',
+    templateUrl: './client-past-evictions.component.html',
+    styleUrls: ['./client-past-evictions.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientPastEvictionsComponent implements OnInit, AfterViewChecked {
   @ViewChild('clientEvictionMdl', { static: false }) clientEvictionMdl: ElementRef;

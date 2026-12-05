@@ -1,13 +1,15 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { MainService } from '../../services/main.service';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'app-admin-route-unfulfilled-goals-next-steps',
-  templateUrl: './admin-route-unfulfilled-goals-next-steps.component.html',
-  styleUrls: ['./admin-route-unfulfilled-goals-next-steps.component.css']
+    selector: 'app-admin-route-unfulfilled-goals-next-steps',
+    templateUrl: './admin-route-unfulfilled-goals-next-steps.component.html',
+    styleUrls: ['./admin-route-unfulfilled-goals-next-steps.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminRouteUnfulfilledGoalsNextStepsComponent implements OnInit, OnDestroy {
 

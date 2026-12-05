@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MainService } from 'app/services/main.service';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -7,9 +7,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-change-regular-password',
-  templateUrl: './change-regular-password.component.html',
-  styleUrls: ['./change-regular-password.component.css']
+    selector: 'app-change-regular-password',
+    templateUrl: './change-regular-password.component.html',
+    styleUrls: ['./change-regular-password.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ChangeRegularPasswordComponent implements OnInit, OnDestroy {
   passwordForm: UntypedFormGroup;

@@ -1,12 +1,14 @@
-import { Component, ViewChild, Output, OnInit, ElementRef, EventEmitter, AfterViewChecked, ChangeDetectorRef } from '@angular/core';
+import { Component, ViewChild, Output, OnInit, ElementRef, EventEmitter, AfterViewChecked, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientService } from 'app/services/client.service';
 import { ClientDwelling } from 'app/models/client-dwelling';
 
 @Component({
-  selector: 'app-client-dwellings',
-  templateUrl: './client-dwelling.component.html',
-  styleUrls: ['./client-dwelling.component.css']
+    selector: 'app-client-dwellings',
+    templateUrl: './client-dwelling.component.html',
+    styleUrls: ['./client-dwelling.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientDwellingComponent implements OnInit, AfterViewChecked {
   @ViewChild('clientDwellingMdl', { static: false }) clientDwellingMdl: ElementRef;

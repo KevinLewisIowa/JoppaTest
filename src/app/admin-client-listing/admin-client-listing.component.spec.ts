@@ -1,6 +1,11 @@
-import { ComponentFixture, TestBed, fakeAsync, tick, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, ComponentFixtureAutoDetect, TestBed, fakeAsync, tick, waitForAsync } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { MatLegacyTableDataSource as MatTableDataSource } from '@angular/material/legacy-table';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 
 import { AdminClientListingComponent } from './admin-client-listing.component';
 import { ClientService } from 'app/services/client.service';
@@ -18,7 +23,18 @@ describe('AdminClientListingComponent', () => {
 
     TestBed.configureTestingModule({
       declarations: [ AdminClientListingComponent ],
-      providers: [ { provide: ClientService, useValue: mockClientService } ]
+      imports: [
+        FontAwesomeModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatPaginatorModule,
+        MatSortModule,
+        MatTableModule
+      ],
+      providers: [
+        { provide: ClientService, useValue: mockClientService },
+        { provide: ComponentFixtureAutoDetect, useValue: false }
+      ]
     })
     .compileComponents();
   }));
@@ -59,7 +75,7 @@ describe('AdminClientListingComponent', () => {
     expect(component.clients[0].hasHeatingEquipmentChecked).toBeTrue();
   }));
 
-  it('should render the fire icon in the template when client.hasHeatingEquipment is true', () => {
+  it('should render the fire icon in the template when client.hasHeatingEquipment is true', async () => {
     const client = new Client();
     client.id = 123;
     client.first_name = 'Test';
@@ -70,6 +86,8 @@ describe('AdminClientListingComponent', () => {
     component.clients = [client];
     component.dataSource = new MatTableDataSource(component.clients);
 
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;

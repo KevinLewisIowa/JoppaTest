@@ -8,15 +8,18 @@ import {
   Input,
   ChangeDetectorRef,
   AfterViewChecked,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { RequestedItem } from "app/models/requested-item";
 import { ClientService } from "app/services/client.service";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
-  selector: "app-requested-item",
-  templateUrl: "./requested-item.component.html",
-  styleUrls: ["./requested-item.component.css"],
+    selector: "app-requested-item",
+    templateUrl: "./requested-item.component.html",
+    styleUrls: ["./requested-item.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RequestedItemComponent implements OnInit, AfterViewChecked {
   @ViewChild("requestedItemMdl", { static: false }) requestedItemMdl: TemplateRef<unknown>;

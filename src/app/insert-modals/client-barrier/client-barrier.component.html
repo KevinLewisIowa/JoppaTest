@@ -13,14 +13,18 @@
             <label for="type">Barrier Type <span style="color: red;">*</span></label>
             <select id="type" class="form-control" [(ngModel)]="barrierType" name="barrierType" (change)="onBarrierTypeChange()">
               <option value="" disabled selected>Select barrier type</option>
-              <option *ngFor="let type of barrierTypes" [value]="type">{{ type }}</option>
+              @for (type of barrierTypes; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
             </select>
           </div>
-          <div class="col-md-6" *ngIf="extraInfoNeeded">
-            <label for="extraInfoOrg">Other Barrier</label>
-            <input id="extraInfoOrg" name="extraInfoOrg" class="form-control" type="text"
-              [(ngModel)]="otherBarrier" placeholder="Other Barrier" />
-          </div>
+          @if (extraInfoNeeded) {
+            <div class="col-md-6">
+              <label for="extraInfoOrg">Other Barrier</label>
+              <input id="extraInfoOrg" name="extraInfoOrg" class="form-control" type="text"
+                [(ngModel)]="otherBarrier" placeholder="Other Barrier" />
+            </div>
+          }
         </div>
         <div class="row mt-2">
           <div class="col-md-12">

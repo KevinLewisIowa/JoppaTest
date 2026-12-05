@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { Component } from '@angular/core';
 
 import { LocationsComponent } from './locations.component';
+
+@Component({ selector: 'app-route-edit-modal', template: '', standalone: false })
+class RouteEditModalStubComponent {}
 
 describe('LocationsComponent', () => {
   let component: LocationsComponent;
@@ -8,7 +12,7 @@ describe('LocationsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ LocationsComponent ]
+      declarations: [ LocationsComponent, RouteEditModalStubComponent ]
     })
     .compileComponents();
   }));

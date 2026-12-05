@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ViewChild, ElementRef, EventEmitter, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientSkill } from '../../models/client-skill';
 import { ClientService } from '../../services/client.service';
 
 @Component({
-  selector: 'app-client-skill',
-  templateUrl: './client-skill.component.html',
-  styleUrls: ['./client-skill.component.css']
+    selector: 'app-client-skill',
+    templateUrl: './client-skill.component.html',
+    styleUrls: ['./client-skill.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientSkillComponent {
   @ViewChild('clientSkillMdl', { static: false }) clientSkillMdl: ElementRef;

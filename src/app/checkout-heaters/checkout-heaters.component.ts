@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Heater } from '../models/heater';
 import { MainService } from '../services/main.service';
 import { Router } from '@angular/router';
@@ -13,9 +13,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-checkout-heaters',
-  templateUrl: './checkout-heaters.component.html',
-  styleUrls: ['./checkout-heaters.component.css']
+    selector: 'app-checkout-heaters',
+    templateUrl: './checkout-heaters.component.html',
+    styleUrls: ['./checkout-heaters.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CheckoutHeatersComponent implements OnInit, OnDestroy {
   routeInstanceHeaterInteraction: RouteInstanceHeaterInteraction;

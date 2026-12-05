@@ -1,5 +1,5 @@
 import { throwError as observableThrowError, Subject } from "rxjs";
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Route } from "../models/route";
 import { ActivatedRoute, Params } from "@angular/router";
@@ -38,9 +38,11 @@ import { Note } from "app/models/note";
 import { takeUntil } from "rxjs/operators";
 
 @Component({
-  selector: "app-location-camp",
-  templateUrl: "./location-camp.component.html",
-  styleUrls: ["./location-camp.component.css"],
+    selector: "app-location-camp",
+    templateUrl: "./location-camp.component.html",
+    styleUrls: ["./location-camp.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LocationCampComponent implements OnInit, OnDestroy {
   route: Route = new Route();

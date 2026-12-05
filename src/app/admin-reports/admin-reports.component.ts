@@ -1,12 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import { MainService } from 'app/services/main.service';
 
 @Component({
-  selector: 'app-admin-reports',
-  templateUrl: './admin-reports.component.html',
-  styleUrls: ['./admin-reports.component.css']
+    selector: 'app-admin-reports',
+    templateUrl: './admin-reports.component.html',
+    styleUrls: ['./admin-reports.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminReportsComponent implements OnInit {
 

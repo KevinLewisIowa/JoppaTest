@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MainService } from 'app/services/main.service';
@@ -9,9 +9,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-volunteer-info',
-  templateUrl: './volunteer-info.component.html',
-  styleUrls: ['./volunteer-info.component.css']
+    selector: 'app-volunteer-info',
+    templateUrl: './volunteer-info.component.html',
+    styleUrls: ['./volunteer-info.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class VolunteerInfoComponent implements OnInit, OnDestroy {
   routeInstanceId: number;

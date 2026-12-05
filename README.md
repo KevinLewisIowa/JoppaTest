@@ -1,17 +1,17 @@
 # Joppa Angular Frontend
 
-Joppa is an Angular 16 application for route volunteers and administrators. It manages route sessions, camps, clients, service interactions, heating equipment, reports, and admin operations.
+Joppa is an Angular 22 application for route volunteers and administrators. It manages route sessions, camps, clients, service interactions, heating equipment, reports, and admin operations.
 
-The project was originally generated with an old Angular CLI version but has been upgraded to Angular 16 dependencies. Use the npm scripts and Angular 16 commands in this guide, not the Angular 1-era `ng build -prod` examples.
+The project was originally generated with an old Angular CLI version but has been upgraded to Angular 22 dependencies. Use the npm scripts and Angular 22 commands in this guide, not the Angular 1-era `ng build -prod` examples.
 
 ## Requirements
 
-- Node.js 18.10.0
-- npm 8.19.2
+- Node.js 26.x
+- npm 11.x
 - Chrome/Chromium for Karma tests
 - A running Joppa Rails API for data-backed development
 
-Use the same Node versions for predictable dependency resolution.
+Use these supported Node.js and npm major versions for predictable dependency resolution and Heroku-26 compatibility.
 
 ## Local setup
 
@@ -44,8 +44,8 @@ Start the Rails API on port 3000 before using login or data screens.
 | `npm run build:prod` | Build with the production API URL |
 | `npm start` | Run the Express static server from `dist/` |
 | `npm test` | Run Karma/Jasmine unit tests |
-| `npm run lint` | Run TSLint |
-| `npm run e2e` | Run Protractor end-to-end tests |
+| `npm run lint` | Currently unavailable; the Angular workspace has no lint target |
+| `npm run e2e` | Currently unavailable; Angular CLI 22 no longer provides the configured Protractor builder |
 
 The test and production build configurations replace `src/environments/environment.ts` through `angular.json`.
 

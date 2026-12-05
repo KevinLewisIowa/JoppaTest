@@ -6,6 +6,7 @@ import {
   Output,
   ViewChild,
   OnDestroy,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { LocationCamp } from "app/models/location-camp";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
@@ -17,9 +18,11 @@ import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
 
 @Component({
-  selector: "app-camp-edit-modal",
-  templateUrl: "./camp-edit-modal.component.html",
-  styleUrls: ["./camp-edit-modal.component.css"],
+    selector: "app-camp-edit-modal",
+    templateUrl: "./camp-edit-modal.component.html",
+    styleUrls: ["./camp-edit-modal.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CampEditModalComponent implements OnInit, OnDestroy {
   @ViewChild("editModal", { static: false }) editModal: ElementRef;

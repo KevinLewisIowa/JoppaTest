@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { forkJoin, Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
@@ -16,9 +16,11 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 @Component({
-  selector: "app-locations",
-  templateUrl: "./locations.component.html",
-  styleUrls: ["./locations.component.css"],
+    selector: "app-locations",
+    templateUrl: "./locations.component.html",
+    styleUrls: ["./locations.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LocationsComponent implements OnInit, OnDestroy {
   routeId: number;

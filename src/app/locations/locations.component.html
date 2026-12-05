@@ -1,5 +1,7 @@
 <div class="card panel-info" style="opacity: 0.92">
-  <div *ngIf="loadError" class="alert alert-danger">{{ loadError }}</div>
+  @if (loadError) {
+    <div class="alert alert-danger">{{ loadError }}</div>
+  }
   <div class="card-header text-center" style="opacity: 0.93">
     <h2 align="left">{{ thisRoute.name }}</h2>
     <h4 align="left">
@@ -13,51 +15,58 @@
         (click)="showRouteLocations()"
         class="btn btn-primary"
         type="button"
-      >
+        >
         <fa-icon [icon]="mapIcon"></fa-icon> Show Route Map
       </button>
-      <button (click)="routeEditMdl.showModal(thisRoute)" class="btn btn-primary" type="button" *ngIf="isAdmin">
-        Route Info <fa-icon [icon]="informationIcon"></fa-icon>
-      </button>
+      @if (isAdmin) {
+        <button (click)="routeEditMdl.showModal(thisRoute)" class="btn btn-primary" type="button">
+          Route Info <fa-icon [icon]="informationIcon"></fa-icon>
+        </button>
+      }
     </div>
   </div>
   <div class="panel-body">
     <div class="card">
       <h3 align="left">Camps</h3>
       <div class="location-actions">
-        <button (click)="newLocationCamp()" class="btn btn-primary" type="button" *ngIf="isAdmin">
-          <fa-icon [icon]="createIcon"></fa-icon> Create Camp
-        </button>
+        @if (isAdmin) {
+          <button (click)="newLocationCamp()" class="btn btn-primary" type="button">
+            <fa-icon [icon]="createIcon"></fa-icon> Create Camp
+          </button>
+        }
       </div>
     </div>
     <table class="table">
       <tbody>
-        <tr
-          *ngFor="let locationCamp of locationCamps"
-          style="height: 75px"
-          (click)="openLocation(locationCamp)"
-        >
-          <td class="text-left">
-            <b>{{ locationCamp.name }} - {{ locationCamp.number_clients_at_camp }}</b> &nbsp;
-            <fa-icon
-              [icon]="allSeenIcon"
-              style="color: green"
-              *ngIf="locationCamp.all_seen"
-            ></fa-icon>
-          </td>
-        </tr>
+        @for (locationCamp of locationCamps; track locationCamp) {
+          <tr
+            style="height: 75px"
+            (click)="openLocation(locationCamp)"
+            >
+            <td class="text-left">
+              <b>{{ locationCamp.name }} - {{ locationCamp.number_clients_at_camp }}</b> &nbsp;
+              @if (locationCamp.all_seen) {
+                <fa-icon
+                  [icon]="allSeenIcon"
+                  style="color: green"
+                ></fa-icon>
+              }
+            </td>
+          </tr>
+        }
       </tbody>
     </table>
   </div>
   <div class="card-footer">
-    <button
-      type="button"
-      class="pull-left btn btn-primary"
-      (click)="back()"
-      *ngIf="isAdmin"
-    >
-      <fa-icon [icon]="backIcon"></fa-icon> Back to Routes
-    </button>
+    @if (isAdmin) {
+      <button
+        type="button"
+        class="pull-left btn btn-primary"
+        (click)="back()"
+        >
+        <fa-icon [icon]="backIcon"></fa-icon> Back to Routes
+      </button>
+    }
   </div>
 </div>
 <app-route-edit-modal

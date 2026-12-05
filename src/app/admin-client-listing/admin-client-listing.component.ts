@@ -1,18 +1,20 @@
-import { Component, OnInit, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ClientService } from 'app/services/client.service';
 import { Router } from '@angular/router';
-import { MatLegacyPaginator as MatPaginator } from '@angular/material/legacy-paginator';
+import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { MatLegacyTableDataSource as MatTableDataSource } from '@angular/material/legacy-table';
+import { MatTableDataSource } from '@angular/material/table';
 import { faChevronLeft, faPlus, faFlag, faCamera, faFire } from '@fortawesome/free-solid-svg-icons';
 import { Client } from 'app/models/client';
 import { Subscription, Subject, EMPTY } from 'rxjs';
 import { catchError, debounceTime, distinctUntilChanged, switchMap, takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-admin-client-listing',
-  templateUrl: './admin-client-listing.component.html',
-  styleUrls: ['./admin-client-listing.component.css']
+    selector: 'app-admin-client-listing',
+    templateUrl: './admin-client-listing.component.html',
+    styleUrls: ['./admin-client-listing.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminClientListingComponent implements OnInit, AfterViewInit, OnDestroy {
   displayedColumns = ['id', 'first_name', 'middle_name', 'last_name', 'preferred_name', 'phone', 'birth_date', 'route_name', 'camp_name', 'status', 'household_id', 'updated_at'];
@@ -115,9 +117,6 @@ export class AdminClientListingComponent implements OnInit, AfterViewInit, OnDes
   private sortSub: Subscription;
 
   ngAfterViewInit() {
-    this.sort.active = this.sortBy;
-    this.sort.direction = this.sortDirection as 'asc' | 'desc';
-
     if (this.paginator) {
       this.paginatorSub = this.paginator.page.subscribe(() => {
         this.loadRequests$.next();

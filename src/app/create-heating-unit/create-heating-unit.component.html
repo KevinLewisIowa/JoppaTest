@@ -12,14 +12,16 @@
         <div class="col-md-12">
           <select id="heaterType" formControlName="heater_type_id" style="width: 185px; float:right;">
             <option value="" disabled selected>Select a heater type</option>
-            <option *ngFor="let heatertype of heaterTypes" [value]="heatertype.id">{{heatertype.type_description}}
-            </option>
+            @for (heatertype of heaterTypes; track heatertype) {
+              <option [value]="heatertype.id">{{heatertype.type_description}}
+              </option>
+            }
           </select>
           <label>Heater Type: </label>
         </div>
         <div class="col-md-12" style="float:right;">
           <button type="button" [disabled]="!heaterForm.valid" (click)="submitHeater()" class="btn btn-primary">Submit
-            Heater</button>
+          Heater</button>
         </div>
       </div>
     </div>

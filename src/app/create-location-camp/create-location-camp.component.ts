@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, FormControl, UntypedFormGroup, FormArray, Validators } from '@angular/forms';
 import { Router } from "@angular/router";
 import { MainService } from "app/services/main.service";
@@ -8,9 +8,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-create-location-camp',
-  templateUrl: './create-location-camp.component.html',
-  styleUrls: ['./create-location-camp.component.css']
+    selector: 'app-create-location-camp',
+    templateUrl: './create-location-camp.component.html',
+    styleUrls: ['./create-location-camp.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CreateLocationCampComponent implements OnInit, OnDestroy {
   theLocationCamp: LocationCamp;
@@ -44,6 +46,7 @@ export class CreateLocationCampComponent implements OnInit, OnDestroy {
       name: '',
       notes: '',
       position: '',
+      route_id: [routeId || '', Validators.required],
       expected_arrival_time: '',
       remain_on_route: false,
       heat_route_only: false,
@@ -59,11 +62,12 @@ export class CreateLocationCampComponent implements OnInit, OnDestroy {
   }
 
   submitLocationCamp() {
-    let routeId: number = JSON.parse(window.localStorage.getItem('routeId'));
-    if (routeId == null) {
+    const routeId = Number(this.locationCampForm.get('route_id').value);
+    if (!routeId) {
       this.router.navigate(['routes']);
+      return;
     }
-    this.theLocationCamp.route_id = Number(routeId);
+    this.theLocationCamp.route_id = routeId;
     this.theLocationCamp.name = this.locationCampForm.get('name').value;
     this.theLocationCamp.is_active = true;
     this.theLocationCamp.notes = this.locationCampForm.get('notes').value;

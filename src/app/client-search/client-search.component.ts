@@ -1,16 +1,18 @@
-import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, ElementRef, ViewChild, Renderer2 } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, Output, EventEmitter, ElementRef, ViewChild, Renderer2, ChangeDetectionStrategy } from '@angular/core';
 import { Client } from "app/models/client";
 import { ClientService } from "app/services/client.service";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
-import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialogModel, CustomConfirmationDialogComponent } from 'app/custom-confirmation-dialog/custom-confirmation-dialog.component';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-client-search',
-  templateUrl: './client-search.component.html',
-  styleUrls: ['./client-search.component.css']
+    selector: 'app-client-search',
+    templateUrl: './client-search.component.html',
+    styleUrls: ['./client-search.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientSearchComponent implements OnInit, OnDestroy {
   @Output() clientSelected = new EventEmitter<Client>();

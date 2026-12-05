@@ -3,12 +3,14 @@
     <h2>Undelivered Items</h2>
   </div>
   <div class="panel-body" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
-    <mat-form-field appearance="standard" style="flex:1; min-width:220px;">
+    <mat-form-field style="flex:1; min-width:220px;">
       <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter" #input>
     </mat-form-field>
-    <button *ngIf="isAdmin" class="btn btn-danger" [disabled]="selectedItemIds.size === 0" type="button" (click)="deleteSelectedItems()">
-      Delete Selected
-    </button>
+    @if (isAdmin) {
+      <button class="btn btn-danger" [disabled]="selectedItemIds.size === 0" type="button" (click)="deleteSelectedItems()">
+        Delete Selected
+      </button>
+    }
   </div>
   <div class="panel-body">
     <div class="mobile-scroll-table">
@@ -19,48 +21,58 @@
           <mat-cell *matCellDef="let row">{{row.name}}</mat-cell>
         </ng-container>
 
-        <ng-container matColumnDef="select" *ngIf="isAdmin">
-          <mat-header-cell *matHeaderCellDef>
-            <input type="checkbox" [checked]="allSelected()" (change)="toggleSelectAll($event.target.checked)" />
-          </mat-header-cell>
-          <mat-cell *matCellDef="let row">
-            <input type="checkbox" [checked]="isSelected(row)" (change)="toggleItemSelection(row, $event.target.checked)" />
-          </mat-cell>
-        </ng-container>
+        @if (isAdmin) {
+          <ng-container matColumnDef="select">
+            <mat-header-cell *matHeaderCellDef>
+              <input type="checkbox" [checked]="allSelected()" (change)="toggleSelectAll($event.target.checked)" />
+            </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <input type="checkbox" [checked]="isSelected(row)" (change)="toggleItemSelection(row, $event.target.checked)" />
+            </mat-cell>
+          </ng-container>
+        }
 
         <ng-container matColumnDef="preferred_name">
           <mat-header-cell *matHeaderCellDef mat-sort-header>Client Name</mat-header-cell>
-          <mat-cell *matCellDef="let row">{{row.first_name}} <span
-              *ngIf="row.preferred_name != '' && row.preferred_name != null">({{row.preferred_name}})</span>
-            {{row.last_name}}</mat-cell>
-        </ng-container>
+          <mat-cell *matCellDef="let row">{{row.first_name}} @if (row.preferred_name != '' && row.preferred_name != null) {
+            <span
+            >({{row.preferred_name}})</span>
+          }
+        {{row.last_name}}</mat-cell>
+      </ng-container>
 
-        <ng-container matColumnDef="item_description">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>Item</mat-header-cell>
-          <mat-cell *matCellDef="let row">{{row.item_description}}</mat-cell>
-        </ng-container>
+      <ng-container matColumnDef="item_description">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>Item</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{row.item_description}}</mat-cell>
+      </ng-container>
 
-        <ng-container matColumnDef="date_requested">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>Date Requested</mat-header-cell>
-          <mat-cell *matCellDef="let row">{{row.created_at | date:'shortDate'}}</mat-cell>
-        </ng-container>
+      <ng-container matColumnDef="date_requested">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>Date Requested</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{row.created_at | date:'shortDate'}}</mat-cell>
+      </ng-container>
 
-        <ng-container matColumnDef="fulfilled">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>On Cart</mat-header-cell>
-          <mat-cell *matCellDef="let row"><input *ngIf="isAdmin" type="checkbox" [(ngModel)]="row.fulfilled" /><span *ngIf="!isAdmin">{{row.fulfilled ? 'Yes' : 'No'}}</span></mat-cell>
-        </ng-container>
+      <ng-container matColumnDef="fulfilled">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>On Cart</mat-header-cell>
+        <mat-cell *matCellDef="let row">@if (isAdmin) {
+          <input type="checkbox" [(ngModel)]="row.fulfilled" />
+          }@if (!isAdmin) {
+          <span>{{row.fulfilled ? 'Yes' : 'No'}}</span>
+        }</mat-cell>
+      </ng-container>
 
-        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-      </mat-table>
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
 
-      <mat-paginator [pageSizeOptions]="[25, 10, 50, 100]"></mat-paginator>
-    </div>
+    <mat-paginator [pageSizeOptions]="[25, 10, 50, 100]"></mat-paginator>
   </div>
-  <div class="card-footer mobile-action-footer">
-    <button (click)="back()" style="float: left" class="btn btn-primary" type="button">
-      <fa-icon [icon]="backIcon"></fa-icon> Don't Save
-    </button>
-    <button *ngIf="isAdmin" class="btn btn-primary" style="float: right" (click)="submitItems()">Save</button>
-  </div>
+</div>
+<div class="card-footer mobile-action-footer">
+  <button (click)="back()" style="float: left" class="btn btn-primary" type="button">
+    <fa-icon [icon]="backIcon"></fa-icon> Don't Save
+  </button>
+  @if (isAdmin) {
+    <button class="btn btn-primary" style="float: right" (click)="submitItems()">Save</button>
+  }
+</div>
 </div>

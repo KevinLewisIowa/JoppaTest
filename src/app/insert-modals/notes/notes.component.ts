@@ -1,12 +1,14 @@
-import { Component, ViewChild, Output, OnInit, ElementRef, EventEmitter } from '@angular/core';
+import { Component, ViewChild, Output, OnInit, ElementRef, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientService } from 'app/services/client.service';
 import { Note } from 'app/models/note';
 
 @Component({
-  selector: 'app-notes',
-  templateUrl: './notes.component.html',
-  styleUrls: ['./notes.component.css']
+    selector: 'app-notes',
+    templateUrl: './notes.component.html',
+    styleUrls: ['./notes.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class NotesComponent implements OnInit {
   @ViewChild('notesMdl', {static: false}) notesMdl: ElementRef;

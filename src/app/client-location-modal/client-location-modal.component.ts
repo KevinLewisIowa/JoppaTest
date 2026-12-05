@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Route } from 'app/models/route';
 import { LocationCamp } from 'app/models/location-camp';
@@ -7,9 +7,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-client-location-modal',
-  templateUrl: './client-location-modal.component.html',
-  styleUrls: ['./client-location-modal.component.css']
+    selector: 'app-client-location-modal',
+    templateUrl: './client-location-modal.component.html',
+    styleUrls: ['./client-location-modal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientLocationModalComponent implements OnInit, OnDestroy {
   @ViewChild('locationModal', {static: false}) locationModal: ElementRef;

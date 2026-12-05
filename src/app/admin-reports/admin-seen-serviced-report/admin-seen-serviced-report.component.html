@@ -8,30 +8,36 @@
       <label>To Date: <input type="date" value="toDate" [(ngModel)]="toDate" /></label>
       <button type="button" class="btn btn-primary" (click)="searchSeenAndServiced()">Search</button>
     </div>
-    <div class="table-responsive" *ngIf="seenServicedRecords">
-    <table class="table" id="seenServiced">
-      <thead>
-        <tr>
-          <th>Route</th>
-          <th>Client Id</th>
-          <th>Client Name</th>
-          <th>Seen</th>
-          <th>Serviced</th>
-          <th>Date</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let record of seenServicedRecords">
-          <td>{{record.name}}</td>
-          <td>{{record.client_id}}</td>
-          <td>{{record.first_name}} <span *ngIf="record.preferred_name != '' && record.preferred_name != null">({{record.preferred_name}})</span> {{record.last_name}}</td>
-          <td>{{record.was_seen}}</td>
-          <td>{{record.serviced}}</td>
-          <td>{{record.created_at | date:'short'}}</td>
-        </tr>
-      </tbody>
-    </table>
-    </div>
+    @if (seenServicedRecords) {
+      <div class="table-responsive">
+        <table class="table" id="seenServiced">
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Client Id</th>
+              <th>Client Name</th>
+              <th>Seen</th>
+              <th>Serviced</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (record of seenServicedRecords; track record) {
+              <tr>
+                <td>{{record.name}}</td>
+                <td>{{record.client_id}}</td>
+                <td>{{record.first_name}} @if (record.preferred_name != '' && record.preferred_name != null) {
+                  <span>({{record.preferred_name}})</span>
+                } {{record.last_name}}</td>
+                <td>{{record.was_seen}}</td>
+                <td>{{record.serviced}}</td>
+                <td>{{record.created_at | date:'short'}}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
   </div>
   <div class="card-footer">
     <button routerLink="/admin/reports" class="btn btn-primary" style="float: left"><fa-icon [icon]="backIcon"></fa-icon> Back</button>

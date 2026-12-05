@@ -1,24 +1,24 @@
 import { BrowserModule } from "@angular/platform-browser";
 import { NgModule } from "@angular/core";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { HttpClientModule, HttpClient } from "@angular/common/http";
+import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
 
 import { MainReducer } from "./state-management/main.reducer";
 import { APIReducer } from "./state-management/error.reducer";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { MatLegacyButtonModule as MatButtonModule } from "@angular/material/legacy-button";
+import { MatButtonModule } from "@angular/material/button";
 import { MatNativeDateModule } from "@angular/material/core";
 import {
   MatDatepicker,
   MatDatepickerModule,
 } from "@angular/material/datepicker";
-import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
-import { MatLegacyFormFieldModule as MatFormFieldModule } from "@angular/material/legacy-form-field";
-import { MatLegacyInputModule as MatInputModule } from "@angular/material/legacy-input";
-import { MatLegacyPaginatorModule as MatPaginatorModule } from "@angular/material/legacy-paginator";
+import { MatDialogModule } from "@angular/material/dialog";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatPaginatorModule } from "@angular/material/paginator";
 import { MatSortModule } from "@angular/material/sort";
-import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
+import { MatTableModule } from "@angular/material/table";
 
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 
@@ -113,8 +113,7 @@ const reducers = {
   api: APIReducer,
 };
 
-@NgModule({
-    declarations: [
+@NgModule({ declarations: [
         AppComponent,
         FooterComponent,
         RoutesComponent,
@@ -185,18 +184,17 @@ const reducers = {
         ClientDebtComponent,
         ClientSkillComponent,
         ClientCaseworkerComponent,
-    PhoneFormatPipe,
-    ClientMailboxComponent,
-    AuthorizedMailAccessComponent,
-    ClientBarrierComponent,
-    ClientDisabilityAndDisorderComponent,
-    AdminMergeDuplicatesComponent,
-    VitalRecordComponent,
-    AdminUserManagementComponent,
-    ClientRentDetailsComponent
-  ],
-    imports: [
-        BrowserModule,
+        PhoneFormatPipe,
+        ClientMailboxComponent,
+        AuthorizedMailAccessComponent,
+        ClientBarrierComponent,
+        ClientDisabilityAndDisorderComponent,
+        AdminMergeDuplicatesComponent,
+        VitalRecordComponent,
+        AdminUserManagementComponent,
+        ClientRentDetailsComponent
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
         FormsModule,
         NgbModule,
         ReactiveFormsModule,
@@ -210,11 +208,6 @@ const reducers = {
         MatDatepickerModule,
         MatNativeDateModule,
         BrowserAnimationsModule,
-        HttpClientModule,
         FontAwesomeModule,
-        AppRoutingModule,
-    ],
-    providers: [MainService, ClientService, CountryStateCityService],
-    bootstrap: [AppComponent]
-})
+        AppRoutingModule], providers: [MainService, ClientService, CountryStateCityService, provideHttpClient(withXhr(), withInterceptorsFromDi())] })
 export class AppModule {}

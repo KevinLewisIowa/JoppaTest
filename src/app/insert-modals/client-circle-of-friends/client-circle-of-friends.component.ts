@@ -1,13 +1,15 @@
 import { formatPhoneNumberValue } from 'app/utils/phone-utils';
-import { Component, ViewChild, Output, OnInit, ElementRef, EventEmitter } from '@angular/core';
+import { Component, ViewChild, Output, OnInit, ElementRef, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientService } from 'app/services/client.service';
 import { ClientCircleOfFriends } from 'app/models/client-circle-of-friends';
 
 @Component({
-  selector: 'app-client-circle-of-friends',
-  templateUrl: './client-circle-of-friends.component.html',
-  styleUrls: ['./client-circle-of-friends.component.css']
+    selector: 'app-client-circle-of-friends',
+    templateUrl: './client-circle-of-friends.component.html',
+    styleUrls: ['./client-circle-of-friends.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientCircleOfFriendsComponent implements OnInit {
   @ViewChild('clientCircleOfFriendsMdl', {static: false}) clientCircleOfFriendsMdl: ElementRef;

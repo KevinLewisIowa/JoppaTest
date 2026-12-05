@@ -3,11 +3,15 @@
     <h2>Camp Listing</h2>
   </div>
   <div class="panel-body">
-    <mat-form-field appearance="standard">
+    <mat-form-field>
       <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter camps or routes" #input/>
     </mat-form-field>
-    <div *ngIf="loadError" class="alert alert-danger">{{ loadError }}</div>
-    <div *ngIf="isLoading" class="text-muted">Loading camps...</div>
+    @if (loadError) {
+      <div class="alert alert-danger">{{ loadError }}</div>
+    }
+    @if (isLoading) {
+      <div class="text-muted">Loading camps...</div>
+    }
   </div>
   <div class="panel-body">
     <div class="mobile-scroll-table">
@@ -17,7 +21,9 @@
           <mat-cell *matCellDef="let camp">
             <select type="string" placeholder="route" style="max-width: 75%;" [(ngModel)]="camp.route_id"
               (ngModelChange)="onCampChanged(camp)">
-              <option *ngFor="let route of routes" [value]="route.id">{{route.name}}</option>
+              @for (route of routes; track route) {
+                <option [value]="route.id">{{route.name}}</option>
+              }
             </select>
           </mat-cell>
         </ng-container>
@@ -30,7 +36,7 @@
         <ng-container matColumnDef="position">
           <mat-header-cell *matHeaderCellDef mat-sort-header>Position</mat-header-cell>
           <mat-cell *matCellDef="let camp"><input type="number" placeholder="position" style="max-width: 75%;"
-            [(ngModel)]="camp.position" (ngModelChange)="onCampChanged(camp)" /></mat-cell>
+          [(ngModel)]="camp.position" (ngModelChange)="onCampChanged(camp)" /></mat-cell>
         </ng-container>
 
         <ng-container matColumnDef="is_active">
@@ -56,8 +62,10 @@
     <button routerLink="/adminHome" class="btn btn-primary" style="float: left" (click)="back()">
       <fa-icon [icon]="backIcon"></fa-icon> Don't Save
     </button>
-    <div *ngIf="saveError" class="alert alert-danger" style="float: right">{{ saveError }}</div>
+    @if (saveError) {
+      <div class="alert alert-danger" style="float: right">{{ saveError }}</div>
+    }
     <button class="btn btn-primary" style="float: right" (click)="submitCamp()"
-      [disabled]="isSaving || !hasUnsavedChanges">{{ isSaving ? 'Saving...' : 'Save' }}</button>
+    [disabled]="isSaving || !hasUnsavedChanges">{{ isSaving ? 'Saving...' : 'Save' }}</button>
   </div>
 </div>

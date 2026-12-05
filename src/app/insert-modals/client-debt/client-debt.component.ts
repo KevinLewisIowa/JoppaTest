@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { OnInit, AfterViewChecked, ViewChild, ElementRef, EventEmitter, Output, ChangeDetectorRef } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientService } from '../../services/client.service';
 import { ClientDebt } from '../../models/client-debt';
 
 @Component({
-  selector: 'app-client-debt',
-  templateUrl: './client-debt.component.html',
-  styleUrls: ['./client-debt.component.css']
+    selector: 'app-client-debt',
+    templateUrl: './client-debt.component.html',
+    styleUrls: ['./client-debt.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientDebtComponent implements OnInit, AfterViewChecked {
   @ViewChild('clientDebtMdl', { static: false }) clientDebtMdl: ElementRef;

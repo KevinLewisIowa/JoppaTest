@@ -2,33 +2,61 @@
   <div class="modal-header">
     <h4 class="modal-title">Create Note</h4>
     <button type="button" class="close" aria-label="Close" (click)="d('Cross click')"><span
-        aria-hidden="true">&times;</span></button>
+    aria-hidden="true">&times;</span></button>
   </div>
   <form>
     <div class="modal-body">
       <div class="form-group">
         <div class="row">
-          <div class="col-md-6" *ngIf="isAdmin">
-            <label for="source">Source</label>
-            <select id="source" class="form-control" [(ngModel)]="source" style="float:left;">
-              <option value="Aftercare">Aftercare</option>
-              <option value="Circle of Friends" *ngIf="isAdmin">Circle of Friends</option>
-              <option value="Client Advocate" *ngIf="isAdmin">Client Advocate</option>
-              <option value="Email" *ngIf="isAdmin">Email</option>
-              <option value="Heat">Heat</option>
-              <option value="Meeting" *ngIf="isAdmin">Meeting</option>
-              <option value="Outreach">Outreach</option>
-              <option value="Phone" *ngIf="isAdmin">Phone</option>
-              <option value="PINNED NOTE" *ngIf="isAdmin">PINNED NOTE</option>
-              <option value="Resource Center" *ngIf="isAdmin">Resource Center</option>
-              <option value="RESOURCE CENTER ALERT" *ngIf="isAdmin">RESOURCE CENTER ALERT</option>
-              <option value="Staff: Carrie" *ngIf="isAdmin">Staff: Carrie</option>
-              <option value="Staff: Megan" *ngIf="isAdmin">Staff: Megan</option>
-              <option value="Staff: Pat" *ngIf="isAdmin">Staff: Pat</option>
-              <option value="Staff: Sean" *ngIf="isAdmin">Staff: Sean</option>
-              <option value="WARNING" *ngIf="isAdmin">WARNING</option>
-            </select>
-          </div>
+          @if (isAdmin) {
+            <div class="col-md-6">
+              <label for="source">Source</label>
+              <select id="source" class="form-control" [(ngModel)]="source" style="float:left;">
+                <option value="Aftercare">Aftercare</option>
+                @if (isAdmin) {
+                  <option value="Circle of Friends">Circle of Friends</option>
+                }
+                @if (isAdmin) {
+                  <option value="Client Advocate">Client Advocate</option>
+                }
+                @if (isAdmin) {
+                  <option value="Email">Email</option>
+                }
+                <option value="Heat">Heat</option>
+                @if (isAdmin) {
+                  <option value="Meeting">Meeting</option>
+                }
+                <option value="Outreach">Outreach</option>
+                @if (isAdmin) {
+                  <option value="Phone">Phone</option>
+                }
+                @if (isAdmin) {
+                  <option value="PINNED NOTE">PINNED NOTE</option>
+                }
+                @if (isAdmin) {
+                  <option value="Resource Center">Resource Center</option>
+                }
+                @if (isAdmin) {
+                  <option value="RESOURCE CENTER ALERT">RESOURCE CENTER ALERT</option>
+                }
+                @if (isAdmin) {
+                  <option value="Staff: Carrie">Staff: Carrie</option>
+                }
+                @if (isAdmin) {
+                  <option value="Staff: Megan">Staff: Megan</option>
+                }
+                @if (isAdmin) {
+                  <option value="Staff: Pat">Staff: Pat</option>
+                }
+                @if (isAdmin) {
+                  <option value="Staff: Sean">Staff: Sean</option>
+                }
+                @if (isAdmin) {
+                  <option value="WARNING">WARNING</option>
+                }
+              </select>
+            </div>
+          }
           <div class="col-md-6">
             <label for="focusMe">Note <span style="color:red">*</span></label>
             <textarea id="focusMe" class="form-control" rows="4" [(ngModel)]="note" placeholder="Note" name="note" required></textarea>

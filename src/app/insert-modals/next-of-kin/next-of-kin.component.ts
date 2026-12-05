@@ -1,13 +1,15 @@
-import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientNextOfKin } from 'app/models/client-next-of-kin';
 import { ClientService } from 'app/services/client.service';
 import { formatPhoneNumberValue } from 'app/utils/phone-utils';
 
 @Component({
-  selector: 'app-next-of-kin',
-  templateUrl: './next-of-kin.component.html',
-  styleUrls: ['./next-of-kin.component.css']
+    selector: 'app-next-of-kin',
+    templateUrl: './next-of-kin.component.html',
+    styleUrls: ['./next-of-kin.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class NextOfKinComponent implements OnInit {
   @ViewChild('nextOfKinMdl', { static: false }) nextOfKinMdl: ElementRef

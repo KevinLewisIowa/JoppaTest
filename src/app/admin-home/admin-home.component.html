@@ -1,7 +1,9 @@
 <div class="card" style="opacity: 0.93">
   <div class="card-header">
     <h2>Admin</h2>
-    <div *ngIf="adminEmail">Signed in as {{ adminEmail }}</div>
+    @if (adminEmail) {
+      <div>Signed in as {{ adminEmail }}</div>
+    }
   </div>
   <div class="panel-body" style="opacity: 0.93">
     <table class="table">
@@ -22,24 +24,26 @@
           <td style="height: 75px" (click)="openInactiveUpdater()">Update Inactive Clients</td>
         </tr>
         <!-- <tr>
-          <td style="height: 75px" (click)="openPetFoodAdder()">Pet Food Item Adder</td>
-        </tr> -->
+        <td style="height: 75px" (click)="openPetFoodAdder()">Pet Food Item Adder</td>
+      </tr> -->
+      <tr>
+        <td style="height: 75px" (click)="openChangeRegularPassword()">Change Regular Password</td>
+      </tr>
+      <tr>
+        <td style="height: 75px" (click)="openChangeAdminPassword()">Change Admin Password</td>
+      </tr>
+      @if (isSuperAdmin) {
         <tr>
-          <td style="height: 75px" (click)="openChangeRegularPassword()">Change Regular Password</td>
-        </tr>
-        <tr>
-          <td style="height: 75px" (click)="openChangeAdminPassword()">Change Admin Password</td>
-        </tr>
-        <tr *ngIf="isSuperAdmin">
           <td style="height: 75px" (click)="openAdminUsers()">Create Admin User</td>
         </tr>
-        <tr>
-          <td style="height: 75px" (click)="openMergeDuplicates()">Merge Duplicate Clients</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="card-footer">
-    <button type="button" (click)="signOut()" class="btn btn-primary" style="float:left"><fa-icon [icon]="signOutIcon"></fa-icon> Sign Out</button>
-  </div>
+      }
+      <tr>
+        <td style="height: 75px" (click)="openMergeDuplicates()">Merge Duplicate Clients</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="card-footer">
+  <button type="button" (click)="signOut()" class="btn btn-primary" style="float:left"><fa-icon [icon]="signOutIcon"></fa-icon> Sign Out</button>
+</div>
 </div>

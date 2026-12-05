@@ -3,19 +3,24 @@
   "compilerOptions": {
     "importHelpers": true,
     "outDir": "./dist/out-tsc",
-    "baseUrl": "src",
+    "strict": false,
+    "skipLibCheck": true,
+    "paths": {
+      "app/*": [
+        "./src/app/*"
+      ],
+      "environments/*": [
+        "./src/environments/*"
+      ]
+    },
     "sourceMap": true,
     "declaration": false,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "target": "ES2022",
     "typeRoots": [
       "node_modules/@types"
-    ],
-    "lib": [
-      "ES2022",
-      "dom"
     ],
     "module": "ES2022"
   }

@@ -43,6 +43,7 @@ describe('LocationCampComponent', () => {
       { first_name: 'Mia', last_name: 'Clark', last_interaction_date: new Date('2025-01-01') } as Client
     ];
 
+    component.currentSortColumn = 'lastInteraction';
     component.sortClients('name');
     expect(component.clients[0].first_name).toBe('Amy');
 

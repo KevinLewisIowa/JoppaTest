@@ -1,12 +1,14 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { AuthorizedMailAccesses } from '../../models/authorized-mail-accesses';
 import { ClientService } from 'app/services/client.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-authorized-mail-access',
-  templateUrl: './authorized-mail-access.component.html',
-  styleUrls: ['./authorized-mail-access.component.css']
+    selector: 'app-authorized-mail-access',
+    templateUrl: './authorized-mail-access.component.html',
+    styleUrls: ['./authorized-mail-access.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AuthorizedMailAccessComponent {
   @ViewChild('authorizedMailAccessMdl', { static: false }) authorizedMailAccessMdl: ElementRef;

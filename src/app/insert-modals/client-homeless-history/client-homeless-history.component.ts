@@ -1,12 +1,14 @@
-import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
+import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, EventEmitter, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientHomelessHistory } from 'app/models/client-homeless-histories';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-client-homeless-history',
-  templateUrl: './client-homeless-history.component.html',
-  styleUrls: ['./client-homeless-history.component.css']
+    selector: 'app-client-homeless-history',
+    templateUrl: './client-homeless-history.component.html',
+    styleUrls: ['./client-homeless-history.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientHomelessHistoryComponent implements AfterViewChecked {
   @ViewChild('clientHomelessHistoryMdl', { static: false }) clientHomelessHistoryMdl: ElementRef;

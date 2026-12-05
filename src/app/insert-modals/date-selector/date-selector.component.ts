@@ -1,11 +1,13 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  selector: 'app-date-selector',
-  templateUrl: './date-selector.component.html',
-  styleUrls: ['./date-selector.component.css']
+    selector: 'app-date-selector',
+    templateUrl: './date-selector.component.html',
+    styleUrls: ['./date-selector.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DateSelectorComponent implements OnInit {
   @ViewChild("dateSelectorMdl", {static: false}) dateSelectorMdl: ElementRef;

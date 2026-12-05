@@ -1,4 +1,4 @@
-import { AfterViewChecked, ChangeDetectorRef, Component, Inject, LOCALE_ID, OnInit, OnDestroy } from '@angular/core';
+import { AfterViewChecked, ChangeDetectorRef, Component, Inject, LOCALE_ID, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import heic2any from 'heic2any';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -15,9 +15,11 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { DateSelectorComponent } from 'app/insert-modals/date-selector/date-selector.component';
 
 @Component({
-  selector: 'app-client-edit',
-  templateUrl: './client-edit.component.html',
-  styleUrls: ['./client-edit.component.css']
+    selector: 'app-client-edit',
+    templateUrl: './client-edit.component.html',
+    styleUrls: ['./client-edit.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientEditComponent implements OnInit, AfterViewChecked, OnDestroy {
   badDate = false;

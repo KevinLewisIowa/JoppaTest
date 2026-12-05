@@ -11,69 +11,85 @@
           <input type="date" [(ngModel)]="routeDate" name="routeDate"/>
         </div>
         <div class="route-summary-actions">
-          <button *ngFor="let route of routes" type="button" class="btn btn-primary" (click)="loadRouteInstance(route.id)">{{route.name}}</button>
+          @for (route of routes; track route) {
+            <button type="button" class="btn btn-primary" (click)="loadRouteInstance(route.id)">{{route.name}}</button>
+          }
         </div>
       </div>
     </div>
     <br />
     <div class="row">
-      <div class="col-lg-12 col-md-12" *ngIf="routeInstances && routeInstances.length == 0">
-        <span>There were no routes for this day</span>
-      </div>
-      <div class="col-lg-12 col-md-12 table-responsive" *ngIf="routeInstances && routeInstances.length > 0">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Leader Name</th>
-              <th>Heat Route</th>
-              <th>Start Time</th>
-              <th>End Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let instance of routeInstances" (click)="selectRouteInstance(instance.id)">
-              <td>{{instance.leader_name}}</td>
-              <td>{{instance.heat_route}}</td>
-              <td>{{instance.start_time | date:'short'}}</td>
-              <td>{{instance.end_time | date:'short'}}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      @if (routeInstances && routeInstances.length == 0) {
+        <div class="col-lg-12 col-md-12">
+          <span>There were no routes for this day</span>
+        </div>
+      }
+      @if (routeInstances && routeInstances.length > 0) {
+        <div class="col-lg-12 col-md-12 table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Leader Name</th>
+                <th>Heat Route</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (instance of routeInstances; track instance) {
+                <tr (click)="selectRouteInstance(instance.id)">
+                  <td>{{instance.leader_name}}</td>
+                  <td>{{instance.heat_route}}</td>
+                  <td>{{instance.start_time | date:'short'}}</td>
+                  <td>{{instance.end_time | date:'short'}}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
     </div>
     <div class="row">
-      <div class="col-lg-12 col-md-12" *ngIf="routeInstance">
-        <dl>
-          <dt>Leader Name</dt><dd>{{routeInstance.leader_name}}</dd>
-          <dt>Leader Phone</dt><dd>{{routeInstance.leader_phone}}</dd>
-          <dt>Number of Volunteers</dt><dd>{{routeInstance.number_route_members}}</dd>
-          <dt>Start Time</dt><dd>{{routeInstance.start_time | date: 'short'}}</dd>
-          <dt>End Time</dt><dd>{{routeInstance.end_time | date: 'short'}}</dd>
-          <dt>Heat Route</dt><dd>{{routeInstance.heat_route}}</dd>
-          <dt>Number Seen & Service</dt><dd>{{routeInstance.seenandserviced}}</dd>
-          <dt>Number Serviced & Not Seen</dt><dd>{{routeInstance.servicednotseen}}</dd>
-          <dt>Households Seen & Service</dt><dd>{{routeInstance.householdsseenandserviced}}</dd>
-          <dt>Households Serviced & Not Seen</dt><dd>{{routeInstance.householdsservicednotseen}}</dd>
-        </dl>
-      </div>
+      @if (routeInstance) {
+        <div class="col-lg-12 col-md-12">
+          <dl>
+            <dt>Leader Name</dt><dd>{{routeInstance.leader_name}}</dd>
+            <dt>Leader Phone</dt><dd>{{routeInstance.leader_phone}}</dd>
+            <dt>Number of Volunteers</dt><dd>{{routeInstance.number_route_members}}</dd>
+            <dt>Start Time</dt><dd>{{routeInstance.start_time | date: 'short'}}</dd>
+            <dt>End Time</dt><dd>{{routeInstance.end_time | date: 'short'}}</dd>
+            <dt>Heat Route</dt><dd>{{routeInstance.heat_route}}</dd>
+            <dt>Number Seen & Service</dt><dd>{{routeInstance.seenandserviced}}</dd>
+            <dt>Number Serviced & Not Seen</dt><dd>{{routeInstance.servicednotseen}}</dd>
+            <dt>Households Seen & Service</dt><dd>{{routeInstance.householdsseenandserviced}}</dd>
+            <dt>Households Serviced & Not Seen</dt><dd>{{routeInstance.householdsservicednotseen}}</dd>
+          </dl>
+        </div>
+      }
       <br />
-      <div class="col-lg-12 col-md-12 table-responsive" *ngIf="notes">
-        <h4>Notes</h4>
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Client Name</th>
-              <th>Note</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let note of notes">
-              <td>{{note.first_name}} <span *ngIf="note.preferred_name != '' && note.preferred_name != null">({{note.preferred_name}})</span> {{note.last_name}}</td>
-              <td>{{note.note}}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      @if (notes) {
+        <div class="col-lg-12 col-md-12 table-responsive">
+          <h4>Notes</h4>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Client Name</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (note of notes; track note) {
+                <tr>
+                  <td>{{note.first_name}} @if (note.preferred_name != '' && note.preferred_name != null) {
+                    <span>({{note.preferred_name}})</span>
+                  } {{note.last_name}}</td>
+                  <td>{{note.note}}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
     </div>
   </div>
   <div class="card-footer">

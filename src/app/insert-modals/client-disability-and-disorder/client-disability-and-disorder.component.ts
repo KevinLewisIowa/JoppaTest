@@ -1,12 +1,14 @@
-import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientDisabilityAndDisorder } from 'app/models/client-disability-and-disorder';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-client-disability-and-disorder',
-  templateUrl: './client-disability-and-disorder.component.html',
-  styleUrls: ['./client-disability-and-disorder.component.css']
+    selector: 'app-client-disability-and-disorder',
+    templateUrl: './client-disability-and-disorder.component.html',
+    styleUrls: ['./client-disability-and-disorder.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientDisabilityAndDisorderComponent {
   @ViewChild('clientDisabilityAndDisorderMdl', { static: false }) clientDisabilityAndDisorderMdl: ElementRef;

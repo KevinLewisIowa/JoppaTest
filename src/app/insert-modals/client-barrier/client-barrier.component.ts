@@ -1,12 +1,14 @@
-import { Component, ElementRef, Output, ViewChild, EventEmitter } from '@angular/core';
+import { Component, ElementRef, Output, ViewChild, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientBarrier } from 'app/models/client-barrier';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-client-barrier',
-  templateUrl: './client-barrier.component.html',
-  styleUrls: ['./client-barrier.component.css']
+    selector: 'app-client-barrier',
+    templateUrl: './client-barrier.component.html',
+    styleUrls: ['./client-barrier.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientBarrierComponent {
   @ViewChild('clientBarrierMdl', { static: false }) clientBarrierMdl: ElementRef;

@@ -1,10 +1,16 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from '@angular/material/legacy-dialog';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+
+export class ConfirmDialogModel {
+  constructor(public title: string, public message: string, public confirmText: string, public dismissText: string) {}
+}
 
 @Component({
-  selector: 'app-custom-confirmation-dialog',
-  templateUrl: './custom-confirmation-dialog.component.html',
-  styleUrls: ['./custom-confirmation-dialog.component.css']
+    selector: 'app-custom-confirmation-dialog',
+    templateUrl: './custom-confirmation-dialog.component.html',
+    styleUrls: ['./custom-confirmation-dialog.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CustomConfirmationDialogComponent implements OnInit {
   title: string;
@@ -30,8 +36,4 @@ export class CustomConfirmationDialogComponent implements OnInit {
   ngOnInit() {
   }
 
-}
-
-export class ConfirmDialogModel {
-  constructor(public title: string, public message: string, public confirmText: string, public dismissText: string) {}
 }

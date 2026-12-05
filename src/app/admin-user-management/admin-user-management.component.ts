@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { HttpErrorResponse } from "@angular/common/http";
 import {
@@ -7,9 +7,11 @@ import {
 } from "app/services/main.service";
 
 @Component({
-  selector: "app-admin-user-management",
-  templateUrl: "./admin-user-management.component.html",
-  styleUrls: ["./admin-user-management.component.css"],
+    selector: "app-admin-user-management",
+    templateUrl: "./admin-user-management.component.html",
+    styleUrls: ["./admin-user-management.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminUserManagementComponent {
   adminForm: UntypedFormGroup;
@@ -30,7 +32,20 @@ export class AdminUserManagementComponent {
   }
 
   createAdmin() {
-    if (this.adminForm.invalid || this.isSubmitting) {
+    if (this.isSubmitting) {
+      this.adminForm.markAllAsTouched();
+      return;
+    }
+
+    const formValue = this.adminForm.getRawValue();
+    const normalizedFormValue = {
+      first_name: (formValue.first_name || "").trim(),
+      last_name: (formValue.last_name || "").trim(),
+      email: (formValue.email || "").trim().toLowerCase(),
+      role: formValue.role,
+    };
+    this.adminForm.patchValue(normalizedFormValue, { emitEvent: false });
+    if (this.adminForm.invalid) {
       this.adminForm.markAllAsTouched();
       return;
     }
@@ -38,8 +53,7 @@ export class AdminUserManagementComponent {
     this.errorMessage = "";
     this.createdAdmin = null;
     this.isSubmitting = true;
-    const formValue = this.adminForm.getRawValue();
-    const role = formValue.role;
+    const role = normalizedFormValue.role;
     if (role !== "admin" && role !== "super_admin") {
       this.errorMessage = "Select a valid admin role.";
       this.isSubmitting = false;
@@ -48,9 +62,9 @@ export class AdminUserManagementComponent {
 
     this.mainService
       .createAdmin({
-        first_name: formValue.first_name.trim(),
-        last_name: formValue.last_name.trim(),
-        email: formValue.email.trim().toLowerCase(),
+        first_name: normalizedFormValue.first_name,
+        last_name: normalizedFormValue.last_name,
+        email: normalizedFormValue.email,
         role,
       })
       .subscribe(

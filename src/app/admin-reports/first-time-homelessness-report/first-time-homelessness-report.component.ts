@@ -1,14 +1,16 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import { MainService } from 'app/services/main.service';
-import { MatLegacyPaginator as MatPaginator } from '@angular/material/legacy-paginator';
+import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { MatLegacyTableDataSource as MatTableDataSource, MatLegacyTable as MatTable } from '@angular/material/legacy-table';
+import { MatTableDataSource, MatTable } from '@angular/material/table';
 
 @Component({
-  selector: 'app-first-time-homelessness-report',
-  templateUrl: './first-time-homelessness-report.component.html',
-  styleUrls: ['./first-time-homelessness-report.component.css']
+    selector: 'app-first-time-homelessness-report',
+    templateUrl: './first-time-homelessness-report.component.html',
+    styleUrls: ['./first-time-homelessness-report.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FirstTimeHomelessnessReportComponent implements OnInit {
   displayedColumns = ['name', 'phone', 'birth_date', 'first_time_homeless', 'date_became_homeless', 'homeless_reason']

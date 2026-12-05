@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
-import { MatLegacyPaginator as MatPaginator } from "@angular/material/legacy-paginator";
+import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild, ChangeDetectionStrategy } from "@angular/core";
+import { MatPaginator } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";
-import { MatLegacyTableDataSource as MatTableDataSource } from "@angular/material/legacy-table";
+import { MatTableDataSource } from "@angular/material/table";
 import { Router } from "@angular/router";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { LocationCamp } from "app/models/location-camp";
@@ -11,9 +11,11 @@ import { EMPTY, forkJoin, Subject, Subscription } from "rxjs";
 import { catchError, debounceTime, distinctUntilChanged, switchMap, takeUntil } from "rxjs/operators";
 
 @Component({
-  selector: "app-admin-camp-listing",
-  templateUrl: "./admin-camp-listing.component.html",
-  styleUrls: ["./admin-camp-listing.component.css"],
+    selector: "app-admin-camp-listing",
+    templateUrl: "./admin-camp-listing.component.html",
+    styleUrls: ["./admin-camp-listing.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminCampListingComponent implements OnInit, AfterViewInit, OnDestroy {
   displayedColumns = ["camp_name", "route_name", "position", "is_active", "remain_on_route"];
@@ -97,9 +99,6 @@ export class AdminCampListingComponent implements OnInit, AfterViewInit, OnDestr
   }
 
   ngAfterViewInit() {
-    this.sort.active = this.sortBy;
-    this.sort.direction = this.sortDirection as "asc" | "desc";
-
     this.paginatorSub = this.paginator.page.subscribe(() => this.loadRequests$.next());
     this.sortSub = this.sort.sortChange.subscribe(() => {
       this.sortBy = this.sort.active;

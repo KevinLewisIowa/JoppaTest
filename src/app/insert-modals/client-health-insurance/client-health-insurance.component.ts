@@ -1,12 +1,14 @@
-import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, OnInit, Output, ViewChild, EventEmitter } from '@angular/core';
+import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, OnInit, Output, ViewChild, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientHealthInsurance } from 'app/models/client-health-insurance';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-client-health-insurance',
-  templateUrl: './client-health-insurance.component.html',
-  styleUrls: ['./client-health-insurance.component.css']
+    selector: 'app-client-health-insurance',
+    templateUrl: './client-health-insurance.component.html',
+    styleUrls: ['./client-health-insurance.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientHealthInsuranceComponent implements OnInit, AfterViewChecked {
   @ViewChild('clientHealthInsuranceMdl', { static: false }) clientHealthInsuranceMdl: ElementRef;

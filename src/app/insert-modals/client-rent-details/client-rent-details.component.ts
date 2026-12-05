@@ -1,11 +1,13 @@
-import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ClientRentDetail } from 'app/models/client-rent-detail';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-client-rent-details',
-  templateUrl: './client-rent-details.component.html'
+    selector: 'app-client-rent-details',
+    templateUrl: './client-rent-details.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientRentDetailsComponent {
   @ViewChild('rentDetailsMdl', { static: false }) rentDetailsMdl: ElementRef;

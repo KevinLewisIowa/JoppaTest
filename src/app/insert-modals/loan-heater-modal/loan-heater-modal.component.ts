@@ -1,4 +1,4 @@
-import { Component, OnInit, EventEmitter, Output, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, EventEmitter, Output, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Heater } from 'app/models/heater';
 import { ClientService } from 'app/services/client.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -6,9 +6,11 @@ import { RouteInstanceHeaterInteraction } from 'app/models/route-instance-heater
 import { MainService } from 'app/services/main.service';
 
 @Component({
-  selector: 'app-loan-heater-modal',
-  templateUrl: './loan-heater-modal.component.html',
-  styleUrls: ['./loan-heater-modal.component.css']
+    selector: 'app-loan-heater-modal',
+    templateUrl: './loan-heater-modal.component.html',
+    styleUrls: ['./loan-heater-modal.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LoanHeaterModalComponent implements OnInit {
   availableHeaters = [];

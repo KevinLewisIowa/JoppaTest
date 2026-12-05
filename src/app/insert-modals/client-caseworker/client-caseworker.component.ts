@@ -1,13 +1,15 @@
 import { formatPhoneNumberValue } from 'app/utils/phone-utils';
-import { Component, ViewChild, Output, OnInit, ElementRef, EventEmitter } from '@angular/core';
+import { Component, ViewChild, Output, OnInit, ElementRef, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Caseworker } from '../../models/caseworker';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-client-caseworker',
-  templateUrl: './client-caseworker.component.html',
-  styleUrls: ['./client-caseworker.component.css']
+    selector: 'app-client-caseworker',
+    templateUrl: './client-caseworker.component.html',
+    styleUrls: ['./client-caseworker.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ClientCaseworkerComponent implements OnInit {
   @ViewChild('clientCaseworkerMdl', { static: false }) clientCaseworkerMdl: ElementRef;

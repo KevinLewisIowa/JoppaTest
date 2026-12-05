@@ -1,4 +1,4 @@
-import { Component, ViewChild, OnDestroy } from '@angular/core';
+import { Component, ViewChild, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Client } from 'app/models/client';
 import { ClientSearchComponent } from 'app/client-search/client-search.component';
@@ -7,9 +7,11 @@ import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-admin-merge-duplicates',
-  templateUrl: './admin-merge-duplicates.component.html',
-  styleUrls: ['./admin-merge-duplicates.component.css']
+    selector: 'app-admin-merge-duplicates',
+    templateUrl: './admin-merge-duplicates.component.html',
+    styleUrls: ['./admin-merge-duplicates.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminMergeDuplicatesComponent implements OnDestroy {
   @ViewChild('clientSearch', { static: false }) clientSearch: ClientSearchComponent;

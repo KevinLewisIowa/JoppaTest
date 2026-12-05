@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ViewChild, ElementRef, Output, EventEmitter, OnInit } from '@angular/core';
 import { ClientStep } from 'app/models/client-step';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClientService } from 'app/services/client.service';
 
 @Component({
-  selector: 'app-steps-taken',
-  templateUrl: './steps-taken.component.html',
-  styleUrls: ['./steps-taken.component.css']
+    selector: 'app-steps-taken',
+    templateUrl: './steps-taken.component.html',
+    styleUrls: ['./steps-taken.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StepsTakenComponent implements OnInit {
   @ViewChild('clientStepMdl', { static: false }) clientStepMdl: ElementRef;

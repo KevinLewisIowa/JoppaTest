@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Route } from '../models/route';
 import { MainService } from '../services/main.service';
 import { Router } from '@angular/router';
@@ -10,9 +10,11 @@ import { takeUntil } from 'rxjs/operators';
 
 
 @Component({
-  selector: 'app-routes',
-  templateUrl: './routes.component.html',
-  styleUrls: ['./routes.component.css']
+    selector: 'app-routes',
+    templateUrl: './routes.component.html',
+    styleUrls: ['./routes.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RoutesComponent implements OnInit, OnDestroy {
   routes: Route[] = [];

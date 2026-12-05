@@ -5,15 +5,18 @@ import {
   OnInit,
   ElementRef,
   EventEmitter,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { MainService } from "app/services/main.service";
 import { CampNote } from "app/models/camp-note";
 
 @Component({
-  selector: "camp-notes",
-  templateUrl: "./camp-notes.component.html",
-  styleUrls: ["./camp-notes.component.css"],
+    selector: "camp-notes",
+    templateUrl: "./camp-notes.component.html",
+    styleUrls: ["./camp-notes.component.css"],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CampNotesComponent implements OnInit {
   @ViewChild("campNotesMdl", { static: false }) campNotesMdl: ElementRef;

@@ -1,13 +1,15 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ClientService } from 'app/services/client.service';
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-admin-add-pet-food-utility',
-  templateUrl: './admin-add-pet-food-utility.component.html',
-  styleUrls: ['./admin-add-pet-food-utility.component.css']
+    selector: 'app-admin-add-pet-food-utility',
+    templateUrl: './admin-add-pet-food-utility.component.html',
+    styleUrls: ['./admin-add-pet-food-utility.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AdminAddPetFoodUtilityComponent implements OnDestroy {
 

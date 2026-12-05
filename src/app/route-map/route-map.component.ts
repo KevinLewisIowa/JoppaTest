@@ -1,4 +1,4 @@
-import { Component, ViewChild, OnInit, OnDestroy } from '@angular/core';
+import { Component, ViewChild, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { MainService } from 'app/services/main.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { } from 'googlemaps';
@@ -8,9 +8,11 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-route-map',
-  templateUrl: './route-map.component.html',
-  styleUrls: ['./route-map.component.css']
+    selector: 'app-route-map',
+    templateUrl: './route-map.component.html',
+    styleUrls: ['./route-map.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RouteMapComponent implements OnInit, OnDestroy {
   routeId: number;
