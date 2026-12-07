@@ -11,7 +11,7 @@ The project was originally generated with an old Angular CLI version but has bee
 - Chrome/Chromium for Karma tests
 - A running Joppa Rails API for data-backed development
 
-Use these supported Node.js and npm major versions for predictable dependency resolution and Heroku-26 compatibility.
+Use these supported Node.js and npm major versions for predictable dependency resolution and Heroku-26 compatibility. The Heroku builds were verified with Node.js 26.14.0 and npm 11.21.3.
 
 ## Local setup
 
@@ -19,9 +19,11 @@ From Windows PowerShell:
 
 ```powershell
 cd C:\Users\wilso\source\repos\Joppa\JoppaTest
-npm install
+npm ci
 npm run devStart
 ```
+
+`npm ci` installs the exact dependency versions recorded in `package-lock.json`. If Node.js or npm was just installed or upgraded, open a new terminal and confirm `node --version` and `npm --version` before installing.
 
 The development server opens `http://localhost:4200/`.
 
@@ -43,7 +45,7 @@ Start the Rails API on port 3000 before using login or data screens.
 | `npm run build:test` | Build with the test API URL |
 | `npm run build:prod` | Build with the production API URL |
 | `npm start` | Run the Express static server from `dist/` |
-| `npm test` | Run Karma/Jasmine unit tests |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | Run Karma/Jasmine unit tests once in headless Chrome |
 | `npm run lint` | Currently unavailable; the Angular workspace has no lint target |
 | `npm run e2e` | Currently unavailable; Angular CLI 22 no longer provides the configured Protractor builder |
 
@@ -121,24 +123,57 @@ Route state is stored in `localStorage` as `routeInstance`, `routeId`, `heatRout
 Unit tests use Karma/Jasmine and conventionally live beside components or services as `*.spec.ts`.
 
 ```bash
-npm test
-npm run lint
+npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
-The existing e2e setup is legacy Protractor and may require an older Chrome/driver combination. Verify a route and login manually if e2e tooling is unavailable.
+All 91 specs passed with Node.js 26.14.0/npm 11.21.3 during the Heroku-26 upgrade. The lint script has no configured Angular lint target, and the Protractor e2e builder is unavailable in Angular CLI 22; use manual smoke testing for end-to-end verification.
 
 For behavior changes, add a focused `.spec.ts` covering the component/service behavior rather than only checking that files compile.
 
-## Heroku/static server
+## Heroku deployment and static server
 
-The deploy build is selected with `JOPPA_BUILD_TARGET=test|prod`:
+Heroku runs `heroku-postbuild`, which invokes `scripts/heroku-build.js`. The app's `JOPPA_BUILD_TARGET` config var must be `test` or `prod`; this selects the corresponding `build:test` or `build:prod` script. The test and production apps use separate Heroku Git remotes:
+
+| App | Git remote | Build target | API |
+|---|---|---|---|
+| `joppa-ui-test` | `testheroku` | `test` | `joppa-api-test.herokuapp.com` |
+| `joppa-ui-prod` | `heroku` | `prod` | `joppa-api-prod.herokuapp.com` |
+
+Both apps have been upgraded to the Heroku-26 stack, and the test and production deployments completed successfully. The test app was deployed and smoke-tested before production. For future releases, use the test app first:
 
 ```bash
-npm run heroku-postbuild
-npm start
+heroku apps:info -a joppa-ui-test
+heroku stack -a joppa-ui-test
+heroku config:get JOPPA_BUILD_TARGET -a joppa-ui-test
+git push testheroku <branch>:main
 ```
 
-`JOPPA_BUILD_TARGET` is required by `scripts/heroku-build.js`.
+Confirm the app and build target before pushing. If switching an app to a different stack, set it explicitly and verify the selected stack before deploying, for example:
+
+```bash
+heroku stack:set heroku-26 -a joppa-ui-test
+heroku stack -a joppa-ui-test
+```
+
+After deploying to test, review the build output and release, then smoke-test login and read-only views. Check browser Network requests target the test API and inspect runtime logs:
+
+```bash
+heroku releases -a joppa-ui-test
+heroku logs --tail -a joppa-ui-test
+```
+
+Deploy to production only after test validation and approval. Verify the production app, stack, and `JOPPA_BUILD_TARGET=prod` before pushing `main` to the `heroku` remote. Smoke-test production with read-only workflows and confirm requests use the production API. Avoid write/delete workflows against production during validation.
+
+```bash
+heroku apps:info -a joppa-ui-prod
+heroku stack -a joppa-ui-prod
+heroku config:get JOPPA_BUILD_TARGET -a joppa-ui-prod
+git push heroku main
+heroku releases -a joppa-ui-prod
+heroku logs --tail -a joppa-ui-prod
+```
+
+The Windows postbuild wrapper may not resolve `npm.cmd` when run locally. For local checks, invoke `npm run build:test` or `npm run build:prod` directly; the Heroku Linux deployment has verified the postbuild hook.
 
 `server.js` serves `dist/` and rewrites unknown routes to `index.html`, which supports Angular path routing.
 

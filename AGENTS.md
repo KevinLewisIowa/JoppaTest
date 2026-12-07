@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-**Joppa** is an Angular 16 community/client management application for managing routes, heating units, locations, and client check-ins. It uses a monolithic single-module architecture with custom state management via `@ngrx/store`.
+**Joppa** is an Angular 22 community/client management application for managing routes, heating units, locations, and client check-ins. It uses a monolithic single-module architecture with custom state management via `@ngrx/store`.
 
-**Key Tech Stack**: Angular 16, Material + ng-bootstrap, @ngrx/store 16.3.0, TypeScript 5.1, Node 18.10.0
+**Key Tech Stack**: Angular 22, Material + ng-bootstrap, @ngrx/store 22, TypeScript 6, Node.js 26.x, npm 11.x
 
 See [README.md](README.md) for basic CLI commands.
 
@@ -13,13 +13,13 @@ See [README.md](README.md) for basic CLI commands.
 ## Essential Commands
 
 ```bash
-npm install                 # Setup dependencies (Node 18.10.0, npm 8.19.2 required)
+npm ci                      # Setup exact dependencies (Node.js 26.x, npm 11.x required)
 npm run devStart           # Dev server on http://localhost:4200
 npm run build              # Production build → dist/
+npm run build:test         # Build with the test API
+npm run build:prod         # Build with the production API
 npm start                  # Run Node server (port 8080 or $PORT)
-npm test                   # Unit tests via Karma/Jasmine
-npm run lint               # TSLint check
-npm run e2e                # End-to-end tests via Protractor
+npm test -- --watch=false --browsers=ChromeHeadless # Unit tests via Karma/Jasmine
 ```
 
 ---
@@ -36,7 +36,7 @@ npm run e2e                # End-to-end tests via Protractor
 - **Shared**: `pipes/`, `utils/`, `insert-modals/` for reusable UI/logic
 
 ### UI Components
-- **Material 16** + **ng-bootstrap** + **Bootstrap 5** (mixed—consolidate Material-first)
+- **Material 22** + **ng-bootstrap** + **Bootstrap 5** (mixed—prefer Material for new components)
 - **Icons**: Font Awesome 5 + Open Iconic (see [README Icon Usage](README.md#icons))
 
 ---
@@ -109,7 +109,8 @@ npm run e2e                # End-to-end tests via Protractor
 ## Development Notes
 
 - **Deprecated Tools**: TSLint (migrate to ESLint), Protractor (migrate to Cypress)
-- **Test Files**: `.spec.ts` files exist; check if test suite is actively maintained
+- **Test Files**: `.spec.ts` files use Karma/Jasmine; run the headless test command above
+- **Lint/e2e scripts**: The Angular workspace has no lint target, and the configured Protractor builder is unavailable in Angular CLI 22
 - **UI Component Library**: Material + ng-bootstrap mix; prefer Material for new components
 - **Icons**: Open Iconic used throughout; check `styles.css` and HTML for examples
 - **Environments**: `src/environments/` has prod/dev configs; check for API URL setup
