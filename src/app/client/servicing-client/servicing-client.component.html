@@ -74,7 +74,7 @@
   </div>
 
   <div class="panel-body">
-    @if (heatRoute || isAdmin) {
+    @if (canViewHeatingEquipment) {
       <details class="profile-accordion" [open]="heatRoute" (toggle)="onHeatingToggle($event)">
         <summary><h4 class="d-inline">Heating Equipment</h4></summary>
         @if (profileSectionStates.heating.loading) {
@@ -86,18 +86,20 @@
           </div>
         }
         <div class="row">
-          @if (heatRoute || isAdmin) {
+          @if (canViewHeatingEquipment) {
             <div class="col-lg-12 col-md-12">
               <h4>
-                <button id="new-heater-btn" type="button" (click)="loanHeater()" class="btn btn-primary float-right">
-                  New Heater
-                </button>
-                <button id="new-tank-btn" type="button" (click)="loanTank()" class="btn btn-primary float-right">
-                  Add Tank
-                </button>
-                <button id="new-hose-btn" type="button" (click)="loanHose()" class="btn btn-primary float-right">
-                  Add Hose
-                </button>
+                @if (canEditHeatingEquipment) {
+                  <button id="new-heater-btn" type="button" (click)="loanHeater()" class="btn btn-primary float-right">
+                    New Heater
+                  </button>
+                  <button id="new-tank-btn" type="button" (click)="loanTank()" class="btn btn-primary float-right">
+                    Add Tank
+                  </button>
+                  <button id="new-hose-btn" type="button" (click)="loanHose()" class="btn btn-primary float-right">
+                    Add Hose
+                  </button>
+                }
               </h4>
               <!-- Mobile card layout removed — using scrollable table for all viewports -->
               <div class="table-responsive">
@@ -107,8 +109,10 @@
                       <th>Heater Type</th>
                       <th>Serial #</th>
                       <th>Date Given</th>
-                      <th class="status">Action</th>
-                      <th>Save</th>
+                      @if (canEditHeatingEquipment) {
+                        <th class="status">Action</th>
+                        <th>Save</th>
+                      }
                     </tr>
                   </thead>
                   <tbody>
@@ -117,9 +121,14 @@
                         <td>{{ heater.type_description }}</td>
                         <td>{{ heater.serial_number }}</td>
                         <td>
-                          <input type="date" class="form-control control-max" (focusout)="updateHeaterInfo(heater)"
-                            [(ngModel)]="heater.updated_at" [ngModel]="heater.updated_at | date:'yyyy-MM-dd'" />
+                            @if (canEditHeatingEquipment) {
+                              <input type="date" class="form-control control-max" (focusout)="updateHeaterInfo(heater)"
+                                [(ngModel)]="heater.updated_at" [ngModel]="heater.updated_at | date:'yyyy-MM-dd'" />
+                            } @else {
+                              {{ heater.updated_at | date: "shortDate" }}
+                            }
                           </td>
+                          @if (canEditHeatingEquipment) {
                           <td class="status">
                             <select class="form-control" #heaterStatus (change)="heaterStatusChanged(heaterStatus.value)">
                               @for (option of heaterStatuses; track option) {
@@ -134,6 +143,7 @@
                               class="btn btn-primary">Save</button>
                             }
                           </td>
+                        }
                         </tr>
                       }
                       @for (tank of tankInteractions; track tank) {
@@ -141,9 +151,14 @@
                           <td>Tank</td>
                           <td>N/A</td>
                           <td>
-                            <input type="date" class="form-control control-max" (blur)="updateTankInfo(tank)"
-                              [(ngModel)]="tank.updated_at" [ngModel]="tank.updated_at | date: 'yyyy-MM-dd'" />
+                              @if (canEditHeatingEquipment) {
+                                <input type="date" class="form-control control-max" (blur)="updateTankInfo(tank)"
+                                  [(ngModel)]="tank.updated_at" [ngModel]="tank.updated_at | date: 'yyyy-MM-dd'" />
+                              } @else {
+                                {{ tank.updated_at | date: "shortDate" }}
+                              }
                             </td>
+                            @if (canEditHeatingEquipment) {
                             <td class="status">
                               <select class="form-control" #tankStatus>
                                 @for (option of heaterStatuses; track option) {
@@ -155,6 +170,7 @@
                               <button type="button" (click)="submitTankStatus(tank.id, tankStatus.value)"
                               class="btn btn-primary">Save</button>
                             </td>
+                          }
                           </tr>
                         }
                         @for (hose of hoseInteractions; track hose) {
@@ -162,9 +178,14 @@
                             <td>Hose</td>
                             <td>N/A</td>
                             <td>
-                              <input type="date" class="form-control control-max" (blur)="updateHoseInfo(hose)"
-                                [(ngModel)]="hose.updated_at" [ngModel]="hose.updated_at | date: 'yyyy-MM-dd'" />
+                              @if (canEditHeatingEquipment) {
+                                <input type="date" class="form-control control-max" (blur)="updateHoseInfo(hose)"
+                                  [(ngModel)]="hose.updated_at" [ngModel]="hose.updated_at | date: 'yyyy-MM-dd'" />
+                              } @else {
+                                {{ hose.updated_at | date: "shortDate" }}
+                              }
                               </td>
+                              @if (canEditHeatingEquipment) {
                               <td class="status">
                                 <select class="form-control" #hoseStatus>
                                   @for (option of heaterStatuses; track option) {
@@ -176,6 +197,7 @@
                                 <button type="button" class="btn btn-primary"
                                 (click)="submitHoseStatus(hose.id, hoseStatus.value)">Save</button>
                               </td>
+                          }
                             </tr>
                           }
                         </tbody>
@@ -184,7 +206,7 @@
                   </div>
                 }
               </div>
-              @if ((heatRoute || isAdmin) && heatEquipmentNotReturned.length > 0) {
+              @if (canViewHeatingEquipment && heatEquipmentNotReturned.length > 0) {
                 <div class="col-lg-12 col-md-12">
                   <h4>Heat Equipment History</h4>
                   <div class="table-responsive">
@@ -225,7 +247,7 @@
                       </tbody>
                     </table>
                   </div>
-                  @if (heatRoute || isAdmin) {
+                  @if (canEditHeatingEquipment) {
                     <div style="padding-bottom: 12px" hidden>
                       <div class="col-md-12">
                         <h5>

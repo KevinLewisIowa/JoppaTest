@@ -104,6 +104,7 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
   receivedItems: RequestedItem[] = [];
   filteredReceivedItems: RequestedItem[] = [];
   heatRoute = false;
+  isAftercare = false;
   tankInteractions: any[] = [];
   hoseInteractions: any[] = [];
   heatEquipmentNotReturned: any[] = [];
@@ -162,6 +163,18 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
 
   get recentlyRetrievedVitalRecords(): ClientVitalRecord[] {
     return this.clientVitalRecords.filter(record => !!record.retrieved_on);
+  }
+
+  get isOutreach(): boolean {
+    return !this.isAdmin && !this.heatRoute && !this.isAftercare;
+  }
+
+  get canViewHeatingEquipment(): boolean {
+    return this.isAdmin || this.heatRoute || this.isOutreach;
+  }
+
+  get canEditHeatingEquipment(): boolean {
+    return this.isAdmin || this.heatRoute;
   }
 
   pipe: DatePipe = new DatePipe("en-us");
@@ -270,6 +283,7 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
     this.routeInstanceId = JSON.parse(localStorage.getItem("routeInstance") || "null");
     this.heatRoute = JSON.parse(window.localStorage.getItem("heatRoute") || "false");
     this.isAdmin = JSON.parse(window.localStorage.getItem("isAdmin") || "false");
+    this.isAftercare = JSON.parse(window.localStorage.getItem("isAftercare") || "false");
     this.locationCampId = JSON.parse(
       window.localStorage.getItem("locationCampId") || "null"
     );
@@ -510,7 +524,7 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
       }))
     ];
 
-    if (this.isAdmin) {
+    if (this.isAdmin || this.isOutreach) {
       requests.push(
         this.service.getClientLoanedTanks(this.clientId).pipe(map(data => { this.tankInteractions = data; })),
         this.service.getClientLoanedHoses(this.clientId).pipe(map(data => { this.hoseInteractions = data; }))
@@ -868,19 +882,12 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
   }
 
   private shouldDisplayNote(note: Note): boolean {
-    if (note.source === 'RESOURCE CENTER ALERT' && !this.isAdmin) {
+    if (!this.isAdmin &&
+      (note.source === 'Resource Center' || note.source === 'RESOURCE CENTER ALERT')) {
       return false;
     }
 
-    if (this.isAdmin) {
-      return true;
-    }
-
-    if (this.heatRoute) {
-      return note.source !== 'Outreach';
-    }
-
-    return note.source !== 'Heat';
+    return true;
   }
 
   getHeaterStatuses(): void {

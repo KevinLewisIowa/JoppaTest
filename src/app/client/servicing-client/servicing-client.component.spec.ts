@@ -40,13 +40,50 @@ describe('ServicingClientComponent', () => {
   it('keeps resource center alerts admin-only and warning-like', () => {
     const resourceCenterAlert = new Note();
     resourceCenterAlert.source = 'RESOURCE CENTER ALERT';
+    const resourceCenterNote = new Note();
+    resourceCenterNote.source = 'Resource Center';
 
     component.isAdmin = false;
     component.heatRoute = false;
     expect((component as any).shouldDisplayNote(resourceCenterAlert)).toBeFalse();
+    expect((component as any).shouldDisplayNote(resourceCenterNote)).toBeFalse();
 
     component.isAdmin = true;
     expect((component as any).shouldDisplayNote(resourceCenterAlert)).toBeTrue();
+    expect((component as any).shouldDisplayNote(resourceCenterNote)).toBeTrue();
+  });
+
+  it('shows notes from all volunteer teams except the resource center', () => {
+    component.isAdmin = false;
+
+    [
+      { source: 'Outreach', heatRoute: false, isAftercare: false },
+      { source: 'Heat', heatRoute: true, isAftercare: false },
+      { source: 'Aftercare', heatRoute: false, isAftercare: true }
+    ].forEach(({ source, heatRoute, isAftercare }) => {
+      component.heatRoute = heatRoute;
+      component.isAftercare = isAftercare;
+      const note = new Note();
+      note.source = source;
+      expect((component as any).shouldDisplayNote(note)).toBeTrue();
+    });
+  });
+
+  it('allows Outreach to view heating equipment without edit access', () => {
+    component.isAdmin = false;
+    component.heatRoute = false;
+    component.isAftercare = false;
+
+    expect(component.canViewHeatingEquipment).toBeTrue();
+    expect(component.canEditHeatingEquipment).toBeFalse();
+  });
+
+  it('does not expose heating equipment to Aftercare volunteers', () => {
+    component.isAdmin = false;
+    component.heatRoute = false;
+    component.isAftercare = true;
+
+    expect(component.canViewHeatingEquipment).toBeFalse();
   });
 
   it('shows warnings before resource center alerts', () => {
