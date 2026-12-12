@@ -8,6 +8,7 @@ import { ServicingClientComponent } from './servicing-client.component';
 import { Note } from 'app/models/note';
 import { ClientService } from 'app/services/client.service';
 import { MainService } from 'app/services/main.service';
+import { of, Subject } from 'rxjs';
 
 describe('ServicingClientComponent', () => {
   let component: ServicingClientComponent;
@@ -84,6 +85,48 @@ describe('ServicingClientComponent', () => {
     component.isAftercare = true;
 
     expect(component.canViewHeatingEquipment).toBeFalse();
+  });
+
+  it('prevents repeated heater, tank, and hose submissions while requests are pending', () => {
+    const tankRequest = new Subject<any>();
+    const hoseRequest = new Subject<any>();
+    const heaterRequest = new Subject<any>();
+    const clientService = (component as any).service;
+    const mainService = (component as any).mainService;
+
+    clientService.loanTank = jasmine.createSpy().and.returnValue(tankRequest);
+    clientService.getClientLoanedTanks = jasmine.createSpy().and.returnValue(of([]));
+    clientService.loanHose = jasmine.createSpy().and.returnValue(hoseRequest);
+    clientService.getClientLoanedHoses = jasmine.createSpy().and.returnValue(of([]));
+    clientService.getHeatersForClient = jasmine.createSpy().and.returnValue(of([]));
+    clientService.getHeatEquipmentNotReturned = jasmine.createSpy().and.returnValue(of([]));
+    mainService.loanHeaterToClient = jasmine.createSpy().and.returnValue(heaterRequest);
+    spyOn(component, 'getHeaterStatuses');
+
+    component.clientId = 1;
+    component.isAdmin = true;
+
+    component.loanTank();
+    component.loanTank();
+    component.loanHose();
+    component.loanHose();
+    component.loanHeater();
+    component.loanHeater();
+
+    expect(clientService.loanTank).toHaveBeenCalledTimes(1);
+    expect(clientService.loanHose).toHaveBeenCalledTimes(1);
+    expect(mainService.loanHeaterToClient).toHaveBeenCalledTimes(1);
+    expect(component.isAddingTank).toBeTrue();
+    expect(component.isAddingHose).toBeTrue();
+    expect(component.isAddingHeater).toBeTrue();
+
+    tankRequest.complete();
+    hoseRequest.complete();
+    heaterRequest.complete();
+
+    expect(component.isAddingTank).toBeFalse();
+    expect(component.isAddingHose).toBeFalse();
+    expect(component.isAddingHeater).toBeFalse();
   });
 
   it('shows warnings before resource center alerts', () => {

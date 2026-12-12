@@ -90,13 +90,13 @@
             <div class="col-lg-12 col-md-12">
               <h4>
                 @if (canEditHeatingEquipment) {
-                  <button id="new-heater-btn" type="button" (click)="loanHeater()" class="btn btn-primary float-right">
+                  <button id="new-heater-btn" type="button" [disabled]="isAddingHeater" (click)="loanHeater()" class="btn btn-primary float-right">
                     New Heater
                   </button>
-                  <button id="new-tank-btn" type="button" (click)="loanTank()" class="btn btn-primary float-right">
+                  <button id="new-tank-btn" type="button" [disabled]="isAddingTank" (click)="loanTank()" class="btn btn-primary float-right">
                     Add Tank
                   </button>
-                  <button id="new-hose-btn" type="button" (click)="loanHose()" class="btn btn-primary float-right">
+                  <button id="new-hose-btn" type="button" [disabled]="isAddingHose" (click)="loanHose()" class="btn btn-primary float-right">
                     Add Hose
                   </button>
                 }

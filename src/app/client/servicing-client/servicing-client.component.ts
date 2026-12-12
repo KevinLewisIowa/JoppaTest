@@ -29,7 +29,7 @@ import {
   faMap,
 } from "@fortawesome/free-solid-svg-icons";
 import { forkJoin, Observable, Subscription, Subject, timer, of } from "rxjs";
-import { catchError, map, switchMap, takeUntil } from "rxjs/operators";
+import { catchError, finalize, map, switchMap, takeUntil } from "rxjs/operators";
 import { DatePipe } from "@angular/common";
 import { PrayerRequestAndNeed } from "app/models/prayer-request";
 import {
@@ -113,6 +113,9 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
   heaterStatuses: HeaterStatus[] = [];
   currentStatus: number = 2;
   heaters: any[] = [];
+  isAddingHeater = false;
+  isAddingTank = false;
+  isAddingHose = false;
   clientInteractions: any[] = [];
   isAdmin = false;
   attendanceFromDate = '';
@@ -909,16 +912,6 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
     this.updateHeaterEntry(heaterId, 2);
   }
 
-  heaterStatusChanged(status_id: number) {
-    this.currentStatus = status_id;
-  }
-
-  showMap() {
-    if (this.client.latitude !== null && this.client.longitude !== null) {
-      window.open(`https://www.google.com/maps/dir/${this.client.latitude},${this.client.longitude}/@//`, "_blank");
-    }
-  }
-
   updateHeaterEntry(heaterId: number, statusId: number) {
     this.service
       .updateHeaterClient(this.client.id, heaterId, statusId)
@@ -939,6 +932,16 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
             this.heatEquipmentNotReturned = data1;
           });
       });
+  }
+
+  heaterStatusChanged(status_id: number) {
+    this.currentStatus = status_id;
+  }
+
+  showMap() {
+    if (this.client.latitude !== null && this.client.longitude !== null) {
+      window.open(`https://www.google.com/maps/dir/${this.client.latitude},${this.client.longitude}/@//`, "_blank");
+    }
   }
 
   updateClientMailbox(mailbox: ClientMailbox) {
@@ -1777,46 +1780,69 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
   }
 
   loanHeater() {
-    if (this.clientId != null) {
-      let newHeater: Heater = new Heater();
-      newHeater.serial_number = "Heater";
-      newHeater.heater_type_id = 1;
-      newHeater.heater_status_id = 2;
-      newHeater.is_active = true;
+    if (this.clientId == null || this.isAddingHeater) { return; }
 
-      this.mainService.insertHeater(newHeater).subscribe(
-        (response: Heater) => {
-          this.updateHeaterEntry(response.id, 2);
+    this.isAddingHeater = true;
+    this.mainService.loanHeaterToClient(this.clientId)
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => this.isAddingHeater = false)
+      )
+      .subscribe(
+        () => {
+          this.service.getHeatersForClient(this.clientId)
+            .pipe(takeUntil(this.destroy$))
+            .subscribe(
+              (data: any[]) => { this.heaters = data; },
+              (error) => console.log(error)
+            );
+          this.service.getHeatEquipmentNotReturned(this.clientId)
+            .pipe(takeUntil(this.destroy$))
+            .subscribe(
+              (data: any[]) => { this.heatEquipmentNotReturned = data; },
+              (error) => console.log(error)
+            );
           this.getHeaterStatuses();
           if (!this.isAdmin) { this.sendInteraction(1, true); }
         },
         (error) => console.log(error)
       );
-    }
   }
 
   loanTank() {
-    if (this.clientId != null) {
-      this.service.loanTank(this.clientId).subscribe((response) => {
+    if (this.clientId == null || this.isAddingTank) { return; }
+
+    this.isAddingTank = true;
+    this.service.loanTank(this.clientId)
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => this.isAddingTank = false)
+      )
+      .subscribe((response) => {
         this.service.getClientLoanedTanks(this.clientId).subscribe((data: any) => {
           this.tankInteractions = data;
           if (!this.isAdmin) { this.sendInteraction(1, true); }
         });
-      });
-    }
+      }, error => console.log(error));
   }
 
   loanHose(): void {
-    if (this.clientId != null) {
-      this.service.loanHose(this.clientId).subscribe((response) => {
+    if (this.clientId == null || this.isAddingHose) { return; }
+
+    this.isAddingHose = true;
+    this.service.loanHose(this.clientId)
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => this.isAddingHose = false)
+      )
+      .subscribe((response) => {
         this.service
           .getClientLoanedHoses(this.clientId)
           .subscribe((data: any) => {
             this.hoseInteractions = data;
             if (!this.isAdmin) { this.sendInteraction(1, true); }
           });
-      });
-    }
+      }, error => console.log(error));
   }
 
   submitTankStatus(interactionId: number, statusId: number): void {

@@ -655,6 +655,26 @@ export class MainService {
       );
   }
 
+  loanHeaterToClient(clientId: number) {
+    const myHeader = this.buildAuthHeaders();
+    return this.http
+      .post(
+        this.apiUrl + `clients/${clientId}/loan_heater`,
+        {},
+        { headers: myHeader }
+      )
+      .pipe(
+        map((res: any) => {
+          if (res.message === "invalid-token") {
+            window.localStorage.removeItem("apiToken");
+            this.router.navigate(["/application-login"]);
+          }
+          return res as Heater;
+        }),
+        catchError(this.handleError)
+      );
+  }
+
   getRoute(id: number) {
     const myHeader = this.buildAuthHeaders();
     return this.http
