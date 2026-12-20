@@ -70,6 +70,40 @@ describe('ServicingClientComponent', () => {
     });
   });
 
+  it('loads client notes across route instances for volunteers', () => {
+    const clientService: any = (component as any).service;
+    clientService.getClientById = jasmine.createSpy().and.returnValue(of({ current_camp_id: null }));
+    clientService.getClientNotesForClient = jasmine.createSpy().and.returnValue(of([]));
+    clientService.getClientNotesForRoute = jasmine.createSpy().and.returnValue(of([]));
+    spyOn(component, 'goToTop');
+
+    const storageKeys = ['routeInstance', 'heatRoute', 'isAdmin', 'isAftercare', 'locationCampId',
+      'selectedClient', 'RouteAttendance'];
+    const previousValues = storageKeys.map(key => localStorage.getItem(key));
+    localStorage.setItem('routeInstance', '456');
+    localStorage.setItem('heatRoute', 'false');
+    localStorage.setItem('isAdmin', 'false');
+    localStorage.setItem('isAftercare', 'false');
+    localStorage.setItem('locationCampId', 'null');
+    localStorage.setItem('selectedClient', '123');
+    localStorage.setItem('RouteAttendance', '[]');
+
+    try {
+      component.ngOnInit();
+
+      expect(clientService.getClientNotesForClient).toHaveBeenCalledWith(123);
+      expect(clientService.getClientNotesForRoute).not.toHaveBeenCalled();
+    } finally {
+      storageKeys.forEach((key, index) => {
+        if (previousValues[index] === null) {
+          localStorage.removeItem(key);
+        } else {
+          localStorage.setItem(key, previousValues[index]);
+        }
+      });
+    }
+  });
+
   it('allows Outreach to view heating equipment without edit access', () => {
     component.isAdmin = false;
     component.heatRoute = false;

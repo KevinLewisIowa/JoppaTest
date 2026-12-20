@@ -346,10 +346,7 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
 
       }, (error) => console.log(error));
 
-      const notesRequest = this.routeInstanceId != null
-        ? this.service.getClientNotesForRoute(this.clientId, this.routeInstanceId)
-        : this.service.getClientNotesForClient(this.clientId);
-      notesRequest
+      this.service.getClientNotesForClient(this.clientId)
         .pipe(takeUntil(this.destroy$))
         .subscribe((data: Note[]) => {
         this.notes = data.filter((note: Note) => this.shouldDisplayNote(note));
