@@ -7,7 +7,7 @@
   </div>
   <div class="panel-body">
     <mat-form-field>
-      <input matInput (input)="applyFilter($event.target.value)" placeholder="Filter" #input>
+      <input matInput (input)="applyFilter($event.target.value)" placeholder="Search by name, phone, ID, or client details" #input>
     </mat-form-field>
     @if (isLoading) {
       <div>Loading clients...</div>
