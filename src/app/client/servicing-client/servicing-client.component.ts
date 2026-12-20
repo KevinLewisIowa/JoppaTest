@@ -83,6 +83,7 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
   prayerRequestsAndNeeds: PrayerRequestAndNeed[] = [];
   @ViewChild('disabilityMdl') disabilityMdl: any;
   householdClients: Client[] = [];
+  householdLead: Client | undefined;
   healthInsurances: ClientHealthInsurance[] = [];
   clientSkills: ClientSkill[] = [];
   notes: Note[] = [];
@@ -342,6 +343,7 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
 
           if (this.heatRoute) {
             this.onHousingToggle();
+            this.loadHousehold();
           }
 
       }, (error) => console.log(error));
@@ -516,6 +518,10 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
   }
 
   onHeatingToggle(event: Event) {
+    if ((event.target as HTMLDetailsElement).open) {
+      this.loadHousehold();
+    }
+
     const requests: Observable<void>[] = [
       this.service.getHeatersForClient(this.clientId).pipe(map(data => { this.heaters = data; })),
       this.service.getHeatEquipmentNotReturned(this.clientId).pipe(map(data => { this.heatEquipmentNotReturned = data; })),
@@ -774,9 +780,17 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
     }
   }
 
-  onHouseholdToggle(event: Event) {
-    const section = event.target as HTMLDetailsElement;
-    if (!section.open || this.householdLoaded || this.householdLoading) {
+  onHouseholdToggle(event?: Event) {
+    const section = event?.target as HTMLDetailsElement | undefined;
+    if ((section && !section.open) || this.householdLoaded || this.householdLoading) {
+      return;
+    }
+
+    this.loadHousehold();
+  }
+
+  private loadHousehold() {
+    if (this.client.id <= 0 || this.householdLoaded || this.householdLoading) {
       return;
     }
 
@@ -787,6 +801,7 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
       .subscribe(
         (data: Client[]) => {
           this.householdClients = data;
+          this.householdLead = data.find(householdClient => householdClient.id === this.client.household_id);
           this.householdLoaded = true;
           this.householdLoading = false;
         },

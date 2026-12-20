@@ -5,6 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Router } from '@angular/router';
 
 import { ServicingClientComponent } from './servicing-client.component';
+import { Client } from 'app/models/client';
 import { Note } from 'app/models/note';
 import { ClientService } from 'app/services/client.service';
 import { MainService } from 'app/services/main.service';
@@ -119,6 +120,36 @@ describe('ServicingClientComponent', () => {
     component.isAftercare = true;
 
     expect(component.canViewHeatingEquipment).toBeFalse();
+  });
+
+  it('loads household members when heating equipment opens', () => {
+    const householdLead = new Client();
+    householdLead.id = 5;
+    householdLead.household_id = 5;
+    householdLead.first_name = 'Jordan';
+    householdLead.last_name = 'Smith';
+    const client = new Client();
+    client.id = 6;
+    client.household_id = 5;
+
+    component.client = client;
+    component.clientId = client.id;
+    component.heatRoute = true;
+
+    const clientService: any = (component as any).service;
+    const mainService: any = (component as any).mainService;
+    clientService.getClientHousehold = jasmine.createSpy().and.returnValue(of([householdLead, client]));
+    clientService.getHeatersForClient = jasmine.createSpy().and.returnValue(of([]));
+    clientService.getHeatEquipmentNotReturned = jasmine.createSpy().and.returnValue(of([]));
+    mainService.getHeaterStatuses = jasmine.createSpy().and.returnValue(of([]));
+
+    const toggle = new Event('toggle');
+    Object.defineProperty(toggle, 'target', { value: { open: true } });
+    component.onHeatingToggle(toggle);
+
+    expect(clientService.getClientHousehold).toHaveBeenCalledWith(householdLead.id);
+    expect(component.householdClients).toEqual([householdLead, client]);
+    expect(component.householdLead).toBe(householdLead);
   });
 
   it('prevents repeated heater, tank, and hose submissions while requests are pending', () => {

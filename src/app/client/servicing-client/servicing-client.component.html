@@ -74,6 +74,106 @@
   </div>
 
   <div class="panel-body">
+    <ng-template #householdSection>
+      <div class="col-lg-12 col-md-12">
+        <div class="background-color">
+          <details class="profile-accordion" [open]="heatRoute" (toggle)="onHouseholdToggle($event)">
+            <summary><h4 class="d-inline">Household Members</h4></summary>
+            <p class="text-muted">People linked to this household and their relationship to the household lead.</p>
+            @if (householdLoading) {
+              <div class="text-muted">Loading household members...</div>
+            }
+            @if (householdError) {
+              <div class="text-danger">
+                Household members could not be loaded. Close and reopen this section to retry.
+              </div>
+            }
+            <button type="button" (click)="goToTop(); clientMdl.showModal()" class="btn btn-primary float-right">New
+            Household Member</button>
+            <div class="table-responsive">
+              <table class="table" id="household">
+                <colgroup>
+                  <col span="1" style="width: 25%" />
+                  <col span="1" style="width: 25%" />
+                  <col span="1" style="width: 25%" />
+                  <col span="1" style="width: 25%" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Relationship to {{ householdLead ? householdLead.first_name + ' ' + householdLead.last_name : 'household lead' }}</th>
+                    <th></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (houseclient of householdClients; track houseclient) {
+                    <tr>
+                      <td>
+                        {{ houseclient.first_name }} @if (houseclient.preferred_name != '' && houseclient.preferred_name != null) {
+                        <span>({{ houseclient.preferred_name }})</span>
+                        } {{ houseclient.last_name }}
+                      </td>
+                      <td>
+                        @if (houseclient.id === client.household_id) {
+                          <span>Household lead</span>
+                        } @else {
+                          @if (isAdmin && houseclient.id != houseclient.household_id) {
+                            <select id="household_relationship_type" class="form-control" style="float: left" #hrt
+                              [(ngModel)]="houseclient.household_relationship_type"
+                              name="household_relationship_type"
+                              (change)="onHouseholdRelationshipTypeChange(houseclient)">
+                              <option value="" disabled>Select your option</option>
+                              <option>Aunt</option>
+                              <option>Boyfriend</option>
+                              <option>Caretaker</option>
+                              <option>Child</option>
+                              <option>Cousin</option>
+                              <option>Girlfriend</option>
+                              <option>Grandparent</option>
+                              <option>Parent</option>
+                              <option>Partner</option>
+                              <option>Sibling</option>
+                              <option>Spouse</option>
+                              <option>Uncle</option>
+                              <option>Other</option>
+                            </select>
+                          }
+                          @if (isAdmin && isOtherRelationship(houseclient.household_relationship_type)) {
+                            <input type="text"
+                              class="form-control" style="margin-top: 5px; max-width: 200px" placeholder="Enter relationship"
+                              [(ngModel)]="houseclient.household_relationship_type"
+                              (ngModelChange)="onHouseholdRelationshipTypeChange(houseclient)" />
+                          }
+                          @if (!isAdmin) {
+                            <span>{{ houseclient.household_relationship_type || 'Not recorded' }}</span>
+                          }
+                        }
+                      </td>
+                      <td>
+                        @if (isAdmin && houseclient.id != client.id) {
+                          <button type="button" class="btn btn-primary" (click)="viewClient(houseclient)">
+                            Go To Client
+                          </button>
+                        }
+                      </td>
+                      <td>
+                        @if (isAdmin && houseclient.id != houseclient.household_id) {
+                          <button type="button" class="btn btn-primary"
+                            (click)="removeHouseholdClient(houseclient)">
+                            Remove
+                          </button>
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </ng-template>
     @if (canViewHeatingEquipment) {
       <details class="profile-accordion" [open]="heatRoute" (toggle)="onHeatingToggle($event)">
         <summary><h4 class="d-inline">Heating Equipment</h4></summary>
@@ -274,6 +374,7 @@
                       }
                     </div>
                   }
+                  <ng-container [ngTemplateOutlet]="householdSection"></ng-container>
                 </details>
               }
               <details class="profile-accordion" (toggle)="onContactsToggle($event)">
@@ -2213,102 +2314,9 @@
 </div>
 }
 </details>
-<div class="col-lg-12 col-md-12">
-  <div class="background-color">
-    <details class="profile-accordion" (toggle)="onHouseholdToggle($event)">
-      <summary><h4 class="d-inline">Household</h4></summary>
-      @if (householdLoading) {
-        <div class="text-muted">Loading household members...</div>
-      }
-      @if (householdError) {
-        <div class="text-danger">
-          Household members could not be loaded. Close and reopen this section to retry.
-        </div>
-      }
-      <button type="button" (click)="goToTop(); clientMdl.showModal()" class="btn btn-primary float-right">New
-      Household Member</button>
-      <div class="table-responsive">
-        <table class="table" id="household">
-          <colgroup>
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-          <col span="1" style="width: 25%" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Relationship</th>
-            <th></th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (houseclient of householdClients; track houseclient) {
-            <tr>
-              <td>
-                {{ houseclient.first_name }} @if (houseclient.preferred_name != '' && houseclient.preferred_name != null) {
-                <span
-                  >({{
-                houseclient.preferred_name }})</span>
-                } {{ houseclient.last_name }}
-              </td>
-              <td>
-                @if (isAdmin && houseclient.id != houseclient.household_id) {
-                  <select id="household_relationship_type" class="form-control" style="float: left" #hrt
-                    [(ngModel)]="houseclient.household_relationship_type"
-                    name="household_relationship_type"
-                    (change)="onHouseholdRelationshipTypeChange(houseclient)">
-                    <option value="" disabled>Select your option</option>
-                    <option>Aunt</option>
-                    <option>Boyfriend</option>
-                    <option>Caretaker</option>
-                    <option>Child</option>
-                    <option>Cousin</option>
-                    <option>Girlfriend</option>
-                    <option>Grandparent</option>
-                    <option>Parent</option>
-                    <option>Partner</option>
-                    <option>Sibling</option>
-                    <option>Spouse</option>
-                    <option>Uncle</option>
-                    <option>Other</option>
-                  </select>
-                }
-                @if (isAdmin && isOtherRelationship(houseclient.household_relationship_type)) {
-                  <input type="text"
-                    class="form-control" style="margin-top: 5px; max-width: 200px" placeholder="Enter relationship"
-                    [(ngModel)]="houseclient.household_relationship_type"
-                    (ngModelChange)="onHouseholdRelationshipTypeChange(houseclient)" />
-                }
-                @if (!isAdmin) {
-                  <span>{{ houseclient.household_relationship_type }}</span>
-                }
-              </td>
-              <td>
-                @if (isAdmin && houseclient.id != client.id) {
-                  <button type="button" class="btn btn-primary" (click)="viewClient(houseclient)"
-                    >
-                    Go To Client
-                  </button>
-                }
-              </td>
-              <td>
-                @if (isAdmin && houseclient.id != houseclient.household_id) {
-                  <button type="button" class="btn btn-primary"
-                    (click)="removeHouseholdClient(houseclient)">
-                    Remove
-                  </button>
-                }
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  </details>
-</div>
-</div>
+@if (!canViewHeatingEquipment) {
+  <ng-container [ngTemplateOutlet]="householdSection"></ng-container>
+}
 <div class="col-lg-12 col-md-12">
   <details class="profile-accordion" [open]="heatRoute" (toggle)="onWeeklyAttendanceToggle($event)">
     <summary><h4 class="d-inline">Weekly Attendance History</h4></summary>
