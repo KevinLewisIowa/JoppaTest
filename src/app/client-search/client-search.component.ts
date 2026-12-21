@@ -16,6 +16,8 @@ import { takeUntil } from 'rxjs/operators';
 })
 export class ClientSearchComponent implements OnInit, OnDestroy {
   @Output() clientSelected = new EventEmitter<Client>();
+  @Output() justVisitingSelected = new EventEmitter<Client>();
+  @Input() allowJustVisiting = false;
   @ViewChild('clientSearchMdl', { static: false }) clientSearchMdl: ElementRef;
   clients: Client[] = [];
   nameSearch = '';
@@ -118,6 +120,20 @@ export class ClientSearchComponent implements OnInit, OnDestroy {
           }
         });
     }
+  }
+
+  selectJustVisiting(client: Client) {
+    const message = `Mark ${client.first_name} ${client.last_name} as seen and serviced here without moving them from their current location?`;
+    const dialogData = new ConfirmDialogModel('Just Visiting', message, 'Yes', 'No');
+    const dialogRef = this.dialog.open(CustomConfirmationDialogComponent, { data: dialogData, maxWidth: '400px' });
+
+    dialogRef.afterClosed()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(result => {
+        if (result) {
+          this.justVisitingSelected.emit(client);
+        }
+      });
   }
 
   ngOnDestroy() {

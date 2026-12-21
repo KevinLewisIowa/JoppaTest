@@ -282,6 +282,14 @@ export class LocationCampComponent implements OnInit, OnDestroy {
   }
 
   clientSelected(client: Client) {
+    this.addClientToCamp(client, false);
+  }
+
+  justVisitingSelected(client: Client) {
+    this.addClientToCamp(client, true);
+  }
+
+  private addClientToCamp(client: Client, justVisiting: boolean) {
     this.clients.push(client);
     this.applyCurrentClientSort();
     client.is_aftercare = this.route.is_aftercare;
@@ -294,11 +302,16 @@ export class LocationCampComponent implements OnInit, OnDestroy {
     );
     const isWeekendOutreach = this.isWeekendOutreach();
     // everyone who is manually added is assumed to still live here
-    clientInteraction.still_lives_here = true;
+    clientInteraction.still_lives_here = !justVisiting;
     // we never want to mark them at a resource center when they are being
     // added to a stop (this field may be updated elsewhere if needed)
     clientInteraction.at_homeless_resource_center = false;
-    if (isWeekendOutreach) {
+    if (justVisiting) {
+      clientInteraction.was_seen = true;
+      clientInteraction.serviced = true;
+      clientInteraction.still_lives_here = false;
+      clientInteraction.serviced_date = new Date();
+    } else if (isWeekendOutreach) {
       clientInteraction.was_seen = true;
       clientInteraction.serviced = true;
       clientInteraction.still_lives_here = false;
@@ -321,7 +334,7 @@ export class LocationCampComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: Appearance) => {
       console.log("Inserted client appearance " + JSON.stringify(data));
-      if (!this.isAdmin || isWeekendOutreach) {
+      if (!this.isAdmin || isWeekendOutreach || justVisiting) {
         clientInteraction.id = data.id;
         // routeAttendanceList.push(clientInteraction);
         // window.localStorage.setItem(
@@ -335,20 +348,22 @@ export class LocationCampComponent implements OnInit, OnDestroy {
             this.routeAttendanceList = attendanceInfo;
             console.log(`Attendance: ${JSON.stringify(attendanceInfo)}`);
 
-            client.previous_camp_id = client.current_camp_id;
-            client.current_camp_id = JSON.parse(
-              window.localStorage.getItem("locationCampId")
-            );
-            client.status = "Active";
-            client.last_interaction_date = new Date();
-            console.log("yooooooo : " + client.last_interaction_date);
+            if (!justVisiting) {
+              client.previous_camp_id = client.current_camp_id;
+              client.current_camp_id = JSON.parse(
+                window.localStorage.getItem("locationCampId")
+              );
+              client.status = "Active";
+              client.last_interaction_date = new Date();
+              console.log("yooooooo : " + client.last_interaction_date);
 
-            this.clientService.updateClient(client)
-              .pipe(takeUntil(this.destroy$))
-              .subscribe((data) => {
-            console.log("updated client");
-            console.log(data);
-          }, error => console.log(error));
+              this.clientService.updateClient(client)
+                .pipe(takeUntil(this.destroy$))
+                .subscribe((data) => {
+                  console.log("updated client");
+                  console.log(data);
+                }, error => console.log(error));
+            }
         }, error => console.log(error));
       } else {
         client.previous_camp_id = client.current_camp_id;

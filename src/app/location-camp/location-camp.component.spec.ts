@@ -104,6 +104,30 @@ describe('LocationCampComponent', () => {
     expect(attendance.still_lives_here).toBe(true);
   });
 
+  it('should mark a just-visiting client as seen and serviced without moving them', () => {
+    const clientService = TestBed.inject(ClientService) as any;
+    clientService.insertClientAppearance = jasmine.createSpy().and.returnValue(of({ id: 11 }));
+    clientService.getClientAttendanceForRoute = jasmine.createSpy().and.returnValue(of([]));
+    clientService.updateClient = jasmine.createSpy().and.returnValue(of({}));
+    component.route = { is_aftercare: false } as any;
+    component.heatRoute = false;
+    component.isAdmin = false;
+    component.routeId = 1;
+    const client = { id: 8, current_camp_id: 42, previous_camp_id: 7 } as Client;
+
+    component.justVisitingSelected(client);
+
+    const attendance = clientService.insertClientAppearance.calls.mostRecent().args[0];
+    expect(attendance.location_camp_id).toBe(2);
+    expect(attendance.was_seen).toBe(true);
+    expect(attendance.serviced).toBe(true);
+    expect(attendance.still_lives_here).toBe(false);
+    expect(clientService.updateClient).not.toHaveBeenCalled();
+    expect(client.current_camp_id).toBe(42);
+    expect(client.previous_camp_id).toBe(7);
+    expect(clientService.getClientAttendanceForRoute).toHaveBeenCalledWith(1);
+  });
+
   it('should pass weekend Outreach context when creating a client from a stop', () => {
     spyOn(Date.prototype, 'getDay').and.returnValue(0);
     const router = TestBed.inject(Router) as any;

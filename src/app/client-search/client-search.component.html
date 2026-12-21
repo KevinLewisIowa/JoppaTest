@@ -43,6 +43,9 @@
               <thead>
                 <tr>
                   <th>Name</th>
+                  @if (allowJustVisiting) {
+                    <th></th>
+                  }
                 </tr>
               </thead>
               <tbody>
@@ -51,6 +54,14 @@
                     <td class="cursorPointer w-50" id="{{i}}-name">{{client.first_name}} @if (client.preferred_name != '' && client.preferred_name != null) {
                       <span>({{client.preferred_name}})</span>
                     } {{client.middle_name}} {{client.last_name}}</td>
+                    @if (allowJustVisiting) {
+                      <td class="text-right">
+                        <button type="button" class="btn btn-outline-primary btn-sm"
+                          (click)="$event.stopPropagation(); selectJustVisiting(client); c('Close click')">
+                          Just Visiting, Please Don't Move
+                        </button>
+                      </td>
+                    }
                   </tr>
                 }
               </tbody>

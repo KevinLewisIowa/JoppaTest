@@ -192,6 +192,7 @@
           </div>
         </div>
       </div>
-      <app-client-search #clientMdl (clientSelected)="clientSelected($event)"></app-client-search>
+      <app-client-search #clientMdl [allowJustVisiting]="true" (clientSelected)="clientSelected($event)"
+        (justVisitingSelected)="justVisitingSelected($event)"></app-client-search>
       <app-camp-edit-modal #campEditMdl (editedCamp)="editedCamp($event)"></app-camp-edit-modal>
       <camp-notes #campNotesMdl (campNoteAdded)="campNoteAdded($event)"></camp-notes>
