@@ -31,13 +31,23 @@ export interface RouteOverviewSummary {
 }
 
 export interface AdminCreationResponse {
-  admin: {
-    id: number;
-    email: string;
-    first_name: string;
-    last_name: string;
-    role: string;
-  };
+  admin: AdminAccount;
+  temp_password: string;
+  message: string;
+}
+
+export interface AdminAccount {
+  id: number;
+  email: string;
+  first_name: string;
+  last_name: string;
+  role: string;
+  requires_password_change: boolean;
+  active: boolean;
+}
+
+export interface AdminPasswordResetResponse {
+  admin: AdminAccount;
   temp_password: string;
   message: string;
 }
@@ -1348,6 +1358,48 @@ export class MainService {
       .post<AdminCreationResponse>(
         this.buildApiUrl("admins"),
         { admin },
+        { headers: this.buildAuthHeaders() }
+      )
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          if (error.status === 401) {
+            window.localStorage.removeItem("apiToken");
+            window.localStorage.removeItem("tokenExpires");
+            window.localStorage.removeItem("adminEmail");
+            window.localStorage.removeItem("adminRole");
+            window.localStorage.removeItem("isAdmin");
+            this.router.navigate(["/application-login"]);
+          }
+          return throwError(() => error);
+        })
+      );
+  }
+
+  getAdmins() {
+    return this.http
+      .get<AdminAccount[]>(this.buildApiUrl("admins"), {
+        headers: this.buildAuthHeaders(),
+      })
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          if (error.status === 401) {
+            window.localStorage.removeItem("apiToken");
+            window.localStorage.removeItem("tokenExpires");
+            window.localStorage.removeItem("adminEmail");
+            window.localStorage.removeItem("adminRole");
+            window.localStorage.removeItem("isAdmin");
+            this.router.navigate(["/application-login"]);
+          }
+          return throwError(() => error);
+        })
+      );
+  }
+
+  resetAdminPassword(adminId: number, confirmEmail: string) {
+    return this.http
+      .post<AdminPasswordResetResponse>(
+        this.buildApiUrl(`admins/${adminId}/reset_password`),
+        { confirm_email: confirmEmail },
         { headers: this.buildAuthHeaders() }
       )
       .pipe(

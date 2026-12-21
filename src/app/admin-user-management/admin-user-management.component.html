@@ -5,6 +5,80 @@
   </div>
 
   <div class="card-body">
+    <section aria-labelledby="reset-admin-heading" class="mb-4">
+      <h3 id="reset-admin-heading">Reset Admin Password</h3>
+      <p>Find an active admin by email. You will need to confirm the exact email before a temporary password is created.</p>
+
+      @if (resetErrorMessage) {
+        <div class="alert alert-danger" role="alert">
+          {{ resetErrorMessage }}
+        </div>
+      }
+
+      @if (resetResult) {
+        <div class="alert alert-success" role="status">
+          <p>Password reset for {{ resetResult.admin.email }}.</p>
+          <p class="mb-1"><strong>Temporary password (shown only on this page):</strong></p>
+          <code class="temporary-password">{{ resetResult.temp_password }}</code>
+          <p class="mt-2 mb-0">Share this password through an approved secure channel. The admin must change it at next login.</p>
+          <button type="button" class="btn btn-outline-primary mt-3" (click)="resetAnotherAdmin()">Reset another admin</button>
+        </div>
+      } @else {
+        <form [formGroup]="resetEmailForm" (ngSubmit)="findAdminToReset()" novalidate>
+          <div class="form-group mb-3">
+            <label for="reset-admin-email">Admin email</label>
+            <input
+              id="reset-admin-email"
+              type="email"
+              class="form-control"
+              formControlName="email"
+              autocomplete="off"
+              placeholder="admin@example.com">
+            @if (resetEmailForm.get('email').hasError('required') && resetEmailForm.get('email').touched) {
+              <small class="text-danger">Email is required.</small>
+            }
+            @if (resetEmailForm.get('email').hasError('email') && resetEmailForm.get('email').touched) {
+              <small class="text-danger">Enter a valid email address.</small>
+            }
+          </div>
+          <button type="submit" class="btn btn-outline-primary" [disabled]="isLookingUpAdmin || !resetEmailForm.valid">
+            {{ isLookingUpAdmin ? "Searching..." : "Find Admin" }}
+          </button>
+        </form>
+      }
+
+      @if (adminToReset) {
+        <div class="border rounded p-3 mt-3">
+          <p>
+            You are about to reset the password for
+            <strong>{{ adminToReset.first_name }} {{ adminToReset.last_name }}</strong>
+            ({{ adminToReset.email }}).
+          </p>
+          <p>This will replace their current password. They will be required to change the temporary password at next login.</p>
+          <div class="form-group mb-3">
+            <label for="confirm-reset-admin-email">Type {{ adminToReset.email }} to confirm</label>
+            <input
+              id="confirm-reset-admin-email"
+              type="email"
+              class="form-control"
+              [(ngModel)]="resetConfirmationEmail"
+              [ngModelOptions]="{ standalone: true }"
+              autocomplete="off"
+              spellcheck="false">
+          </div>
+          <button
+            type="button"
+            class="btn btn-danger"
+            (click)="resetAdminPassword()"
+            [disabled]="isResettingPassword || resetConfirmationEmail.trim().toLowerCase() !== adminToReset.email.toLowerCase()">
+            {{ isResettingPassword ? "Resetting..." : "Confirm Password Reset" }}
+          </button>
+        </div>
+      }
+    </section>
+
+    <hr>
+
     @if (errorMessage) {
       <div class="alert alert-danger" role="alert">
         {{ errorMessage }}
