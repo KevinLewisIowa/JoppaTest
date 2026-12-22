@@ -897,12 +897,20 @@ export class ServicingClientComponent implements OnInit, OnDestroy {
   }
 
   private shouldDisplayNote(note: Note): boolean {
-    if (!this.isAdmin &&
-      (note.source === 'Resource Center' || note.source === 'RESOURCE CENTER ALERT')) {
+    if (this.isAdmin) {
+      return true;
+    }
+
+    if (note.source === 'Resource Center' || note.source === 'RESOURCE CENTER ALERT') {
       return false;
     }
 
-    return true;
+    const volunteerSource = this.heatRoute
+      ? 'Heat'
+      : this.isAftercare
+        ? 'Aftercare'
+        : 'Outreach';
+    return note.source === volunteerSource;
   }
 
   getHeaterStatuses(): void {

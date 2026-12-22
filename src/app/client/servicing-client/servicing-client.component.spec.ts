@@ -55,7 +55,7 @@ describe('ServicingClientComponent', () => {
     expect((component as any).shouldDisplayNote(resourceCenterNote)).toBeTrue();
   });
 
-  it('shows notes from all volunteer teams except the resource center', () => {
+  it('shows volunteers only notes from their own team', () => {
     component.isAdmin = false;
 
     [
@@ -65,9 +65,11 @@ describe('ServicingClientComponent', () => {
     ].forEach(({ source, heatRoute, isAftercare }) => {
       component.heatRoute = heatRoute;
       component.isAftercare = isAftercare;
-      const note = new Note();
-      note.source = source;
-      expect((component as any).shouldDisplayNote(note)).toBeTrue();
+      ['Outreach', 'Heat', 'Aftercare', 'Resource Center', 'RESOURCE CENTER ALERT'].forEach(noteSource => {
+        const note = new Note();
+        note.source = noteSource;
+        expect((component as any).shouldDisplayNote(note)).toBe(noteSource === source);
+      });
     });
   });
 
